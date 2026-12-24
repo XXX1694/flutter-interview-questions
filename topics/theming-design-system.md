@@ -8,13 +8,13 @@ ThemeData, ColorScheme.fromSeed, Material 3, ThemeExtension, custom fonts, dark 
 
 You pass a `ThemeData` to `MaterialApp(theme: ...)`, and every widget below reads it with `Theme.of(context)`. Material widgets take their colours, text styles and shapes from it on their own, so most screens need no colour code at all.
 
-[Full answer →](https://irbisa.com/topic/theming-design-system/#q-65917)
+[Full answer →](https://irbisa.com/topic/theming-design-system/how-do-you-theme-a-flutter-app-with-themedata/)
 
 ### 2. What does `ColorScheme.fromSeed` do, and why is the resulting `primary` not your exact brand colour?
 
 `fromSeed` treats your colour as a seed: it builds tonal palettes from its hue and takes every role (`primary`, `surface`, `error`…) from a fixed tone, so each colour and its `on` partner are readable by construction. That is why `primary` is close to your hex, not equal to it.
 
-[Full answer →](https://irbisa.com/topic/theming-design-system/#q-65902)
+[Full answer →](https://irbisa.com/topic/theming-design-system/what-does-colorscheme-fromseed-do/)
 
 ### 3. What is `TextTheme`, and why use its roles instead of writing a `TextStyle` on every screen?
 
@@ -32,13 +32,13 @@ Put the font files in the project, declare them under `flutter: fonts:` in `pubs
 
 Material widgets follow Google's Material Design and are themed by `ThemeData`; Cupertino widgets copy iOS controls and are themed by `CupertinoThemeData`. Both are ordinary Flutter widgets, so you can mix them: a `CupertinoSwitch` inside a `MaterialApp` works.
 
-[Full answer →](https://irbisa.com/topic/theming-design-system/#q-65918)
+[Full answer →](https://irbisa.com/topic/theming-design-system/what-is-the-difference-between-material-and-cupertino-widgets/)
 
 ### 6. How do you support light and dark mode with `theme`, `darkTheme` and `themeMode`?
 
 Give `MaterialApp` both a `theme` and a `darkTheme`, and let `themeMode` choose: `ThemeMode.system` follows the device setting, `light` and `dark` force one. Build both themes with one function that takes a `Brightness`, so only the colour scheme differs between them.
 
-[Full answer →](https://irbisa.com/topic/theming-design-system/#q-65906)
+[Full answer →](https://irbisa.com/topic/theming-design-system/how-do-you-support-light-and-dark-mode-with-theme-darktheme-and-thememode/)
 
 ### 7. Find the bug: on some phones the white logo is invisible on the app bar even though the app is in its light theme.
 
@@ -180,7 +180,7 @@ Every `Theme` also provides a `CupertinoTheme` (`MaterialBasedCupertinoThemeData
 
 Flutter has no built-in wallpaper palette: read it with the `dynamic_color` package's `DynamicColorBuilder`, use those schemes when they are non-null, and fall back to `ColorScheme.fromSeed(seedColor: brandSeed)` everywhere else.
 
-[Full answer →](https://irbisa.com/topic/theming-design-system/#q-65910)
+[Full answer →](https://irbisa.com/topic/theming-design-system/how-do-you-support-material-you-dynamic-colour-on-android-while-keeping-a-brand/)
 
 ### 18. When should a design system ship its own `InheritedWidget` instead of putting values in a `ThemeExtension`, and what does each choice cost?
 

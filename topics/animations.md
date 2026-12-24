@@ -8,13 +8,13 @@ AnimationController, Ticker, Tween, Curves, AnimatedBuilder, staggered motion, L
 
 An `AnimationController` produces a number that moves from 0 to 1 over a `duration`, advanced once per frame by a `Ticker`; a `Tween` maps that 0..1 onto the range you need, and the result is an `Animation<T>` that transition widgets listen to and redraw from.
 
-[Full answer →](https://irbisa.com/topic/animations/#q-65417)
+[Full answer →](https://irbisa.com/topic/animations/what-are-animation-animationcontroller-tween-and-ticker-in-flutter/)
 
 ### 2. How does an implicit animation widget like `AnimatedContainer` or `AnimatedOpacity` know what to animate?
 
 You rebuild it with a new property value; it compares that value with the previous one and animates from what is on screen now to the new target over its `duration` and `curve`, with a controller it creates and disposes itself.
 
-[Full answer →](https://irbisa.com/topic/animations/#q-65418)
+[Full answer →](https://irbisa.com/topic/animations/how-does-an-implicit-animation-widget-like-animatedcontainer-or-animatedopacity/)
 
 ### 3. What is wrong with this `State`, and why does its widget test fail with "was disposed with an active Ticker"?
 
@@ -39,7 +39,7 @@ The controller is created in `build` and never disposed. A test that tears the t
 
 `vsync` supplies the `Ticker` that advances the controller once per frame and mutes it when its subtree is hidden. `SingleTickerProviderStateMixin` hands out exactly one ticker; a `State` with two or more controllers needs `TickerProviderStateMixin`.
 
-[Full answer →](https://irbisa.com/topic/animations/#q-65401)
+[Full answer →](https://irbisa.com/topic/animations/why-does-an-animationcontroller-need-vsync/)
 
 ### 5. What does this code print, and why does `stop()` not change the controller's status?
 
@@ -101,13 +101,13 @@ A `Tween` is a formula, not an animation: give it `begin` and `end`, and `transf
 
 Subclass `Curve` and override `transformInternal(double t)` to map time 0..1 to progress. A curve must return exactly 0 at the start and 1 at the end (`Curve.transform` enforces that for you), so your function only shapes what happens in between.
 
-[Full answer →](https://irbisa.com/topic/animations/#q-65420)
+[Full answer →](https://irbisa.com/topic/animations/how-do-you-write-a-custom-animation-curve/)
 
 ### 10. When do you use `AnimatedBuilder`, a custom `AnimatedWidget`, or a built-in `*Transition` widget to show an explicit animation?
 
 All three listen to an `Animation` and redraw on its ticks, so you never call `setState` yourself. Reach first for a built-in `*Transition`, use `AnimatedBuilder` for a one-off effect, and subclass `AnimatedWidget` when the same effect is reused as a named component.
 
-[Full answer →](https://irbisa.com/topic/animations/#q-65419)
+[Full answer →](https://irbisa.com/topic/animations/when-do-you-use-animatedbuilder-a-custom-animatedwidget-or-a-built/)
 
 ### 11. You need to pop a screen exactly when its exit animation ends: `await controller.reverse()` or a status listener, and what if the user interrupts it?
 
@@ -144,7 +144,7 @@ class _PinFieldState extends State<PinField> with SingleTickerProviderStateMixin
 
 One controller: a stagger is a single timeline, the controller *is* that timeline, and each `Interval` says which slice of it a property owns. One `reverse()` then plays the whole sequence backwards from wherever it was interrupted.
 
-[Full answer →](https://irbisa.com/topic/animations/#q-65407)
+[Full answer →](https://irbisa.com/topic/animations/a-card-fades-in-then-its-title-slides-up-then-the-button-pops/)
 
 ### 14. A progress badge animates toward a value its parent passes down, and a new value lands mid-flight: what does `TweenAnimationBuilder` do with your tween?
 
@@ -156,7 +156,7 @@ It takes over your tween: on every new `end` it sets `begin` to the value curren
 
 `AnimatedSwitcher` decides "this is a new child" with `Widget.canUpdate`: same runtime type and same key means the same widget. Two `Text` widgets with different strings and no key look identical to it, so it updates the text in place with no animation.
 
-[Full answer →](https://irbisa.com/topic/animations/#q-65408)
+[Full answer →](https://irbisa.com/topic/animations/your-animatedswitcher-swaps-the-text-but-never-animates/)
 
 ### 16. Why does `AnimatedList.removeItem` need a builder for a row you already removed from your data, and what must happen in the same step?
 

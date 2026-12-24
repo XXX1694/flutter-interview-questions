@@ -14,7 +14,7 @@ http, Dio, REST API, сериализация JSON, интерцепторы. Mi
 
 Запустите запрос один раз (в `initState` или в слое управления состоянием), храните `Future` в поле и отдайте `FutureBuilder` отрисовку трёх состояний по его снапшоту.
 
-[Полный ответ →](https://irbisa.com/ru/topic/networking/#q-61213)
+[Полный ответ →](https://irbisa.com/ru/topic/networking/how-do-you-load-data-from-an-api-when-a-screen-opens-and-show-loading-error/)
 
 ### 3. Этот `fetchUser` работает в демо и падает в продакшене, как только пользователя удаляют: что в нём не так?
 
@@ -40,7 +40,7 @@ Future<User> fetchUser(int id) async {
 
 Когда эндпоинтов больше нескольких, берите `dio`: интерцепторы, отмена, multipart и base URL у него из коробки. Для JSON берите кодогенерацию: `json_serializable`, а если нужны ещё иммутабельность, `copyWith` и `==`, то `freezed`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/networking/#q-24)
+[Полный ответ →](https://irbisa.com/ru/topic/networking/which-http-client-and-json-serialization-approach-would-you-pick-for-a-flutter/)
 
 ### 6. Найдите баг: `fetchOrders` падает на каждом вызове, хотя сервер возвращает валидный JSON с нужными полями.
 
@@ -75,7 +75,7 @@ Future<List<Order>> fetchOrders(Dio dio) async {
 
 В Dio наследуйтесь от `Interceptor` и переопределите `onRequest`, `onResponse`, `onError`; каждый вызывает `handler.next`, `resolve` или `reject`. Он срабатывает на каждом запросе, ответе и ошибке, поэтому заголовки авторизации, логи, ретраи, маппинг ошибок и обновление токена живут в одном месте.
 
-[Полный ответ →](https://irbisa.com/ru/topic/networking/#q-72)
+[Полный ответ →](https://irbisa.com/ru/topic/networking/how-do-you-implement-request-response-interceptors-in-flutter/)
 
 ### 9. Разлогиненные пользователи жалуются, что публичный каталог крутится бесконечно, а у залогиненных всё работает: что не так с этим интерцептором?
 
@@ -99,7 +99,7 @@ dio.interceptors.add(InterceptorsWrapper(
 
 Маппинг делайте один раз и в одном месте, чтобы HTTP не протекал в бизнес-логику: `DioException` превращается в типизированный сбой, с которым репозитории и вью-модели работают, не зная про статус-коды.
 
-[Полный ответ →](https://irbisa.com/ru/topic/networking/#q-12004)
+[Полный ответ →](https://irbisa.com/ru/topic/networking/how-do-you-map-dioexception-types-into-typed-domain-errors/)
 
 ### 11. Пользователь уходит с экрана, пока его запрос ещё выполняется. Как отменить запрос?
 
@@ -141,13 +141,13 @@ class _SearchState extends State<SearchScreen> {
 
 Повторяйте только то, что безопасно повторить, отступайте экспоненциально с джиттером и давайте серверному `Retry-After` перебивать ваше расписание.
 
-[Полный ответ →](https://irbisa.com/ru/topic/networking/#q-61206)
+[Полный ответ →](https://irbisa.com/ru/topic/networking/one-call-in-twenty-fails-on-a-flaky-mobile-network/)
 
 ### 15. Пять экранов одновременно отправляют запросы с протухшим access-токеном, и пользователя выкидывает на экран логина: что не так сделал интерцептор обновления токена?
 
 Все пять ответов 401 запустили собственное обновление: первый выполнил ротацию refresh-токена, а остальные четыре предъявили токен, который сервер только что отозвал.
 
-[Полный ответ →](https://irbisa.com/ru/topic/networking/#q-61208)
+[Полный ответ →](https://irbisa.com/ru/topic/networking/five-screens-fire-requests-at-once-with-an-expired-access-token-and-the-user/)
 
 ### 16. Как загружать файлы (multipart/form-data) во Flutter?
 
@@ -165,13 +165,13 @@ class _SearchState extends State<SearchScreen> {
 
 Просите cursor-пагинацию: сервер возвращает непрозрачный `nextCursor`, клиент отправляет его обратно, и строки, добавленные или удалённые между страницами, не повторяются и не пропадают. Запрашивайте следующую страницу за несколько экранов до конца и никогда не больше одной за раз.
 
-[Полный ответ →](https://irbisa.com/ru/topic/networking/#q-51)
+[Полный ответ →](https://irbisa.com/ru/topic/networking/offset-or-cursor-pagination/)
 
 ### 19. Как кэшировать HTTP-ответы во Flutter-приложении?
 
 Три слоя, каждый под свой случай: HTTP-заголовки кэша, кэш разобранных моделей на уровне приложения и кэш картинок.
 
-[Полный ответ →](https://irbisa.com/ru/topic/networking/#q-12002)
+[Полный ответ →](https://irbisa.com/ru/topic/networking/how-do-you-cache-http-responses-in-a-flutter-app/)
 
 ### 20. Как понять, что устройство ушло в офлайн, и почему одного `connectivity_plus` для этого мало?
 
@@ -189,7 +189,7 @@ GraphQL работает через один эндпоинт, где клиен
 
 Откройте канал через `web_socket_channel`, исходите из того, что он оборвётся, и переподключайтесь с экспоненциальным backoff и джиттером; добавьте ping, чтобы заметить мёртвый сокет, и переоткрывайте соединение при возврате приложения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/networking/#q-12003)
+[Полный ответ →](https://irbisa.com/ru/topic/networking/how-do-you-connect-to-a-websocket-and-handle-reconnection/)
 
 ### 23. Эндпоинт чата стримит токены через server-sent events, вы читаете его через Dio, и поток умирает через десять секунд: что происходит и как его правильно разбирать?
 

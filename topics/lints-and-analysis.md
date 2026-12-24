@@ -129,7 +129,7 @@ Add the new name, keep the old one as a forwarding member marked `@Deprecated('U
 
 Let the tool decide: everyone runs `dart format`, CI fails on any diff, and nobody argues about layout in review. Dart 3.7 introduced a new "tall" style picked by the package's language version, so raising the SDK constraint reformats the whole repository.
 
-[Full answer →](https://irbisa.com/topic/lints-and-analysis/#q-66606)
+[Full answer →](https://irbisa.com/topic/lints-and-analysis/how-do-you-keep-formatting-consistent-across-a-team/)
 
 ### 13. What belongs in a pre-commit hook and what belongs in CI, and why can't the hook be your quality gate?
 

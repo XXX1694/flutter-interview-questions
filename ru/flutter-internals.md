@@ -14,13 +14,13 @@ Bindings представляют собой синглтоны, которые 
 
 Виджеты служат дешёвыми неизменяемыми описаниями, которые постоянно пересоздаются; Element представляют собой долгоживущие экземпляры, которые держат состояние и позицию; RenderObject выполняют дорогую раскладку и отрисовку. Разделение позволяет свободно перестраивать описания и при этом переиспользовать дорогие объекты.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-internals/#q-37)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-internals/explain-flutters-three-trees/)
 
 ### 3. Как Flutter рисует интерфейс без нативных OEM-виджетов и что делают фреймворк, движок и embedder?
 
 Flutter никогда не просит у платформы кнопку или текстовое поле: он сам рисует каждый пиксель своим рендерером на поверхности, которую даёт платформа. ОС только предоставляет эту поверхность и передаёт ввод и события жизненного цикла; AOT-скомпилированный Dart-код исполняется движком внутри процесса вашего приложения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-internals/#q-2306)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-internals/how-does-flutter-draw-its-ui-without-native-oem-widgets/)
 
 ### 4. При переключении свитча ниже `Counter` каждый раз сбрасывается в ноль. Почему он теряет `State` и как его сохранить?
 
@@ -56,7 +56,7 @@ Element монтируется при первом появлении видже
 
 `setState` лишь помечает Element грязным и запрашивает кадр. На следующем vsync идут анимации, build, layout, paint и композиция на UI-потоке, затем растеризация на raster-потоке; каждая стадия должна уложиться в интервал обновления: около 16 мс при 60 Гц, 8 мс при 120 Гц.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-internals/#q-62)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-internals/how-does-flutters-rendering-pipeline-work/)
 
 ### 7. Чем отличаются transient-, persistent- и post-frame-колбэки и когда использовать `addPostFrameCallback`?
 
@@ -139,7 +139,7 @@ class RenderStatusDot extends RenderBox {
 
 Потому что ребилд виджетов лишь создаёт маленькие неизменяемые объекты и сравнивает их; дорогие Element и RenderObject переиспользуются и трогаются только тогда, когда что-то действительно изменилось. Ребилд стоит аллокаций и вызовов в Dart, а не layout и paint.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-internals/#q-62313)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-internals/why-can-flutter-afford-to-rebuild-thousands-of-widgets-per-frame/)
 
 ### 15. Родитель и один из его потомков оба вызвали `setState` до одного и того же кадра. Сколько раз выполнится build потомка?
 
@@ -198,10 +198,10 @@ Paint не создаёт битмап: он записывает команды
 
 Потому что builder выполняется не в фазе build. Он запускается внутри `performLayout`, в build scope, который фреймворк открывает уже во время раскладки, а к этому моменту build предков закончен.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-internals/#q-62310)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-internals/why-cant-layoutbuilders-builder-call-setstate-on-an-ancestor/)
 
 ### 22. Как написать собственный `RenderBox` и когда это правильный инструмент вместо композиции виджетов или `CustomPainter`?
 
 Вы пишете `RenderObjectWidget`, который создаёт и обновляет `RenderBox`, а бокс сам реализует раскладку, отрисовку и hit testing. Берите это, только когда нужно правило раскладки, которое не выразить существующими виджетами, или нужно убрать лишние ребилды и слои на горячем пути.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-internals/#q-62311)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-internals/how-do-you-write-a-custom-renderbox/)

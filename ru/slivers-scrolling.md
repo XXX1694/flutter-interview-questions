@@ -152,7 +152,7 @@ Widget build(BuildContext context) => ListView.builder(
 
 Всё в пределах 250 логических пикселей выше и ниже viewport строится и раскладывается, но не рисуется: это дефолтный `cacheExtent`. При строках по 96 px это примерно три лишние строки с каждой стороны.
 
-[Полный ответ →](https://irbisa.com/ru/topic/slivers-scrolling/#q-65707)
+[Полный ответ →](https://irbisa.com/ru/topic/slivers-scrolling/how-many-rows-beyond-the-visible-window-does-listview-builder-actually-build/)
 
 ### 14. Как прокрутить ленивый список к элементу 500, если эта строка ещё ни разу не строилась?
 

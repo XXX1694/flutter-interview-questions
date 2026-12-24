@@ -14,13 +14,13 @@
 
 Flutter web рисует весь UI в canvas, поэтому он хорош для продуктов-приложений за логином (дашбордов, внутренних инструментов, редакторов, веб-версии мобильного приложения) и плохо подходит там, где страница должна открываться мгновенно, индексироваться или вести себя как документ.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-web-desktop/#q-68818)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-web-desktop/what-are-the-limitations-of-flutter-web/)
 
 ### 3. Какие рендереры использует Flutter web сегодня (CanvasKit или skwasm) и что стало с HTML-рендерером?
 
 Два, и оба представляют собой Skia, скомпилированную в WebAssembly: CanvasKit для сборки по умолчанию на JavaScript и skwasm для сборки с `--wasm`. HTML-рендерер на DOM объявили устаревшим во Flutter 3.27 и удалили в 3.29, так что лёгкого запасного варианта больше нет.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-web-desktop/#q-68801)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-web-desktop/which-renderers-does-flutter-web-use-today-canvaskit-or-skwasm/)
 
 ### 4. Тимлид прочитал, что Flutter компилируется в WebAssembly, и спрашивает, почему прод всё ещё отдаёт JavaScript. Что вы ответите?
 
@@ -70,7 +70,7 @@ dart2js выносит библиотеку в отдельный part-файл,
 
 Изнутри Flutter-приложения ничего не сделать. Контент нарисован в canvas, а на каждый маршрут отдаётся один и тот же статический `index.html`, поэтому краулеры находят мало текста, а сборщики превью читают один заголовок для любого URL.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-web-desktop/#q-68806)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-web-desktop/marketing-says-none-of-your-pages-show-up-in-google-and-every-shared-link/)
 
 ### 9. Как сделать Flutter-веб-приложение устанавливаемым PWA и добиться, чтобы пользователи действительно получали новую сборку после деплоя?
 
@@ -147,7 +147,7 @@ class EditorToolbar extends StatelessWidget {
 
 Flutter web монтируется в тот элемент, который вы передали загрузчику как `hostElement`, а стороны обмениваются данными только через явный JS interop, без общего состояния, роутера или шины событий.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-web-desktop/#q-68810)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-web-desktop/the-marketing-site-is-react-and-they-want-your-flutter-chart-on-the-page/)
 
 ### 16. Найдите баг: после нескольких открытий и закрытий экрана оплаты каждый `postMessage` обрабатывается по несколько раз и появляется `setState() called after dispose()`.
 

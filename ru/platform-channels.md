@@ -8,7 +8,7 @@ MethodChannel, EventChannel, разработка плагинов, FFI. Senior 
 
 Платформенный канал работает как именованная асинхронная труба для сообщений между Dart и платформой: Dart кодирует сообщение кодеком, движок передаёт его нативному обработчику, зарегистрированному на то же имя, а ответ возвращается как `Future`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/#q-32)
+[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/how-do-platform-channels-work-methodchannel-eventchannel-basicmessagechannel/)
 
 ### 2. Что такое `EventChannel` и когда он нужен вместо `MethodChannel`?
 
@@ -38,7 +38,7 @@ MethodChannel, EventChannel, разработка плагинов, FFI. Senior 
 
 Pigeon работает как генератор кода: вы один раз описываете интерфейс на Dart, а он пишет согласованный типизированный код на Dart, Kotlin и Swift (или C++, Objective-C), который общается через обычный канал.
 
-[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/#q-1802)
+[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/what-is-pigeon-and-why-use-it-over-hand-written-methodchannel-code/)
 
 ### 7. Как запросить runtime-разрешения, например камеру или геолокацию, во Flutter-приложении?
 
@@ -157,19 +157,19 @@ class _RunMapState extends State<RunMap> {
 
 Запустите `flutter create --template=plugin --platforms=android,ios`, и получите Dart API, нативный код и приложение `example/`; делите на federated-плагин, только когда платформы ведут или выпускают отдельно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/#q-57)
+[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/how-do-you-build-a-flutter-plugin-from-scratch/)
 
 ### 15. На каких потоках выполняются вызовы платформенных каналов и как не дать медленному нативному обработчику заморозить UI?
 
 Для Dart вызов канала всегда асинхронный, но нативный обработчик по умолчанию выполняется на главном потоке платформы. Начиная с Flutter 3.29 на Android и iOS это ещё и поток, на котором работает ваш Dart UI-код, так что медленный обработчик напрямую срывает кадры.
 
-[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/#q-1803)
+[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/which-threads-do-platform-channel-calls-run-on/)
 
 ### 16. Фича применяет C++-фильтр к каждому кадру камеры и показывает системный диалог доступа к фото. Что идёт через `dart:ffi`, а что через канал?
 
 Фильтр идёт через FFI, разрешение идёт через канал. FFI даёт прямой синхронный вызов в C без сериализации, он подходит для горячих чистых вычислений; канал доходит до Kotlin и Swift, а они нужны для системного UI и API, привязанных к Activity.
 
-[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/#q-1805)
+[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/a-feature-runs-a-c-filter-on-every-camera-frame-and-also-shows-the-system-photo/)
 
 ### 17. Нативный код декодирует фото на 12 мегапикселей и возвращает сырые пиксели через `MethodChannel`; приложение тормозит и иногда падает по памяти. Что менять?
 
@@ -199,13 +199,13 @@ Activity приходит через колбэки `ActivityAware`, и прав
 
 Собственного фонового планировщика у Flutter нет: ОС будит приложение через свой API (`WorkManager` на Android, `BGTaskScheduler` на iOS), а плагин запускает headless-движок Flutter, который выполняет top-level точку входа на Dart.
 
-[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/#q-61816)
+[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/how-do-you-run-dart-code-in-the-background-on-android-and-ios-a-periodic-sync/)
 
 ### 22. Как встроить Flutter в существующее нативное приложение и зачем заранее прогревать и кешировать `FlutterEngine`?
 
 Flutter-часть собирается как модуль, который нативное приложение подключает как библиотеку, и показывается через `FlutterActivity`, `FlutterFragment` или `FlutterViewController`. За каждым стоит `FlutterEngine`, и его запуск составляет самую дорогую часть.
 
-[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/#q-61817)
+[Полный ответ →](https://irbisa.com/ru/topic/platform-channels/how-do-you-add-flutter-to-an-existing-native-app/)
 
 ### 23. При холодном старте по тапу на уведомление теряется payload: нативный код вызывает `invokeMethod`, а Dart его не слышит. Почему и что сделать вместо этого?
 

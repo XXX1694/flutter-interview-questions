@@ -8,13 +8,13 @@ ThemeData, ColorScheme.fromSeed, Material 3, ThemeExtension, шрифты, тё�
 
 Вы передаёте `ThemeData` в `MaterialApp(theme: ...)`, и любой виджет ниже читает её через `Theme.of(context)`. Material-виджеты сами берут из неё цвета, стили текста и формы, поэтому большинству экранов код с цветами вообще не нужен.
 
-[Полный ответ →](https://irbisa.com/ru/topic/theming-design-system/#q-65917)
+[Полный ответ →](https://irbisa.com/ru/topic/theming-design-system/how-do-you-theme-a-flutter-app-with-themedata/)
 
 ### 2. Что делает `ColorScheme.fromSeed` и почему итоговый `primary` не совпадает с вашим брендовым цветом?
 
 `fromSeed` считает ваш цвет семенем: строит из его оттенка тональные палитры и берёт каждую роль (`primary`, `surface`, `error`…) с фиксированного тона, поэтому любой цвет и его пара `on` читаемы по построению. Вот почему `primary` близок к вашему hex, но не равен ему.
 
-[Полный ответ →](https://irbisa.com/ru/topic/theming-design-system/#q-65902)
+[Полный ответ →](https://irbisa.com/ru/topic/theming-design-system/what-does-colorscheme-fromseed-do/)
 
 ### 3. Что такое `TextTheme` и зачем пользоваться его ролями вместо `TextStyle`, написанного на каждом экране?
 
@@ -32,13 +32,13 @@ ThemeData, ColorScheme.fromSeed, Material 3, ThemeExtension, шрифты, тё�
 
 Material-виджеты следуют Material Design от Google и настраиваются через `ThemeData`; Cupertino-виджеты повторяют контролы iOS и настраиваются через `CupertinoThemeData`. И те и другие являются обычными Flutter-виджетами, поэтому их можно смешивать: `CupertinoSwitch` внутри `MaterialApp` работает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/theming-design-system/#q-65918)
+[Полный ответ →](https://irbisa.com/ru/topic/theming-design-system/what-is-the-difference-between-material-and-cupertino-widgets/)
 
 ### 6. Как поддержать светлую и тёмную тему через `theme`, `darkTheme` и `themeMode`?
 
 Передайте в `MaterialApp` и `theme`, и `darkTheme`, а выбор оставьте `themeMode`: `ThemeMode.system` следует настройке устройства, `light` и `dark` включают одну из тем принудительно. Обе темы стройте одной функцией, принимающей `Brightness`, чтобы между ними отличалась только цветовая схема.
 
-[Полный ответ →](https://irbisa.com/ru/topic/theming-design-system/#q-65906)
+[Полный ответ →](https://irbisa.com/ru/topic/theming-design-system/how-do-you-support-light-and-dark-mode-with-theme-darktheme-and-thememode/)
 
 ### 7. Найдите баг: на некоторых телефонах белый логотип невидим на `AppBar`, хотя приложение находится в светлой теме.
 
@@ -180,7 +180,7 @@ Material 3, дефолт с Flutter 3.16, красит каждый компон
 
 Встроенной палитры обоев во Flutter нет: её читают через `DynamicColorBuilder` из пакета `dynamic_color`, используют эти схемы, когда они не null, а во всех остальных случаях откатываются на `ColorScheme.fromSeed(seedColor: brandSeed)`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/theming-design-system/#q-65910)
+[Полный ответ →](https://irbisa.com/ru/topic/theming-design-system/how-do-you-support-material-you-dynamic-colour-on-android-while-keeping-a-brand/)
 
 ### 18. Когда дизайн-системе стоит завести собственный `InheritedWidget` вместо того, чтобы класть значения в `ThemeExtension`, и чем платят в каждом варианте?
 

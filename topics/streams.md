@@ -8,13 +8,13 @@ Streams, StreamController, StreamBuilder, broadcast streams. Middle · 23 questi
 
 A `Future` delivers one result or one error, once; a `Stream` delivers any number of values and errors over time and may then finish. Use a `Future` for one-shot work and a `Stream` when values keep arriving.
 
-[Full answer →](https://irbisa.com/topic/streams/#q-807)
+[Full answer →](https://irbisa.com/topic/streams/what-is-the-difference-between-a-future-and-a-stream/)
 
 ### 2. What is a `Stream` in Dart, and how do single-subscription and broadcast streams differ?
 
 A `Stream<T>` is an asynchronous sequence of events: data, errors and a final done. A single-subscription stream allows one listener for its whole life and buffers events until it arrives; a broadcast stream allows many listeners but drops events nobody is listening to.
 
-[Full answer →](https://irbisa.com/topic/streams/#q-20)
+[Full answer →](https://irbisa.com/topic/streams/what-is-a-stream-in-dart/)
 
 ### 3. What does this code print, and what changes if you remove `.broadcast()`?
 
@@ -38,19 +38,19 @@ It prints only `world`: a broadcast controller with no listeners discards `hello
 
 `FutureBuilder` waits for one `Future` and rebuilds when it completes; `StreamBuilder` subscribes to a `Stream` and rebuilds on every event until it closes. Both hand the builder an `AsyncSnapshot` with `connectionState`, `data` and `error`.
 
-[Full answer →](https://irbisa.com/topic/streams/#q-60812)
+[Full answer →](https://irbisa.com/topic/streams/what-is-the-difference-between-futurebuilder-and-streambuilder/)
 
 ### 5. What does a `StreamController` give you, and how do you use it to turn a callback API (a sensor, a socket) into a `Stream`?
 
 A `StreamController` pairs a sink you push into (`add`, `addError`, `close`) with a `stream` you hand out. To wrap a callback API, register the callback in `onListen`, forward each call with `add`, and unregister it in `onCancel`.
 
-[Full answer →](https://irbisa.com/topic/streams/#q-48)
+[Full answer →](https://irbisa.com/topic/streams/what-does-a-streamcontroller-give-you/)
 
 ### 6. What is a `StreamSubscription`, and how do you manage its lifecycle in a widget?
 
 `StreamSubscription` is the handle `listen` returns: through it you pause, resume and cancel delivery. In a `State` you keep it in a field, create it in `initState` and cancel it in `dispose`, or the callback keeps firing after the widget is gone.
 
-[Full answer →](https://irbisa.com/topic/streams/#q-801)
+[Full answer →](https://irbisa.com/topic/streams/what-is-a-streamsubscription/)
 
 ### 7. When do you use `await for` instead of `listen` on a stream?
 
@@ -83,7 +83,7 @@ It prints `created`, `listened`, `start`, `1`, `2`. Calling an `async*` function
 
 `StreamBuilder` subscribes to a stream for you, rebuilds its `builder` on every event and cancels the subscription when the widget leaves the tree. Everything it knows arrives in an `AsyncSnapshot`.
 
-[Full answer →](https://irbisa.com/topic/streams/#q-60801)
+[Full answer →](https://irbisa.com/topic/streams/what-does-streambuilder-do-for-you/)
 
 ### 10. Two widgets listen to the same stream and you get "Bad state: Stream has already been listened to". What is happening?
 
@@ -136,7 +136,7 @@ A `StreamTransformer<S, T>` turns one stream into another and is applied with `s
 
 `rxdart` adds `BehaviorSubject` (a stream with a current value), `debounceTime` (wait for a pause) and `switchMap` (cancel the previous inner stream); all of them still return a normal `Stream`.
 
-[Full answer →](https://irbisa.com/topic/streams/#q-804)
+[Full answer →](https://irbisa.com/topic/streams/what-does-rxdart-add-on-top-of-dart-async-behaviorsubject-debouncetime/)
 
 ### 16. Your repository re-emits an identical list on every poll and the page rebuilds each time; you added `distinct()` and nothing changed: why?
 
@@ -185,7 +185,7 @@ class ChatController {
 
 Streams model state as a sequence of values: the source emits a new immutable state and widgets rebuild through `StreamBuilder`. Bloc is built on this, but a raw stream has no current value, no replay for late widgets and no owner, so apps use Bloc, Riverpod or a `BehaviorSubject`.
 
-[Full answer →](https://irbisa.com/topic/streams/#q-60816)
+[Full answer →](https://irbisa.com/topic/streams/how-are-streams-used-for-state-management-in-flutter/)
 
 ### 21. What is backpressure, and how do single-subscription and broadcast streams handle it?
 

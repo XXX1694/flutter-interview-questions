@@ -8,13 +8,13 @@ AnimationController, Ticker, Tween, Curves, AnimatedBuilder, staggered-аним�
 
 `AnimationController` выдаёт число, которое за `duration` проходит от 0 до 1 и продвигается раз в кадр с помощью `Ticker`; `Tween` переводит эти 0..1 в нужный диапазон, и в итоге получается `Animation<T>`, которую слушают transition-виджеты и по которой перерисовываются.
 
-[Полный ответ →](https://irbisa.com/ru/topic/animations/#q-65417)
+[Полный ответ →](https://irbisa.com/ru/topic/animations/what-are-animation-animationcontroller-tween-and-ticker-in-flutter/)
 
 ### 2. Как неявный анимированный виджет вроде `AnimatedContainer` или `AnimatedOpacity` понимает, что анимировать?
 
 Вы перестраиваете его с новым значением свойства; он сравнивает его с предыдущим и анимирует от того, что сейчас на экране, к новой цели за свои `duration` и `curve`, причём контроллером, который сам создаёт и сам уничтожает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/animations/#q-65418)
+[Полный ответ →](https://irbisa.com/ru/topic/animations/how-does-an-implicit-animation-widget-like-animatedcontainer-or-animatedopacity/)
 
 ### 3. Что не так с этим `State` и почему его виджет-тест падает с «was disposed with an active Ticker»?
 
@@ -39,7 +39,7 @@ class _FaderState extends State<Fader> with SingleTickerProviderStateMixin {
 
 `vsync` выдаёт `Ticker`, который продвигает контроллер раз в кадр и глушит его, когда поддерево скрыто. `SingleTickerProviderStateMixin` даёт ровно один тикер; `State` с двумя и более контроллерами требует `TickerProviderStateMixin`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/animations/#q-65401)
+[Полный ответ →](https://irbisa.com/ru/topic/animations/why-does-an-animationcontroller-need-vsync/)
 
 ### 5. Что выведет этот код и почему `stop()` не меняет статус контроллера?
 
@@ -101,13 +101,13 @@ class _LikeState extends State<Like> with SingleTickerProviderStateMixin {
 
 Наследуйтесь от `Curve` и переопределите `transformInternal(double t)`, который переводит время 0..1 в прогресс. Кривая обязана возвращать ровно 0 в начале и 1 в конце (это за вас гарантирует `Curve.transform`), так что ваша функция задаёт только то, что происходит между ними.
 
-[Полный ответ →](https://irbisa.com/ru/topic/animations/#q-65420)
+[Полный ответ →](https://irbisa.com/ru/topic/animations/how-do-you-write-a-custom-animation-curve/)
 
 ### 10. Когда использовать `AnimatedBuilder`, свой `AnimatedWidget` или встроенный `*Transition`-виджет для явной анимации?
 
 Все три слушают `Animation` и перерисовываются на её тиках, так что `setState` вызывать самим не нужно. В первую очередь берите встроенный `*Transition`, для разового эффекта подойдёт `AnimatedBuilder`, а от `AnimatedWidget` наследуйтесь, когда тот же эффект переиспользуется как именованный компонент.
 
-[Полный ответ →](https://irbisa.com/ru/topic/animations/#q-65419)
+[Полный ответ →](https://irbisa.com/ru/topic/animations/when-do-you-use-animatedbuilder-a-custom-animatedwidget-or-a-built/)
 
 ### 11. Экран нужно закрыть ровно в момент окончания анимации ухода: `await controller.reverse()` или status listener, и что будет, если пользователь её прервёт?
 
@@ -144,7 +144,7 @@ class _PinFieldState extends State<PinField> with SingleTickerProviderStateMixin
 
 Один контроллер: stagger представляет собой единый таймлайн, контроллер *и есть* этот таймлайн, а каждый `Interval` говорит, какой его кусок принадлежит свойству. Тогда один `reverse()` проигрывает всю последовательность назад с той точки, где её прервали.
 
-[Полный ответ →](https://irbisa.com/ru/topic/animations/#q-65407)
+[Полный ответ →](https://irbisa.com/ru/topic/animations/a-card-fades-in-then-its-title-slides-up-then-the-button-pops/)
 
 ### 14. Бейдж прогресса анимируется к значению, которое передаёт родитель, и новое значение приходит прямо в полёте: что `TweenAnimationBuilder` делает с вашим tween?
 
@@ -156,7 +156,7 @@ class _PinFieldState extends State<PinField> with SingleTickerProviderStateMixin
 
 `AnimatedSwitcher` решает «ребёнок новый» через `Widget.canUpdate`: тот же runtime-тип и тот же key означают тот же виджет. Два `Text` с разными строками и без ключа для него одинаковы, поэтому он просто обновляет текст на месте, без анимации.
 
-[Полный ответ →](https://irbisa.com/ru/topic/animations/#q-65408)
+[Полный ответ →](https://irbisa.com/ru/topic/animations/your-animatedswitcher-swaps-the-text-but-never-animates/)
 
 ### 16. Зачем `AnimatedList.removeItem` просит билдер для строки, которую вы уже убрали из данных, и что должно произойти в том же шаге?
 

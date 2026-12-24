@@ -152,7 +152,7 @@ A `ScrollController` listener runs only when the offset changes. On a tall scree
 
 Everything within 250 logical pixels above and below the viewport is built and laid out but not painted: that is the default `cacheExtent`. With 96 px rows that is about three extra rows on each side.
 
-[Full answer →](https://irbisa.com/topic/slivers-scrolling/#q-65707)
+[Full answer →](https://irbisa.com/topic/slivers-scrolling/how-many-rows-beyond-the-visible-window-does-listview-builder-actually-build/)
 
 ### 14. How do you scroll a lazy list to item 500 when that row has never been built?
 

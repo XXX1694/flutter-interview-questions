@@ -8,13 +8,13 @@ Streams, StreamController, StreamBuilder, широковещательные п�
 
 `Future` отдаёт один результат или одну ошибку, один раз; `Stream` отдаёт сколько угодно значений и ошибок со временем и потом может завершиться. `Future` подходит для разовой операции, `Stream` нужен, когда значения продолжают приходить.
 
-[Полный ответ →](https://irbisa.com/ru/topic/streams/#q-807)
+[Полный ответ →](https://irbisa.com/ru/topic/streams/what-is-the-difference-between-a-future-and-a-stream/)
 
 ### 2. Что такое `Stream` в Dart и чем single-subscription стрим отличается от broadcast?
 
 `Stream<T>` представляет собой асинхронную последовательность событий: данные, ошибки и финальное завершение (done). Single-subscription стрим допускает одного слушателя за всю жизнь и копит события, пока тот не появится; broadcast допускает много слушателей, но теряет события, которые никто не слушает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/streams/#q-20)
+[Полный ответ →](https://irbisa.com/ru/topic/streams/what-is-a-stream-in-dart/)
 
 ### 3. Что напечатает этот код и что изменится, если убрать `.broadcast()`?
 
@@ -38,19 +38,19 @@ Future<void> main() async {
 
 `FutureBuilder` ждёт один `Future` и перестраивается, когда тот завершится; `StreamBuilder` подписывается на `Stream` и перестраивается на каждом событии, пока стрим не закроется. Оба передают в builder `AsyncSnapshot` с `connectionState`, `data` и `error`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/streams/#q-60812)
+[Полный ответ →](https://irbisa.com/ru/topic/streams/what-is-the-difference-between-futurebuilder-and-streambuilder/)
 
 ### 5. Что даёт `StreamController` и как с его помощью превратить колбэк-API (датчик, сокет) в `Stream`?
 
 `StreamController` объединяет sink, в который вы пушите события (`add`, `addError`, `close`), и `stream`, который вы отдаёте наружу. Чтобы обернуть колбэк-API, регистрируйте колбэк в `onListen`, пересылайте каждый вызов через `add` и снимайте колбэк в `onCancel`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/streams/#q-48)
+[Полный ответ →](https://irbisa.com/ru/topic/streams/what-does-a-streamcontroller-give-you/)
 
 ### 6. Что такое `StreamSubscription` и как управлять её жизненным циклом в виджете?
 
 `StreamSubscription` и есть хэндл, который возвращает `listen`: через него доставку ставят на паузу, возобновляют и отменяют. В `State` её хранят в поле, создают в `initState` и отменяют в `dispose`, иначе колбэк продолжит срабатывать после того, как виджета уже нет.
 
-[Полный ответ →](https://irbisa.com/ru/topic/streams/#q-801)
+[Полный ответ →](https://irbisa.com/ru/topic/streams/what-is-a-streamsubscription/)
 
 ### 7. Когда использовать `await for`, а когда `listen` на стриме?
 
@@ -83,7 +83,7 @@ void main() {
 
 `StreamBuilder` сам подписывается на стрим, перестраивает `builder` на каждом событии и отменяет подписку, когда виджет уходит из дерева. Всё, что он знает, приходит в `AsyncSnapshot`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/streams/#q-60801)
+[Полный ответ →](https://irbisa.com/ru/topic/streams/what-does-streambuilder-do-for-you/)
 
 ### 10. Два виджета слушают один и тот же стрим, и прилетает «Bad state: Stream has already been listened to». Что происходит?
 
@@ -136,7 +136,7 @@ Future<void> finish(Uploader client, File file) async {
 
 `rxdart` добавляет `BehaviorSubject` (стрим с текущим значением), `debounceTime` (ждать паузу) и `switchMap` (отменять предыдущий внутренний стрим); все они по-прежнему возвращают обычный `Stream`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/streams/#q-804)
+[Полный ответ →](https://irbisa.com/ru/topic/streams/what-does-rxdart-add-on-top-of-dart-async-behaviorsubject-debouncetime/)
 
 ### 16. Репозиторий на каждом опросе присылает идентичный список, и страница каждый раз перестраивается; вы добавили `distinct()`, но ничего не изменилось: почему?
 
@@ -185,7 +185,7 @@ class ChatController {
 
 Стримы описывают состояние как последовательность значений: источник выдаёт новое неизменяемое состояние, виджеты перестраиваются через `StreamBuilder`. У голого стрима нет текущего значения, воспроизведения для поздних виджетов и владельца, поэтому берут Bloc, Riverpod или `BehaviorSubject`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/streams/#q-60816)
+[Полный ответ →](https://irbisa.com/ru/topic/streams/how-are-streams-used-for-state-management-in-flutter/)
 
 ### 21. Что такое backpressure и как с ним работают single-subscription и broadcast стримы?
 

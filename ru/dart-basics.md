@@ -14,25 +14,25 @@
 
 `var` просит компилятор вывести статический тип из инициализатора; `dynamic` выключает статическую проверку типов; `Object?` является настоящим типом, который принимает любое значение, но почти ничего не даёт вызвать, пока вы не проверите, что внутри.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-60101)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/what-is-the-difference-between-var-dynamic-and-object-in-dart/)
 
 ### 3. В чём разница между `final` и `const` в Dart?
 
 Оба значат, что переменной присваивают значение один раз. `final` получает значение в рантайме, когда выполняется эта строка; `const` должен быть константой времени компиляции, а созданный объект глубоко неизменяем и канонизирован: это один общий экземпляр.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-3)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/what-is-the-difference-between-final-and-const-in-dart/)
 
 ### 4. Что такое sound null safety в Dart и чем отличаются nullable и non-nullable типы?
 
 Тип без `?` никогда не может содержать `null`, и компилятор это гарантирует; `String?` явно разрешает `null`. «Sound» (надёжная) означает, что гарантия действует и в рантайме: non-nullable переменная никогда не бывает `null`, и компилятор может на это опираться.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-1)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/what-is-sound-null-safety-in-dart/)
 
 ### 5. Что делают null-aware операторы `?.`, `??`, `??=`, `?..`, `...?` и оператор `!`?
 
 Они обрабатывают `null` без `if`: `?.` обращается к члену, только если получатель не null, `??` подставляет запасное значение, `??=` присваивает, только если переменная null, а `!` утверждает, что значение не null, и бросает исключение, если это не так.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-60111)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/what-do-the-null-aware-operators-and-the-operator-do/)
 
 ### 6. Что делают `is`, `is!` и `as` в Dart и почему `as` может упасть в рантайме, а `is` не может?
 
@@ -44,37 +44,37 @@
 
 По умолчанию параметр позиционный и обязательный. Параметры в `[ ]` необязательные и позиционные; параметры в `{ }` именованные, необязательные, если не помечены `required`, и передаются по имени в любом порядке.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-77)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/what-is-the-difference-between-positional-named-and-optional-parameters-in-dart/)
 
 ### 8. Что такое стрелочные функции, анонимные функции и замыкания в Dart?
 
 В Dart функция является значением: её можно положить в переменную, передать в другую функцию и вернуть. Стрелочная функция использует короткий синтаксис тела, у анонимной функции нет имени, а замыканием называют функцию, которая продолжает пользоваться переменными той области, где её создали.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-4)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/what-are-arrow-functions-anonymous-functions-and-closures-in-dart/)
 
 ### 9. Что такое `typedef` в Dart и как объявить тип функции?
 
 Тип функции описывает сигнатуру: `void Function(String)` значит «принимает `String`, ничего не возвращает». `typedef` даёт имя любому типу, чаще всего сигнатуре колбэка, чтобы написать её один раз, а не повторять везде.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-76)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/what-is-a-typedef-in-dart/)
 
 ### 10. Что может содержать `enum` в Dart начиная с Dart 2.17 (поля, `const`-конструктор, методы, `implements`) и как превратить значение в `String` и обратно?
 
 Начиная с Dart 2.17 enum является классом с фиксированным набором константных экземпляров: у него бывают `final`-поля, `const`-конструктор, методы и геттеры, и он может реализовать интерфейсы. `value.name` даёт `String`, а `Plan.values.byName(s)` превращает строку обратно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-60117)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/what-can-a-dart-enum-hold-since-dart-2-17-fields-a-const-constructor-methods/)
 
 ### 11. Чем отличаются `List`, `Set` и `Map` и какие методы коллекций должен знать каждый Dart-разработчик?
 
 Выбирайте по тому, как будете читать данные: `List` хранит порядок и допускает дубликаты, `Set` хранит уникальные значения с быстрым `contains`, `Map` ищет значения по уникальному ключу. Все три обобщённые, а у `List` и `Set` общие методы `Iterable`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-5)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/what-is-the-difference-between-list-set-and-map/)
 
 ### 12. Как работают каскад `..`, spread `...` и collection `if` / `for` в Dart?
 
 Каскад `..` выполняет несколько операций над одним объектом и возвращает этот объект. Spread `...` вставляет все элементы одной коллекции в литерал другой, а collection `if` / `for` добавляют элементы по условию или в цикле прямо внутри литерала.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-65)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/how-do-the-cascade-the-spread-and-collection-if-for-work-in-dart/)
 
 ### 13. Что выведет этот код и как Dart передаёт объекты в переменные и функции?
 
@@ -152,13 +152,13 @@ void main() {
 
 Опасный код оборачивают в `try`, конкретные типы обрабатывают через `on Type`, объект и стек-трейс получают через `catch (e, st)`, а очистку делают в `finally`. `Exception` обозначает ожидаемый сбой, который нужно обработать; `Error` служит признаком бага, который надо чинить, а не ловить.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-60102)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/how-does-error-handling-work-in-dart/)
 
 ### 17. Для чего в Dart нужен `assert` и почему проверку данных в продакшене нужно делать через `throw`, а ветки только для debug оформлять через `kDebugMode`?
 
 `assert(condition, message)` проверяет ваши собственные допущения во время разработки. Он работает только в debug-сборке и вырезается из profile и release, поэтому плохое значение, которое assert ловит у вас на машине, в сборке из стора проходит молча.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-60103)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/what-is-assert-for-in-dart/)
 
 ### 18. Что выведет этот код и почему цикл `for` и цикл `while` ведут себя по-разному?
 
@@ -210,7 +210,7 @@ class ProfileController {
 
 `identical(a, b)` проверяет, указывают ли две ссылки на один и тот же объект в памяти; `==` проверяет равенство так, как его определил класс. По умолчанию `==` проверяет идентичность, пока класс его не переопределит, как это делают `String`, `int` и value-классы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-60112)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/what-is-the-difference-between-and-identical-in-dart/)
 
 ### 21. Почему `0.1 + 0.2 == 0.3` в Dart даёт false и как хранить и считать деньги?
 
@@ -222,4 +222,4 @@ class ProfileController {
 
 `DateTime` хранит момент времени (микросекунды с 1970 года по UTC) и флаг `isUtc`; часового пояса в нём нет. Храните и передавайте UTC с явным `Z`, вызывайте `toLocal()` только для отображения, а моменты сравнивайте через `isAtSameMomentAs`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/#q-60109)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-basics/how-do-utc-and-local-datetime-values-differ-in-dart/)

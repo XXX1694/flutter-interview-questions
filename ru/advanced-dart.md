@@ -8,13 +8,13 @@
 
 Изолят представляет собой независимый Dart-воркер со своей памятью и своим event loop, поэтому он выполняется по-настоящему параллельно с UI-изолятом. Выносить в него стоит работу, которая нагружает CPU и на главном изоляте заняла бы дольше кадра (около 16 мс).
 
-[Полный ответ →](https://irbisa.com/ru/topic/advanced-dart/#q-21)
+[Полный ответ →](https://irbisa.com/ru/topic/advanced-dart/what-is-an-isolate-in-dart/)
 
 ### 2. Что на самом деле делает модификатор `late` и когда он неуместен?
 
 `late` позволяет присвоить non-nullable переменную после объявления. Компилятор перестаёт проверять, что она задана, а чтение до первого присваивания бросает `LateInitializationError` во время выполнения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/advanced-dart/#q-60903)
+[Полный ответ →](https://irbisa.com/ru/topic/advanced-dart/what-does-the-late-modifier-actually-do/)
 
 ### 3. В крашлоге `Bad state: No element`, и стектрейс указывает на вызов `firstWhere`. Что произошло и что писать вместо этого?
 
@@ -26,7 +26,7 @@
 
 Дженерик-класс или функция принимает параметр типа, который подставляет вызывающий код: `Page<T>` превращается в `Page<User>`. Ограничение вроде `T extends Comparable<T>` сужает набор допустимых типов и позволяет телу вызывать методы этого типа.
 
-[Полный ответ →](https://irbisa.com/ru/topic/advanced-dart/#q-1101)
+[Полный ответ →](https://irbisa.com/ru/topic/advanced-dart/how-do-generics-and-type-bounds-work-in-dart/)
 
 ### 5. Найдите баг: `markSeen` падает во время выполнения вместо того, чтобы запомнить, что фото просмотрено.
 
@@ -88,7 +88,7 @@ void main() {
 
 Генератор выдаёт последовательность по одному значению через `yield`. Функция `sync*` возвращает `Iterable`, значения которого вычисляются по запросу; функция `async*` возвращает `Stream` и может делать `await` между значениями.
 
-[Полный ответ →](https://irbisa.com/ru/topic/advanced-dart/#q-1104)
+[Полный ответ →](https://irbisa.com/ru/topic/advanced-dart/what-are-sync-and-async-generators/)
 
 ### 9. Что выведет эта программа с генератором `sync*`?
 
@@ -154,7 +154,7 @@ void main() {
 
 В Dart поколенческий сборщик мусора. Новые объекты попадают в небольшое молодое пространство, которое scavenger чистит, копируя выживших; объекты, прожившие достаточно долго, переводятся в старое пространство, которое в основном конкурентный mark-sweep собирает и иногда уплотняет.
 
-[Полный ответ →](https://irbisa.com/ru/topic/advanced-dart/#q-60916)
+[Полный ответ →](https://irbisa.com/ru/topic/advanced-dart/how-does-darts-garbage-collector-work-young-and-old-generation/)
 
 ### 14. Есть ли в Dart рефлексия? Почему `dart:mirrors` недоступен во Flutter и чем его заменяют?
 

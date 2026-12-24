@@ -8,7 +8,7 @@ Unit tests, widget tests, integration tests, mocking. Middle · 25 questions.
 
 Unit tests check one function or class, widget tests render one widget or screen without a device, and integration tests drive the whole app on an emulator or phone. Write many unit tests, fewer widget tests and a handful of integration tests.
 
-[Full answer →](https://irbisa.com/topic/testing/#q-26)
+[Full answer →](https://irbisa.com/topic/testing/what-are-the-three-types-of-tests-in-flutter/)
 
 ### 2. How do you structure a unit test in Dart: `test`, `group`, `setUp`/`tearDown` and `expect`?
 
@@ -20,7 +20,7 @@ A test file has a `main()` with `test('description', body)` calls grouped by `gr
 
 `testWidgets` gives you a `WidgetTester`: build the widget with `pumpWidget`, locate elements with `find`, act with `tap` or `enterText`, call `pump` to rebuild, and assert with `expect(finder, findsOneWidget)`.
 
-[Full answer →](https://irbisa.com/topic/testing/#q-61413)
+[Full answer →](https://irbisa.com/topic/testing/how-do-you-write-a-widget-test/)
 
 ### 4. What is the difference between a mock, a stub and a fake, and when do you hand-write a fake instead of using mocktail?
 
@@ -82,7 +82,7 @@ Provide the scope the widget reads from, usually by wrapping it in a `MaterialAp
 
 Widget tests run on a fake clock: `pump` renders one frame and can move time forward, `pumpAndSettle` pumps until no frame is scheduled, `pumpFrames` steps through a fixed span, and `runAsync` escapes to the real clock for real I/O.
 
-[Full answer →](https://irbisa.com/topic/testing/#q-14002)
+[Full answer →](https://irbisa.com/topic/testing/what-is-the-difference-between-pump-pumpandsettle-pumpframes-and-runasync/)
 
 ### 9. This widget test fails with `pumpAndSettle timed out`: what is going on, and how do you fix it?
 
@@ -136,31 +136,31 @@ Never sleep in a test. Run the code inside `fakeAsync` and move time forward you
 
 Fake your repository for widget and bloc tests, and swap the HTTP client itself only when the code under test is the HTTP layer. A test that reaches a real server is slow, flaky and can change real data.
 
-[Full answer →](https://irbisa.com/topic/testing/#q-14004)
+[Full answer →](https://irbisa.com/topic/testing/how-do-you-test-code-that-makes-http-calls-without-hitting-the-real-network/)
 
 ### 16. How do you widget-test a screen whose state lives in Riverpod or BLoC?
 
 Replace what the state layer depends on, not the widgets: override providers in a `ProviderScope`, or hand the screen a mocked bloc through `BlocProvider.value`, then assert on what is rendered.
 
-[Full answer →](https://irbisa.com/topic/testing/#q-14006)
+[Full answer →](https://irbisa.com/topic/testing/how-do-you-widget-test-a-screen-whose-state-lives-in-riverpod-or-bloc/)
 
 ### 17. How do you write golden tests in Flutter, and how do you keep them stable and out of the fast test loop?
 
 A golden test renders a widget, compares the pixels with a committed PNG through `matchesGoldenFile`, and fails on any difference; `flutter test --update-goldens` regenerates the image after an intended change.
 
-[Full answer →](https://irbisa.com/topic/testing/#q-52)
+[Full answer →](https://irbisa.com/topic/testing/how-do-you-write-golden-tests-in-flutter/)
 
 ### 18. How do you write integration tests with `integration_test`, and when do you need patrol?
 
 `integration_test` runs ordinary `testWidgets` code against the real app on an emulator or device, with real plugins and the real engine; patrol builds on it to also drive native UI such as permission dialogs and notifications.
 
-[Full answer →](https://irbisa.com/topic/testing/#q-14003)
+[Full answer →](https://irbisa.com/topic/testing/how-do-you-write-integration-tests-with-integration-test/)
 
 ### 19. How do you measure code coverage in a Flutter project, and how should CI use it?
 
 `flutter test --coverage` writes `coverage/lcov.info`; strip generated files from it, then gate in CI on coverage of the changed lines rather than on a fixed total percentage.
 
-[Full answer →](https://irbisa.com/topic/testing/#q-14005)
+[Full answer →](https://irbisa.com/topic/testing/how-do-you-measure-code-coverage-in-a-flutter-project/)
 
 ### 20. You refactored a repository's internals without changing behaviour and thirty tests went red: what were those tests doing wrong?
 
@@ -172,7 +172,7 @@ They asserted on how the code works instead of what it does, so a refactor (the 
 
 Red, green, refactor: write a failing test for the next behaviour, make it pass with the simplest code, then clean up. The bigger payoff is design: code written test-first ends up with injected dependencies and small units that need no widget tree.
 
-[Full answer →](https://irbisa.com/topic/testing/#q-61416)
+[Full answer →](https://irbisa.com/topic/testing/do-you-practise-tdd/)
 
 ### 22. Your widget throws inside `build` on bad data, and the test dies with that exception: how do you assert on it instead?
 

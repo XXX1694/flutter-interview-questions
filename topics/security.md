@@ -8,13 +8,13 @@ Secure storage, certificate pinning, obfuscation, OWASP mobile top 10. Senior ·
 
 Treat the client as hostile: keep real secrets on the server, keep long-lived tokens in the Keychain or Keystore, talk HTTPS only, and let the server make every authorization decision. The OWASP Mobile Top 10 (2024) groups these into categories M1-M10.
 
-[Full answer →](https://irbisa.com/topic/security/#q-35)
+[Full answer →](https://irbisa.com/topic/security/what-are-the-key-security-practices-for-a-flutter-app/)
 
 ### 2. How do you securely store tokens and other sensitive data on the device?
 
 Put tokens and keys in `flutter_secure_storage`, which hands them to the iOS Keychain or to a Keystore-backed cipher on Android, keep the access token in memory, and never store the password. `SharedPreferences`, unencrypted Hive and plain files are readable from a backup or a rooted phone.
 
-[Full answer →](https://irbisa.com/topic/security/#q-62113)
+[Full answer →](https://irbisa.com/topic/security/how-do-you-securely-store-tokens-and-other-sensitive-data-on-the-device/)
 
 ### 3. Review this sign-in code: what security problems do you see, and how would you fix each one?
 
@@ -42,7 +42,7 @@ Four problems: the tokens sit in a plain preferences file, the access token is p
 
 First decide which kind of key it is: a publishable identifier can ship, a real secret never does. Anything the app can read at runtime, an attacker with the binary can read too.
 
-[Full answer →](https://irbisa.com/topic/security/#q-62104)
+[Full answer →](https://irbisa.com/topic/security/a-third-party-service-gives-you-an-api-key-to-put-in-the-app/)
 
 ### 5. What are App Transport Security and Network Security Config, and when do you have to touch them in a Flutter app?
 
@@ -54,7 +54,7 @@ They are OS-level network rules enforced by platform HTTP stacks such as URLSess
 
 Obfuscation replaces class, method and field names in the release binary with short meaningless tokens, so a decompiled app is hard to read. Enable it with `--obfuscate --split-debug-info=<dir>`; the second flag writes the symbol map to a separate file.
 
-[Full answer →](https://irbisa.com/topic/security/#q-2102)
+[Full answer →](https://irbisa.com/topic/security/how-does-code-obfuscation-work-in-flutter/)
 
 ### 7. How do you avoid leaking sensitive data through logs, screenshots, and clipboard?
 
@@ -132,7 +132,7 @@ The encrypted blob was backed up and restored, but the key that opens it was not
 
 Certificate pinning means the app trusts only your server's certificate or public key, not every certificate the device happens to trust. So even if an attacker installs their own CA on the phone, the connection to your API fails instead of being read.
 
-[Full answer →](https://irbisa.com/topic/security/#q-60)
+[Full answer →](https://irbisa.com/topic/security/what-is-ssl-certificate-pinning-and-how-do-you-implement-it-in-flutter/)
 
 ### 17. This client is meant to pin the API certificate. Does it stop a proxy whose CA the device trusts, and what would you change?
 

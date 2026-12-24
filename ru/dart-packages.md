@@ -8,7 +8,7 @@
 
 Dart-пакетом считается любая папка с `pubspec.yaml`; Flutter-пакетом называют пакет, зависящий от Flutter SDK; плагин представляет собой Flutter-пакет, который вдобавок несёт платформенный код (Kotlin, Java, Swift, Objective-C, C/C++), подключаемый к приложению при сборке.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/#q-66717)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/what-is-the-difference-between-a-dart-package-a-flutter-package-and-a-flutter/)
 
 ### 2. Чем отличаются `dependencies`, `dev_dependencies` и `dependency_overrides` в `pubspec.yaml`?
 
@@ -59,7 +59,7 @@ Hosted-зависимость задаёт диапазон версий, о к�
 
 Читайте снизу: последнее предложение называет ваш пакет и две зависимости, которые не уживаются, а первая строка `Because` называет общий пакет, о версии которого они спорят. Затем двигайте ту сторону, которая может двигаться.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/#q-66704)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/flutter-pub-get-fails-with-version-solving-failed-and-a-long-because-chain/)
 
 ### 9. Что на самом деле отключает `dependency_overrides` и почему это крайняя мера?
 
@@ -105,7 +105,7 @@ Major, 2.0.0: изменения 1 и 2 по отдельности могут �
 
 Workspace (Dart 3.6+) превращает весь репозиторий в одно разрешение версий: один `pubspec.lock`, один `pub get` в корне и одна и та же версия каждой зависимости во всех пакетах. Melos добавляет то, чего pub не делает: скрипты по всем пакетам, версионирование и changelog.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/#q-66711)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/what-do-pub-workspaces-change-in-a-monorepo/)
 
 ### 14. Транзитивная зависимость, которую вы не выбирали, выпустила сломанный патч, и сборка начала падать. Что вы делаете первым делом?
 
@@ -117,25 +117,25 @@ Workspace (Dart 3.6+) превращает весь репозиторий в о
 
 Это федеративный плагин: Dart API, платформенный интерфейс и реализация под каждую платформу живут в отдельных пакетах, поэтому платформу можно добавить или починить без владельца плагина. Приложение зависит только от app-facing пакета.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/#q-66713)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/why-is-one-plugin-such-as-path-provider-split-into-several-packages-on-pub-dev/)
 
 ### 16. Двум пакетам в вашем pub workspace (или одному приложению) нужны разные major-версии одной зависимости. Почему pub не даст каждому свою копию и как выбраться?
 
 В Dart-программе есть ровно одна копия каждой библиотеки, определяемая её `package:` URI, поэтому pub выбирает одну версию каждого пакета на всё приложение. Разрешение версий падает, и любое настоящее решение заканчивается тем, что одно из двух ограничений сдвигается.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/#q-66715)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/two-packages-in-your-pub-workspace-or-one-app-need-different-major-versions/)
 
 ### 17. Команда обновляет зависимости дважды в год, и каждый раунд оборачивается днями тушения пожаров. Как сделать обновления рутиной?
 
 Вместо редких больших обновлений нужен ровный поток маленьких проверенных: бот каждую неделю открывает сгруппированные PR, CI проверяет каждый, а полное внимание человека нужно только для major-обновлений.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/#q-66714)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/your-team-upgrades-dependencies-twice-a-year-and-each-round-costs-days/)
 
 ### 18. Как перевести приложение на новый релиз Flutter с ломающими изменениями?
 
 Обновляйтесь в отдельной ветке с версией, зафиксированной для всей команды, отдайте механические переименования `dart fix --apply`, затем пройдитесь по заметкам о breaking changes, анализатору, тестам и нативной сборке и выпускайте через бета-трек.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/#q-66719)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-packages/how-do-you-move-an-app-to-a-new-flutter-release-that-contains-breaking-changes/)
 
 ### 19. Ключевой для приложения пакет не выпускался два года и теперь блокирует обновление Dart SDK: форкнуть, завендорить или заменить?
 

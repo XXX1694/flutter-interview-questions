@@ -32,13 +32,13 @@ DRY: у каждого знания в системе одно место. KISS:
 
 Разделите его по причинам изменений: правила валидации, вызов API, формат цен и вёрстка меняются в разное время по просьбе разных людей. Дайте каждой части своё место (state holder, репозиторий, форматтер, маленькие виджеты), чтобы `State` только связывал их с экраном.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-solid-principles/#q-75405)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-solid-principles/your-checkout-state-is-1-000-lines/)
 
 ### 6. Как принцип открытости/закрытости (Open/Closed) выглядит во Flutter для переиспользуемого виджета и для сервиса?
 
 Открыт для расширения, закрыт для изменения: новый случай приходит новым кодом, подключённым к существующей точке расширения, а не очередной правкой кода, который уже работает. В виджетах это слоты и билдеры вместо флагов, в сервисах интерфейс, к которому добавляют реализации.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-solid-principles/#q-75406)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-solid-principles/what-does-the-open-closed-principle-look-like-in-flutter-for-a-reusable-widget/)
 
 ### 7. Какой принцип SOLID нарушает `LimitedCart`, и почему `buyAgain` возвращает 5 для заказа из пяти товаров, когда в `LimitedCart(3)` лежат только 3?
 
@@ -85,13 +85,13 @@ int buyAgain(Cart cart, List<String> skus) {
 
 Клиенты не должны зависеть от методов, которые не вызывают. В Dart `implements SomeClass` забирает всю публичную поверхность класса, и фейк для одного экрана обрастает двадцатью методами; дайте каждому клиенту маленький ролевой интерфейс, а один класс пусть реализует несколько.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-solid-principles/#q-75410)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-solid-principles/how-does-the-interface-segregation-principle-apply-in-dart-where-every-class/)
 
 ### 11. Чем отличаются инверсия зависимостей (Dependency Inversion), внедрение зависимостей (DI) и сервис-локатор?
 
 Инверсия зависимостей описывает правило дизайна: высокоуровневый код владеет абстракцией, а низкоуровневый её реализует, поэтому зависимость направлена к бизнес-логике. Внедрение зависимостей и сервис-локатор дают два способа передать реализацию: её вталкивают снаружи или класс вытягивает её сам.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-solid-principles/#q-75411)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-solid-principles/what-is-the-difference-between-dependency-inversion-dependency-injection/)
 
 ### 12. Каждый класс в Dart уже является неявным интерфейсом. Когда стоит писать отдельный `abstract interface class` с единственным `Impl`, а когда это пустая церемония?
 

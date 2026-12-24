@@ -8,13 +8,13 @@ MVC, MVP, MVVM, Clean Architecture, Repository pattern. Middle · 22 questions.
 
 Four ways to split UI from logic. They differ in who calls whom; Flutter's reactive rebuilds make MVVM and MVI the natural fits.
 
-[Full answer →](https://irbisa.com/topic/architecture/#q-15001)
+[Full answer →](https://irbisa.com/topic/architecture/compare-mvc-mvp-mvvm-and-mvi-patterns-and-how-they-map-to-flutter/)
 
 ### 2. Explain Clean Architecture in Flutter with layers and responsibilities.
 
 Clean Architecture splits an app into three layers with one rule: dependencies point inward only. The inner layers never know about the outer ones.
 
-[Full answer →](https://irbisa.com/topic/architecture/#q-27)
+[Full answer →](https://irbisa.com/topic/architecture/explain-clean-architecture-in-flutter-with-layers-and-responsibilities/)
 
 ### 3. What does Flutter's official architecture guide recommend, and how does it differ from Clean Architecture?
 
@@ -26,13 +26,13 @@ The guide on docs.flutter.dev recommends MVVM in two layers: a UI layer of views
 
 SOLID is five rules for keeping classes small and swappable. In Flutter, Single Responsibility and Dependency Inversion pay off most; the other three mostly bite at package boundaries.
 
-[Full answer →](https://irbisa.com/topic/architecture/#q-15002)
+[Full answer →](https://irbisa.com/topic/architecture/what-does-it-mean-to-apply-solid-principles-in-flutter/)
 
 ### 5. When is Clean Architecture the wrong choice for a Flutter app, and what do you keep instead?
 
 In a small or CRUD-style app: when you cannot name the change a layer would isolate, that layer is pure cost, and there it is most of the code.
 
-[Full answer →](https://irbisa.com/topic/architecture/#q-61502)
+[Full answer →](https://irbisa.com/topic/architecture/when-is-clean-architecture-the-wrong-choice-for-a-flutter-app/)
 
 ### 6. How do you map between domain entities and data DTOs cleanly?
 
@@ -62,7 +62,7 @@ That is an anemic domain model: the entity holds data only, so the rules that de
 
 Three independent fields (`isLoading`, `error`, `items`) can hold eight combinations while the screen has four legal ones. The widget is faithfully rendering a state that should never have existed.
 
-[Full answer →](https://irbisa.com/topic/architecture/#q-61507)
+[Full answer →](https://irbisa.com/topic/architecture/qa-sends-a-screenshot-with-a-spinner-and-an-error-banner-on-screen-together/)
 
 ### 11. Which architecture rules does this `Cubit` break, and how would you restructure it?
 
@@ -141,25 +141,25 @@ The repository turns every failure into an empty list, so the cubit cannot tell 
 
 Group files by feature, not by layer: `lib/features/cart/` holds the cart's models, repository, state holder and screens together, instead of scattering them across `lib/models/`, `lib/blocs/` and `lib/screens/`.
 
-[Full answer →](https://irbisa.com/topic/architecture/#q-53)
+[Full answer →](https://irbisa.com/topic/architecture/how-do-you-structure-a-large-flutter-app-50-screens-ten-developers-so-it-stays/)
 
 ### 16. How do you split a large Flutter app into modular packages or workspaces?
 
 Move each feature into its own local package under `packages/` and let a thin `app/` package depend on them. A package sees only what it declares in `pubspec.yaml`, so the boundary becomes an explicit dependency list instead of a convention.
 
-[Full answer →](https://irbisa.com/topic/architecture/#q-15003)
+[Full answer →](https://irbisa.com/topic/architecture/how-do-you-split-a-large-flutter-app-into-modular-packages-or-workspaces/)
 
 ### 17. How do you set up dependency injection at scale (composition root, scopes, environments)?
 
 Build the whole object graph in one place (the composition root, usually `main.dart`) and pass dependencies down through constructors. Business code never looks a dependency up for itself.
 
-[Full answer →](https://irbisa.com/topic/architecture/#q-15006)
+[Full answer →](https://irbisa.com/topic/architecture/how-do-you-set-up-dependency-injection-at-scale-composition-root-scopes/)
 
 ### 18. Where in the layers do you catch, map and render errors, and when is a failure a `Result` instead of an exception?
 
 Catch transport exceptions once, in the repository, and rethrow them as a `sealed class AppError`; the view model keeps it in state and the UI `switch`es over it. An expected business outcome ("username taken", a declined card) is a returned `Result`, not an exception.
 
-[Full answer →](https://irbisa.com/topic/architecture/#q-15005)
+[Full answer →](https://irbisa.com/topic/architecture/where-in-the-layers-do-you-catch-map-and-render-errors/)
 
 ### 19. How do feature flags and A/B tests fit into a Flutter app's architecture?
 
@@ -183,4 +183,4 @@ A use case owns the sequence: it spans three repositories, which is exactly what
 
 Strangle it, don't rewrite it: freeze the old shape, build every new feature in the target shape, and migrate old code only when you already have a reason to open that file.
 
-[Full answer →](https://irbisa.com/topic/architecture/#q-61503)
+[Full answer →](https://irbisa.com/topic/architecture/you-inherit-a-flutter-app-with-logic-in-statefulwidgets-and-singletons/)

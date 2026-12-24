@@ -8,13 +8,13 @@ Debounce, Result types, LRU cache, backoff, concurrency limits, tries, stream tr
 
 Wrap a `FilledButton` in a small `StatelessWidget` that takes a `label`, a nullable `VoidCallback? onPressed` and a `loading` flag; while loading, pass `null` to `onPressed` so the button disables itself, and show a spinner over the invisible label.
 
-[Full answer →](https://irbisa.com/topic/coding-round/#q-66817)
+[Full answer →](https://irbisa.com/topic/coding-round/live-task-write-a-reusable-primary-button-with-a-label-an-onpressed-callback/)
 
 ### 2. Live task: write a widget that shows the current time and updates every second. How do you keep it accurate and leak-free?
 
 Start a one-second `Timer.periodic` in `initState`, read `DateTime.now()` inside `setState` on every tick, and cancel the timer in `dispose`; without that the timer keeps firing on a dead `State` and you get `setState() called after dispose()`.
 
-[Full answer →](https://irbisa.com/topic/coding-round/#q-66818)
+[Full answer →](https://irbisa.com/topic/coding-round/live-task-write-a-widget-that-shows-the-current-time-and-updates-every-second/)
 
 ### 3. This widget should show what the user types in the `Text` under the field, but the `Text` stays empty: what is wrong, and how do you fix it?
 
@@ -57,7 +57,7 @@ It rejects real addresses: `+` tags like `anna+shop@gmail.com`, hyphens and digi
 
 `jsonDecode` the body, cast the result to `List<dynamic>`, and map each element through a `factory Product.fromJson(Map<String, dynamic> json)`; `toJson` returns a `Map<String, dynamic>` that `jsonEncode` accepts.
 
-[Full answer →](https://irbisa.com/topic/coding-round/#q-66821)
+[Full answer →](https://irbisa.com/topic/coding-round/live-task-parse-a-json-string-holding-an-array-of-products-into-list-product/)
 
 ### 6. Live task: build a TODO list screen with add, toggle and remove. How would you structure it in the time you have?
 

@@ -14,13 +14,13 @@ Encapsulation hides state behind a public API, inheritance reuses a parent's cod
 
 A generative constructor creates a new instance; a named one like `Point.origin()` is an extra, descriptively named way to build the same class. `final` fields must be set before the body (via `this.x`, a field initializer or the initializer list) because in the body they are already read-only.
 
-[Full answer →](https://irbisa.com/topic/oop-dart/#q-6)
+[Full answer →](https://irbisa.com/topic/oop-dart/how-do-constructors-work-in-dart-generative-named-and-initializer-lists/)
 
 ### 3. What is a `factory` constructor, how does it differ from a generative one, and can it return `null` or a cached instance?
 
 A `factory` constructor does not have to create a new object: its body decides what to return (a cached instance, a singleton or a subtype). A cached instance is fine, `null` is not: under null safety a factory of `User` must return a non-null `User`.
 
-[Full answer →](https://irbisa.com/topic/oop-dart/#q-66)
+[Full answer →](https://irbisa.com/topic/oop-dart/what-is-a-factory-constructor-how-does-it-differ-from-a-generative-one/)
 
 ### 4. What does `super.key` in a widget constructor do, and when can you not use super parameters?
 
@@ -38,7 +38,7 @@ No: a class cannot have two methods or constructors with the same name and diffe
 
 A name starting with `_` is private to its library (usually the file), not to the class: code in the same file can still use it, other files cannot. A private named constructor such as `Cart._()` stops other libraries from creating or extending the class directly.
 
-[Full answer →](https://irbisa.com/topic/oop-dart/#q-60201)
+[Full answer →](https://irbisa.com/topic/oop-dart/dart-has-no-private-keyword/)
 
 ### 7. How do getters and setters work in Dart, and why can a public field become a getter without breaking callers?
 
@@ -56,19 +56,19 @@ A `static` member belongs to the class itself, not to any object: there is one c
 
 `extends` inherits a parent's implementation (one parent only), `implements` takes only its contract and makes you write every member, and `with` adds a mixin's members. An abstract class cannot be instantiated and is used either as a base to extend or as a contract to implement.
 
-[Full answer →](https://irbisa.com/topic/oop-dart/#q-7)
+[Full answer →](https://irbisa.com/topic/oop-dart/what-is-the-difference-between-extends-implements-and-with/)
 
 ### 10. What is a mixin, when do you use one instead of inheritance, and what does the `on` clause do?
 
 A mixin is a reusable set of members you add to a class with `with`, even across unrelated hierarchies. Use it for a capability several classes need that is not an is-a relationship; `on Base` restricts the mixin to subclasses of `Base`, so it may call `Base` members and `super`.
 
-[Full answer →](https://irbisa.com/topic/oop-dart/#q-78)
+[Full answer →](https://irbisa.com/topic/oop-dart/what-is-a-mixin-when-do-you-use-one-instead-of-inheritance/)
 
 ### 11. What are extension methods, what do they give you over helper functions, and when do they not apply?
 
 An extension adds methods, getters, setters or operators to a type you do not own (`String`, `DateTime`, `BuildContext`) without subclassing it. Compared to `StringUtils.capitalize(s)`, `s.capitalize()` shows up in autocomplete and chains naturally.
 
-[Full answer →](https://irbisa.com/topic/oop-dart/#q-8)
+[Full answer →](https://irbisa.com/topic/oop-dart/what-are-extension-methods-what-do-they-give-you-over-helper-functions/)
 
 ### 12. How does operator overloading work in Dart, and which operators can you overload?
 
@@ -108,19 +108,19 @@ A class that defines a `call` method can be invoked like a function: `getUserNam
 
 Flutter detects change by comparing the old object with the new one; mutate in place and they are the same object, so `ValueNotifier`, BLoC, `updateShouldNotify` and Riverpod's `select` see nothing. An immutable model plus `copyWith` gives a new object per change.
 
-[Full answer →](https://irbisa.com/topic/oop-dart/#q-60204)
+[Full answer →](https://irbisa.com/topic/oop-dart/why-are-flutter-widgets-and-models-immutable/)
 
 ### 16. What is a `const` constructor, and why does Flutter prefer `const` widgets?
 
 A `const` constructor lets an object be created at compile time; identical `const` expressions are canonicalized into one shared instance, so `const Text('Hi')` is the same object on every build. When a rebuilt parent hands Flutter that same instance, the element skips rebuilding that subtree.
 
-[Full answer →](https://irbisa.com/topic/oop-dart/#q-60207)
+[Full answer →](https://irbisa.com/topic/oop-dart/what-is-a-const-constructor/)
 
 ### 17. What do the Dart 3 class modifiers `base`, `interface`, `final`, `sealed` and `mixin class` control?
 
 They restrict what other libraries may do with a class: `base` allows only extending, `interface` only implementing, `final` neither, `sealed` fixes the set of subtypes so a `switch` can be exhaustive, and `mixin class` lets a class also be used after `with`.
 
-[Full answer →](https://irbisa.com/topic/oop-dart/#q-60203)
+[Full answer →](https://irbisa.com/topic/oop-dart/what-do-the-dart-3-class-modifiers-base-interface-final-sealed-and-mixin-class/)
 
 ### 18. Why does Flutter favour composition over inheritance, and how would you refactor a bloated `BaseScreen` base class?
 

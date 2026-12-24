@@ -8,19 +8,19 @@ build_runner, part-файлы, json_serializable, freezed, build.yaml, source_ge
 
 `build_runner` представляет собой инструмент для разработки, который прогоняет генераторы кода (builders) по пакету и записывает обычные Dart-файлы вроде `user.g.dart`. Flutter опирается на него, потому что в нём нет `dart:mirrors`: рефлексия сломала бы tree shaking и AOT-компиляцию.
 
-[Полный ответ →](https://irbisa.com/ru/topic/code-generation/#q-66417)
+[Полный ответ →](https://irbisa.com/ru/topic/code-generation/what-is-build-runner-and-why-does-dart-generate-code-at-build-time-instead/)
 
 ### 2. Зачем модели на `json_serializable` нужны `part 'user.g.dart';` и методы-обёртки (forwarders) к `_$UserFromJson`?
 
 Сгенерированные функции приватные (начинаются с `_`), поэтому должны лежать в той же библиотеке, что и ваш класс. Файл через `part` разделяет область видимости и импорты библиотеки; файл, подключённый через `import`, был бы отдельной библиотекой и не увидел бы их.
 
-[Полный ответ →](https://irbisa.com/ru/topic/code-generation/#q-66401)
+[Полный ответ →](https://irbisa.com/ru/topic/code-generation/why-does-a-json-serializable-model-need-part-user-g-dart-and-the-forwarders/)
 
 ### 3. Чем отличаются `build_runner build`, `watch` и `clean` и что сегодня делает `--delete-conflicting-outputs`?
 
 `build` генерирует один раз и завершается, `watch` продолжает работать и при каждом сохранении перегенерирует только изменённое, а `clean` удаляет кэш сборки в `.dart_tool/build`. `--delete-conflicting-outputs` (`-d`) с build_runner 2.7 ничего не делает: устаревшие файлы всегда перезаписываются.
 
-[Полный ответ →](https://irbisa.com/ru/topic/code-generation/#q-66402)
+[Полный ответ →](https://irbisa.com/ru/topic/code-generation/what-is-the-difference-between-build-runner-build-watch-and-clean/)
 
 ### 4. Как управлять именами ключей и значениями enum в `json_serializable`: `snake_case`, одно переименованное поле, пропущенное поле, неизвестное значение enum?
 
@@ -32,7 +32,7 @@ build_runner, part-файлы, json_serializable, freezed, build.yaml, source_ge
 
 Для приложения обычно нет: добавьте их в gitignore и генерируйте после каждого клона и в CI. Для публикуемого пакета да: `dart pub publish` пропускает файлы из gitignore, а пользователи пакета ваши билдеры никогда не запускают.
 
-[Полный ответ →](https://irbisa.com/ru/topic/code-generation/#q-66403)
+[Полный ответ →](https://irbisa.com/ru/topic/code-generation/should-generated-g-dart-and-freezed-dart-files-be-committed-to-git/)
 
 ### 6. Что выведет здесь `print(order.toJson())` и почему это может сломать код, который не проходит через `jsonEncode`?
 
@@ -113,7 +113,7 @@ Future<void> rename(Dio dio, String name) =>
 
 `freezed` генерирует `==` и `hashCode` по всем полям, `toString`, `copyWith`, умеющий и обнулить поле, и классы за factory-конструкторами. Обычного `sealed`-класса или `@JsonSerializable` достаточно, когда не нужны ни равенство по значению, ни `copyWith`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/code-generation/#q-66407)
+[Полный ответ →](https://irbisa.com/ru/topic/code-generation/what-does-freezed-generate-for-you/)
 
 ### 11. Эта модель компилировалась с freezed 2, а после обновления до freezed 3 падает с «Missing concrete implementations». Что изменилось?
 

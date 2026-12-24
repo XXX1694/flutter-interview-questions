@@ -26,13 +26,13 @@ Stop waiting on all five together: give each section its own request and its own
 
 Pick by direction, frequency and app state: polling for data that changes every few minutes, SSE for a one-way stream, a WebSocket when both sides talk often, push to reach a closed app. Any of them can drop events, so catch up after every reconnect.
 
-[Full answer →](https://irbisa.com/topic/flutter-system-design/#q-73704)
+[Full answer →](https://irbisa.com/topic/flutter-system-design/polling-long-polling-server-sent-events-websockets-or-push/)
 
 ### 5. How would you design an offline-first Flutter app: what the screens read, where a write goes with no network, and what the UI shows until the server confirms?
 
 Every screen renders from a local database it subscribes to, and network responses only ever land in that database. A write updates the row and appends an operation to an outbox in one transaction, the UI marks the row pending, and a sync worker sends the queue when it can.
 
-[Full answer →](https://irbisa.com/topic/flutter-system-design/#q-73705)
+[Full answer →](https://irbisa.com/topic/flutter-system-design/how-would-you-design-an-offline-first-flutter-app/)
 
 ### 6. Two devices edit the same note offline and both sync later. How do you resolve the conflict (last write wins, field merge, CRDT), and what does each choice cost?
 
@@ -98,7 +98,7 @@ Cut the volume at every stage: subscribe only to the instruments on screen, deco
 
 Feature code talks only to your own typed `Analytics` class, which returns at once and can never crash the caller; it stamps context, checks consent and buffers to disk. An uploader ships the buffer in batches, and each vendor is an adapter you can swap without touching features.
 
-[Full answer →](https://irbisa.com/topic/flutter-system-design/#q-73716)
+[Full answer →](https://irbisa.com/topic/flutter-system-design/how-would-you-build-analytics-and-logging-into-a-large-flutter-app-so-events/)
 
 ### 17. Product wants to rearrange the home screen without a store release. When does server-driven UI pay off in Flutter, how do you build it, and where does it backfire?
 

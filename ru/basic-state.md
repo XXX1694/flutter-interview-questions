@@ -8,19 +8,19 @@ setState, InheritedWidget, ValueNotifier. Junior · 23 вопроса.
 
 Потому что состояние, которое читают несколько виджетов или которое переживает экран, не помещается в один `State`: значения и колбэки приходится протаскивать через каждый конструктор, логику нельзя тестировать вне виджетов, а перестройки получаются слишком широкими.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-state/#q-60617)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-state/why-do-you-need-a-state-management-approach-at-all-when-setstate-exists/)
 
 ### 2. Какие подходы к управлению состоянием во Flutter вы знаете и как выбираете подход для проекта?
 
 Встроенные: `setState`, `InheritedWidget`, `ValueNotifier`/`ChangeNotifier`; пакеты: Provider, Riverpod, BLoC/Cubit, реже MobX, Redux, GetX. Правило: `setState` для локального UI, Provider или Riverpod для общего состояния, BLoC для больших команд со строгими событиями.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-state/#q-60614)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-state/which-state-management-approaches-do-you-know-in-flutter/)
 
 ### 3. Как работает `setState()`, что происходит при его вызове и почему его нельзя вызывать внутри `build()`?
 
 `setState` сразу выполняет ваше замыкание, затем помечает элемент этого `State` как «грязный» (dirty) и планирует кадр. На этом кадре Flutter снова вызывает `build()` и сравнивает новые виджеты с уже существующими элементами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-state/#q-17)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-state/how-does-setstate-work-what-happens-when-you-call-it/)
 
 ### 4. Нажатие на кнопку вызывает `setState`, но счётчик всегда показывает 0. Почему, и из-за чего ещё `setState` может «ничего не делать»?
 
@@ -45,7 +45,7 @@ class _CounterState extends State<Counter> {
 
 Поднять состояние означает перенести значение в ближайшего общего родителя виджетов, которые его читают или меняют, а затем передавать значение вниз параметром, а изменения отправлять наверх через колбэки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-state/#q-1003)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-state/what-does-it-mean-to-lift-state-up-in-flutter/)
 
 ### 6. Почему колбэк, который вы передаёте в `setState`, должен быть синхронным и что будет, если сделать его `async`?
 
@@ -94,7 +94,7 @@ class _DemoState extends State<Demo> {
 
 Это приводит к исключению: в debug «setState() called after dispose()», в release ошибка null-check. Пока вы ждёте `await`, пользователь может уйти, и `State` освобождается; `mounted` показывает, остался ли он в дереве, поэтому проверяйте его до обращения к состоянию или `context`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-state/#q-1004)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-state/what-happens-if-you-call-setstate-after-dispose/)
 
 ### 11. Чем `initState` отличается от `didChangeDependencies`?
 
@@ -131,7 +131,7 @@ class _QuantityStepperState extends State<QuantityStepper> {
 
 Когда выполняется `build`, Flutter уже обходит дерево, и пометить в этот момент как dirty предка или уже построенный виджет значило бы оставить кадр недостроенным, поэтому фреймворк отказывается.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-state/#q-60601)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-state/what-causes-the-setstate-or-markneedsbuild-called-during-build-error/)
 
 ### 14. Чекбокс внутри диалога не обновляется при вызове `setState`. Почему и как это исправить?
 
@@ -143,7 +143,7 @@ class _QuantityStepperState extends State<QuantityStepper> {
 
 `ValueNotifier<T>` устроен как `ChangeNotifier`, который хранит одно `value` и уведомляет слушателей, когда это значение заменяют. В паре с `ValueListenableBuilder` перестраивается только маленькое поддерево внутри билдера, причём без всяких пакетов.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-state/#q-1002)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-state/what-is-valuenotifier-how-does-it-differ-from-changenotifier/)
 
 ### 16. Тяжёлый график внутри `ValueListenableBuilder` перестраивается на каждом тике. Зачем у билдера параметр `child`?
 
@@ -161,19 +161,19 @@ class _QuantityStepperState extends State<QuantityStepper> {
 
 `InheritedWidget` раздаёт данные всему, что ниже него, не протаскивая их через каждый конструктор, и перестраивает только те виджеты, которые их читают. На нём построены `Theme.of`, `MediaQuery` и Provider; `updateShouldNotify` решает, перестроятся ли читатели.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-state/#q-18)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-state/what-problem-does-inheritedwidget-solve/)
 
 ### 19. Чем `InheritedWidget` отличается от Provider?
 
 Provider построен на `InheritedWidget`. Он добавляет то, чего нет у «голого» виджета: создание и освобождение объекта, перестройку зависимых, когда `ChangeNotifier` уведомляет, чтение без подписки и выбор одного поля.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-state/#q-1006)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-state/how-is-inheritedwidget-different-from-provider/)
 
 ### 20. Какие главные претензии к GetX и почему многие команды его избегают?
 
 GetX объединяет состояние, навигацию, DI, переводы и HTTP в одном пакете, построенном на глобальных синглтонах и API без контекста. Начать с ним быстро, но он прячет жизненные циклы, привязывает всё приложение к одному пакету и усложняет тестирование и обновления.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-state/#q-60616)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-state/what-are-the-main-criticisms-of-getx/)
 
 ### 21. Найдите баг в том, как этот `CartBadge` подписывается на корзину, и исправьте его.
 

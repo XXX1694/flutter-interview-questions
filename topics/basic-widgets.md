@@ -8,7 +8,7 @@ Core layout widgets: Container, Row, Column, Stack, ListView. Junior · 24 quest
 
 `SizedBox`, `Padding` and `ColoredBox` each do one job. `Container` is a convenience widget that combines size, padding, margin, decoration and transform, and builds those single-purpose widgets for you.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-13)
+[Full answer →](https://irbisa.com/topic/basic-widgets/what-is-the-difference-between-container-sizedbox-padding-and-coloredbox/)
 
 ### 2. What happens when this `Container` is built, and how do you fix it?
 
@@ -31,31 +31,31 @@ In debug it fails an assertion in the constructor: "Cannot provide both a color 
 
 The main axis is the direction the children are laid out in (horizontal for `Row`, vertical for `Column`); the cross axis is perpendicular to it. `mainAxisAlignment` places children along the main axis, `crossAxisAlignment` across it.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-14)
+[Full answer →](https://irbisa.com/topic/basic-widgets/in-row-and-column-what-do-mainaxisalignment-crossaxisalignment-and-mainaxissize/)
 
 ### 4. What is the difference between `Expanded` and `Flexible`?
 
 `Expanded` is `Flexible` with `fit: FlexFit.tight`: the child is forced to fill exactly the share of free space it was given. Plain `Flexible` lets the child stay smaller than its share.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-83)
+[Full answer →](https://irbisa.com/topic/basic-widgets/what-is-the-difference-between-expanded-and-flexible/)
 
 ### 5. What do `AspectRatio`, `FittedBox` and `ConstrainedBox` do, and when do you use each?
 
 All three change size rather than draw anything: `AspectRatio` picks a size with a fixed width-to-height ratio, `FittedBox` scales its child to fit the space, and `ConstrainedBox` adds min/max limits on top of the parent's constraints.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-60416)
+[Full answer →](https://irbisa.com/topic/basic-widgets/what-do-aspectratio-fittedbox-and-constrainedbox-do/)
 
 ### 6. How does `Stack` work with `Positioned`, and when do you use it instead of `Row` or `Column`?
 
 `Stack` paints its children on top of each other, the last one on top. Use it whenever widgets must overlap (a caption over a photo, a badge on an icon, a loader over a form), which `Row` and `Column` cannot do.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-60407)
+[Full answer →](https://irbisa.com/topic/basic-widgets/how-does-stack-work-with-positioned/)
 
 ### 7. What does `Wrap` do, and how is it different from a `Row` that overflows?
 
 `Wrap` fills a line with children and then starts a new one, like words in a paragraph; a `Row` has exactly one line, so too many children overflow it with yellow stripes. Tag chips, filters and hashtags belong in a `Wrap`.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-60404)
+[Full answer →](https://irbisa.com/topic/basic-widgets/what-does-wrap-do/)
 
 ### 8. This row works for short names but breaks on long ones. What error appears, and how do you fix it?
 
@@ -78,19 +78,19 @@ Row(
 
 `SafeArea` pads its child so it stays clear of the notch, the status bar, rounded corners and the home indicator. It reads those insets from `MediaQuery.padding` and passes down a `MediaQuery` with them removed, so a nested `SafeArea` adds nothing.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-60405)
+[Full answer →](https://irbisa.com/topic/basic-widgets/what-does-safearea-do/)
 
 ### 10. What is the difference between `ListView(children: ...)`, `ListView.builder` and a `Column` in a `SingleChildScrollView`?
 
 `ListView.builder` creates rows on demand as they scroll into view, so ten thousand items cost about one screenful. `ListView(children:)` creates every child widget up front, and a `Column` in a `SingleChildScrollView` builds and lays out all of them.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-15)
+[Full answer →](https://irbisa.com/topic/basic-widgets/what-is-the-difference-between-listview-children-listview-builder-and-a-column/)
 
 ### 11. What is the difference between `Visibility`, `Opacity` and `Offstage`?
 
 They hide a widget at different levels: `Visibility(visible: false)` removes it from the tree, `Opacity(opacity: 0)` keeps it laid out and tappable but invisible, and `Offstage` keeps it alive but takes no space, paints nothing and ignores taps.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-60412)
+[Full answer →](https://irbisa.com/topic/basic-widgets/what-is-the-difference-between-visibility-opacity-and-offstage/)
 
 ### 12. What are the Material 3 button widgets, and when do you pick each?
 
@@ -108,7 +108,7 @@ Material 3 buttons differ in emphasis, and you pick by how important the action 
 
 `Image` has a named constructor per source: `Image.asset`, `Image.network`, `Image.memory` and `Image.file`. `Image.network` is a widget; inside it uses `NetworkImage`, an `ImageProvider` that downloads and decodes and is the thing you pass where an API wants a provider, not a widget.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-402)
+[Full answer →](https://irbisa.com/topic/basic-widgets/how-do-you-show-images-from-assets-the-network-memory-and-a-file/)
 
 ### 15. How do you show a `SnackBar`, and what is `ScaffoldMessenger` for?
 
@@ -126,7 +126,7 @@ Wrap the screen in `DefaultTabController(length: n)`, put a `TabBar` in `AppBar.
 
 Each parent passes its child min/max constraints, the child picks a size within them, and the parent decides where to place it. A child cannot break its constraints: under a **tight** constraint (`min == max`) there is exactly one allowed size, so `width: 300` is silently clamped to it.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-60406)
+[Full answer →](https://irbisa.com/topic/basic-widgets/explain-constraints-go-down-sizes-go-up-parent-sets-position/)
 
 ### 18. Putting a `ListView` inside a `Column` throws a layout error. What causes it, and what are the fixes?
 
@@ -194,13 +194,13 @@ class _HomeShellState extends State<HomeShell> {
 
 An implicit animation animates a property for you whenever its value changes. An explicit one gives you an `AnimationController` that you start, stop, repeat and reverse yourself. Start with implicit; take a controller only when the animation has a life of its own.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-60402)
+[Full answer →](https://irbisa.com/topic/basic-widgets/what-is-the-difference-between-implicit-and-explicit-animations/)
 
 ### 23. How does `CustomPainter` work, and when would you use it?
 
 `CustomPainter` gives you a `Canvas` to draw what widgets cannot express: charts, progress rings, signatures, custom shapes. You extend it, implement `paint(canvas, size)` and `shouldRepaint(oldDelegate)`, and pass it to a `CustomPaint` widget.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-45)
+[Full answer →](https://irbisa.com/topic/basic-widgets/how-does-custompainter-work/)
 
 ### 24. Find the bug: this upload ring stays at its first value, although the parent calls `setState` and passes a new `RingPainter(_progress)`.
 

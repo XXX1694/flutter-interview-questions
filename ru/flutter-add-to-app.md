@@ -8,31 +8,31 @@ FlutterEngine, несколько engine, встраивание в сущест
 
 Add-to-app встраивает Flutter-экраны в существующее Android- или iOS-приложение вместо переписывания. Модуль представляет собой Flutter-проект, собираемый как библиотека для хоста: своей оболочки приложения у него нет, а `.android` и `.ios` лишь сгенерированные обёртки, которые не редактируют.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/#q-71901)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/what-is-add-to-app-and-how-is-a-flutter-module-created-with-flutter-create-t/)
 
 ### 2. Чем `FlutterEngine` отличается от `FlutterActivity` или `FlutterViewController`, который его показывает?
 
 `FlutterEngine` выполняет ваш Dart-код: изолят, каналы, плагины и рендерер. `FlutterActivity`, `FlutterFragment` и `FlutterViewController` служат лишь нативными контейнерами, которые дают engine поверхность для отрисовки и передают ему ввод и события жизненного цикла.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/#q-71902)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/what-is-the-difference-between-a-flutterengine-and-the-flutteractivity/)
 
 ### 3. Как добавить Flutter-модуль в существующее iOS-приложение: через SwiftPM, CocoaPods или готовые фреймворки?
 
 Сегодня документированный путь ведёт через Swift Package Manager: `flutter build swift-package --platform ios` создаёт локальный пакет, который вы подключаете в Xcode. CocoaPods (`podhelper.rb`) и xcframework из `flutter build ios-framework` ещё работают, но считаются устаревшими.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/#q-71903)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/how-do-you-add-a-flutter-module-to-an-existing-ios-app/)
 
 ### 4. Как добавить Flutter-модуль в существующее Android-приложение (как зависимость на исходники или как AAR) и чем платите в каждом случае?
 
 Либо подключите Gradle-проект модуля в сборку хоста (`include_flutter.groovy`, затем `implementation(project(":flutter"))`), либо опубликуйте AAR командой `flutter build aar` в локальный Maven-репозиторий и зависьте от них, как от любой другой библиотеки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/#q-71904)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/how-do-you-add-a-flutter-module-to-an-existing-android-app-as-a-source/)
 
 ### 5. Когда встраивать Flutter на Android как `FlutterActivity`, как `FlutterFragment`, а когда как голый `FlutterView`?
 
 `FlutterActivity` берут для полноэкранного Flutter-флоу, потому что кода нужно меньше всего; `FlutterFragment` подходит, когда Flutter является частью нативного экрана, например одной вкладкой; голый `FlutterView` нужен, только когда не подходит ни то ни другое, потому что жизненный цикл тогда подключаете вы сами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/#q-71905)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/when-do-you-embed-flutter-on-android-as-a-flutteractivity-a-flutterfragment/)
 
 ### 6. Кто регистрирует плагины, когда вы сами создаёте `FlutterEngine`, и какие плагины ломаются в add-to-app?
 
@@ -111,13 +111,13 @@ Engine одной `FlutterEngineGroup` разделяют AOT-код, шрифт
 
 Относитесь к нему как к версионированному контракту: опишите его один раз в Pigeon-файле, сгенерируйте из него Kotlin, Swift и Dart, держите его небольшим, с немногими укрупнёнными вызовами, а общим состоянием вроде сессии пусть владеет хост.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/#q-71913)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/how-do-you-design-the-api-between-a-native-host-and-a-flutter-module-so-two/)
 
 ### 14. В хосте уже есть ядро на C++ и SDK на Kotlin/Swift. Как Flutter-модулю вызывать каждое: через Pigeon, `dart:ffi`, `ffigen` или `jnigen`?
 
 Ядро на C++ вызывайте через `dart:ffi`: это один и тот же код на обеих платформах, и сериализация не нужна. Платформенные SDK по умолчанию вызывайте через Pigeon, а биндинги `jnigen` или `ffigen` рассматривайте только для широких синхронных API, потоками которых вы управляете.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/#q-71914)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-add-to-app/the-host-already-ships-a-c-core-and-a-kotlin-swift-sdk/)
 
 ### 15. Во что хост-приложению обходится Flutter-модуль по размеру загрузки и времени старта и как держать эту цену низкой?
 

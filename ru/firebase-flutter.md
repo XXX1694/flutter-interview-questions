@@ -8,13 +8,13 @@ FlutterFire, Auth, Firestore, FCM, Remote Config, Crashlytics, App Check, Supaba
 
 Запустите `flutterfire configure`, чтобы зарегистрировать приложения и сгенерировать `firebase_options.dart`, добавьте `firebase_core` и по плагину на каждый продукт, а в `main()` до `runApp` дожидайтесь только `Firebase.initializeApp()`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/#q-65803)
+[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/how-do-you-add-firebase-to-a-flutter-app/)
 
 ### 2. Как читать и писать данные Firestore во Flutter и чем `get()` отличается от `snapshots()`?
 
 `get()` читает один раз и возвращает `Future`; `snapshots()` возвращает `Stream`, который выдаёт значение сразу и потом при каждом изменении, пока вы не отмените подписку. Для записи служат `add`, `set`, `update` и `delete` на ссылке на коллекцию или документ.
 
-[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/#q-65817)
+[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/how-do-you-read-and-write-firestore-data-in-flutter/)
 
 ### 3. Чем Cloud Firestore отличается от Realtime Database и когда выбирать каждую?
 
@@ -26,13 +26,13 @@ Firestore хранит документы в коллекциях, умеет с
 
 Пакет `google_sign_in` получает Google ID-токен, `GoogleAuthProvider.credential` оборачивает его, а `signInWithCredential` обменивает на пользователя Firebase. Поломка только в сторовой сборке почти всегда означает, что не добавлен SHA-отпечаток ключа подписи Play.
 
-[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/#q-65819)
+[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/how-do-you-implement-google-sign-in-with-firebase-auth/)
 
 ### 5. На холодном старте приложение на кадр показывает экран логина, а потом прыгает на ленту. Что на самом деле делает `authStateChanges()`?
 
 `authStateChanges()` отдаёт первый `User?` только после того, как SDK восстановит сохранённую сессию с диска. Первый кадр отрисовался раньше, чем появился ответ, и вы приняли `null` за «не залогинен», отсюда экран логина.
 
-[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/#q-65802)
+[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/at-cold-start-the-app-shows-the-login-screen-for-a-frame-and-then-jumps/)
 
 ### 6. Стейджинговая сборка пишет в продовый Firestore, хотя `firebase_options.dart` вы подменили. Что всё ещё смотрит в прод?
 
@@ -109,7 +109,7 @@ Stream<List<Order>> openOrders(String uid) => db
 
 Сообщение с блоком `notification` рисует операционная система, и она намеренно не рисует его, пока приложение на переднем плане; оно приходит в `FirebaseMessaging.onMessage` как данные, и показать его должны вы сами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/#q-65809)
+[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/push-notifications-show-up-when-the-app-is-closed-but-nothing-appears-while/)
 
 ### 15. Найдите баг: после нескольких переходов по экранам один пуш в foreground показывает один и тот же баннер два-три раза.
 
@@ -139,13 +139,13 @@ class _InboxScreenState extends State<InboxScreen> {
 
 Подключение плагина ловит только нативные краши. Ошибки Dart попадают в Crashlytics, только если вы сами передаёте их через `FlutterError.onError` и `PlatformDispatcher.instance.onError`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/#q-65810)
+[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/crashlytics-is-in-the-app-users-report-crashes-every-day-and-the-dashboard/)
 
 ### 17. Что вы логируете в Firebase Analytics во Flutter-приложении и что туда попадать не должно никогда?
 
 Логируйте события, которые отвечают на продуктовые вопросы (шаги воронки, использование функций, покупки), с несколькими типизированными параметрами, явно отслеживайте экраны и никогда не отправляйте персональные данные: ни email, ни имён, ни телефонов, ни свободного текста.
 
-[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/#q-65822)
+[Полный ответ →](https://irbisa.com/ru/topic/firebase-flutter/what-do-you-log-with-firebase-analytics-in-a-flutter-app/)
 
 ### 18. На слабой сети сплэш висит восемь секунд, потому что старт ждёт Remote Config. Как это должно быть устроено?
 

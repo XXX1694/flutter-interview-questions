@@ -8,7 +8,7 @@
 
 `ChangeNotifier` представляет собой класс, который хранит состояние и после каждого изменения вызывает `notifyListeners()`; `ChangeNotifierProvider` создаёт его, кладёт в дерево виджетов и вызывает `dispose`, когда уходит из дерева.
 
-[Полный ответ →](https://irbisa.com/ru/topic/provider/#q-61012)
+[Полный ответ →](https://irbisa.com/ru/topic/provider/what-are-changenotifier-and-changenotifierprovider/)
 
 ### 2. Нажатие на +1 не меняет число на экране, а в debug нажатие падает. Что не так с этим виджетом?
 
@@ -38,7 +38,7 @@ class CounterView extends StatelessWidget {
 
 `MultiProvider` даёт плоскую запись вложенных провайдеров (то же дерево, только читаемое). `lazy` определяет, когда вызывается `create`: при первом чтении (по умолчанию) или сразу при монтировании провайдера.
 
-[Полный ответ →](https://irbisa.com/ru/topic/provider/#q-10002)
+[Полный ответ →](https://irbisa.com/ru/topic/provider/what-is-multiprovider-and-what-does-the-lazy-flag-on-a-provider-control/)
 
 ### 4. Переключатель ниже не двигается при нажатии, хотя `darkMode` действительно меняется. Почему?
 
@@ -68,13 +68,13 @@ Widget build(BuildContext context) {
 
 `watch` возвращает значение и перестраивает весь виджет на каждое уведомление, `read` возвращает его один раз без подписки, `select` перестраивает только когда меняется одно производное значение, а `Consumer` перестраивает только свой builder. Правило: `read` используют в колбэках, а остальные три в `build`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/provider/#q-22)
+[Полный ответ →](https://irbisa.com/ru/topic/provider/what-is-the-difference-between-context-watch-context-read-context-select/)
 
 ### 6. Чем отличаются `Provider`, `ChangeNotifierProvider`, `FutureProvider` и `StreamProvider`?
 
 Они отличаются тем, что заставляет зависимые виджеты перестраиваться: `Provider` отдаёт значение и не подписывается на него, `ChangeNotifierProvider` перестраивает по `notifyListeners()`, а `FutureProvider` и `StreamProvider` отдают последний результат `Future` или `Stream`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/provider/#q-10003)
+[Полный ответ →](https://irbisa.com/ru/topic/provider/what-is-the-difference-between-provider-changenotifierprovider-futureprovider/)
 
 ### 7. Чем отличается `ChangeNotifierProvider(create: ...)` от `ChangeNotifierProvider.value` и кто вызывает `dispose` у объекта?
 
@@ -86,7 +86,7 @@ Widget build(BuildContext context) {
 
 Оба подписываются на одно значение, вычисленное из провайдера, и перестраивают только когда это значение меняется, а `Consumer` и `watch` перестраивают на каждый `notifyListeners()`, что бы ни изменилось.
 
-[Полный ответ →](https://irbisa.com/ru/topic/provider/#q-10006)
+[Полный ответ →](https://irbisa.com/ru/topic/provider/what-do-selector-and-context-select-do/)
 
 ### 9. Найдите баг: после `add()` новый товар так и не появляется в списке корзины, хотя нотифаер меняется.
 
@@ -189,13 +189,13 @@ class _OrdersPageState extends State<OrdersPage> {
 
 На двух уровнях: нотифаер отдельно, как обычный Dart-код с моками зависимостей, и экран в виджет-тесте с нотифаером, подставленным через `ChangeNotifierProvider.value`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/provider/#q-10004)
+[Полный ответ →](https://irbisa.com/ru/topic/provider/how-do-you-test-a-screen-that-depends-on-provider/)
 
 ### 17. Чем Riverpod отличается от Provider, какие проблемы Provider он решает и когда всё же стоит выбрать Provider?
 
 Автор тот же: Riverpod представляет собой переработку, в которой поиск зависимостей больше не идёт через дерево виджетов. Провайдеры являются глобальными типизированными объектами, поэтому нет `ProviderNotFoundException` и не нужен `BuildContext`. Для нового кода берите Riverpod; в работающем приложении на Provider оставайтесь.
 
-[Полный ответ →](https://irbisa.com/ru/topic/provider/#q-10001)
+[Полный ответ →](https://irbisa.com/ru/topic/provider/how-does-riverpod-differ-from-provider-which-provider-problems-does-it-fix/)
 
 ### 18. Расскажите, что на самом деле происходит, когда виджет вызывает `context.watch<T>()`.
 

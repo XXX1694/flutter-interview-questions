@@ -134,7 +134,7 @@ Two bugs. `GestureDetector` asserts when pan and scale callbacks are both set, b
 
 A `Draggable<T>` carries a typed `data` payload and shows `feedback` under the finger; a `DragTarget<T>` accepts it in `onAcceptWithDetails`. The feedback is built in the `Overlay`, so it inherits nothing from the screen around the card: no `Material` and no screen-level providers.
 
-[Full answer →](https://irbisa.com/topic/gestures-input/#q-69009)
+[Full answer →](https://irbisa.com/topic/gestures-input/how-do-you-build-drag-and-drop-with-draggable-and-dragtarget/)
 
 ### 13. Find the bug: the sticker jumps down and sideways the moment the user starts dragging it, then follows the finger at an offset.
 

@@ -8,13 +8,13 @@ MVC, MVP, MVVM, Clean Architecture, паттерн Repository. Middle · 22 во
 
 Четыре способа отделить UI от логики. Различаются тем, кто кого вызывает; реактивные перестроения Flutter делают естественными MVVM и MVI.
 
-[Полный ответ →](https://irbisa.com/ru/topic/architecture/#q-15001)
+[Полный ответ →](https://irbisa.com/ru/topic/architecture/compare-mvc-mvp-mvvm-and-mvi-patterns-and-how-they-map-to-flutter/)
 
 ### 2. Объясните Clean Architecture во Flutter: слои и зоны ответственности.
 
 Clean Architecture делит приложение на три слоя с одним правилом: зависимости направлены только внутрь. Внутренние слои ничего не знают о внешних.
 
-[Полный ответ →](https://irbisa.com/ru/topic/architecture/#q-27)
+[Полный ответ →](https://irbisa.com/ru/topic/architecture/explain-clean-architecture-in-flutter-with-layers-and-responsibilities/)
 
 ### 3. Что рекомендует официальный гайд Flutter по архитектуре и чем он отличается от Clean Architecture?
 
@@ -26,13 +26,13 @@ Clean Architecture делит приложение на три слоя с од�
 
 SOLID объединяет пять правил, чтобы классы оставались маленькими и заменяемыми. Во Flutter больше всего окупаются Single Responsibility и Dependency Inversion; остальные три работают в основном на границах пакетов.
 
-[Полный ответ →](https://irbisa.com/ru/topic/architecture/#q-15002)
+[Полный ответ →](https://irbisa.com/ru/topic/architecture/what-does-it-mean-to-apply-solid-principles-in-flutter/)
 
 ### 5. Когда Clean Architecture оказывается неверным выбором для Flutter-приложения и что оставить вместо неё?
 
 В маленьком или CRUD-приложении: если вы не можете назвать изменение, которое изолировал бы слой, этот слой превращается в чистые расходы, а там это почти весь код.
 
-[Полный ответ →](https://irbisa.com/ru/topic/architecture/#q-61502)
+[Полный ответ →](https://irbisa.com/ru/topic/architecture/when-is-clean-architecture-the-wrong-choice-for-a-flutter-app/)
 
 ### 6. Как чисто маппить между доменными entity и data DTO?
 
@@ -62,7 +62,7 @@ SOLID объединяет пять правил, чтобы классы ост
 
 Три независимых поля (`isLoading`, `error`, `items`) дают восемь комбинаций, а законных у экрана всего четыре. Виджет честно рисует состояние, которого не должно было существовать.
 
-[Полный ответ →](https://irbisa.com/ru/topic/architecture/#q-61507)
+[Полный ответ →](https://irbisa.com/ru/topic/architecture/qa-sends-a-screenshot-with-a-spinner-and-an-error-banner-on-screen-together/)
 
 ### 11. Какие архитектурные правила нарушает этот `Cubit` и как бы вы его переделали?
 
@@ -141,25 +141,25 @@ class OrdersRepository {
 
 Группируйте файлы по фичам, а не по слоям: в `lib/features/cart/` лежат модели, репозиторий, state holder и экраны корзины, а не разбросаны по `lib/models/`, `lib/blocs/` и `lib/screens/`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/architecture/#q-53)
+[Полный ответ →](https://irbisa.com/ru/topic/architecture/how-do-you-structure-a-large-flutter-app-50-screens-ten-developers-so-it-stays/)
 
 ### 16. Как разбить большое Flutter-приложение на модульные пакеты или workspaces?
 
 Вынесите каждую фичу в отдельный локальный пакет в `packages/`, а тонкий пакет `app/` пусть зависит от них. Пакет видит только то, что объявил в `pubspec.yaml`, поэтому граница из договорённости становится явным списком зависимостей.
 
-[Полный ответ →](https://irbisa.com/ru/topic/architecture/#q-15003)
+[Полный ответ →](https://irbisa.com/ru/topic/architecture/how-do-you-split-a-large-flutter-app-into-modular-packages-or-workspaces/)
 
 ### 17. Как настроить dependency injection в масштабе (composition root, scope-ы, окружения)?
 
 Стройте весь граф объектов в одном месте (composition root, обычно `main.dart`) и передавайте зависимости вниз через конструкторы. Бизнес-код никогда не достаёт зависимость сам.
 
-[Полный ответ →](https://irbisa.com/ru/topic/architecture/#q-15006)
+[Полный ответ →](https://irbisa.com/ru/topic/architecture/how-do-you-set-up-dependency-injection-at-scale-composition-root-scopes/)
 
 ### 18. Где по слоям вы ловите, преобразуете и показываете ошибки и когда сбой оформляют как `Result`, а не как исключение?
 
 Ловите транспортные исключения один раз, в репозитории, и перебрасывайте их как `sealed class AppError`; view model кладёт её в состояние, а UI делает по ней `switch`. Ожидаемый бизнес-исход («логин занят», отказ карты) возвращается как `Result`, а не как исключение.
 
-[Полный ответ →](https://irbisa.com/ru/topic/architecture/#q-15005)
+[Полный ответ →](https://irbisa.com/ru/topic/architecture/where-in-the-layers-do-you-catch-map-and-render-errors/)
 
 ### 19. Как feature flag-и и A/B-тесты вписываются в архитектуру Flutter-приложения?
 
@@ -183,4 +183,4 @@ Feature flag отделяет деплой от релиза: код уезжа�
 
 Выдавливайте старый код постепенно (паттерн Strangler), а не переписывайте: зафиксируйте старую форму, все новые фичи делайте в целевой, а старое переносите только тогда, когда и так открыли этот файл.
 
-[Полный ответ →](https://irbisa.com/ru/topic/architecture/#q-61503)
+[Полный ответ →](https://irbisa.com/ru/topic/architecture/you-inherit-a-flutter-app-with-logic-in-statefulwidgets-and-singletons/)

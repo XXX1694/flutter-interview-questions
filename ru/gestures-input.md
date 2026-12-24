@@ -134,7 +134,7 @@ GestureDetector(
 
 `Draggable<T>` несёт типизированный `data` и показывает `feedback` под пальцем; `DragTarget<T>` принимает его в `onAcceptWithDetails`. Feedback строится в `Overlay`, поэтому ничего не наследует от экрана вокруг карточки: ни `Material`, ни провайдеров уровня экрана.
 
-[Полный ответ →](https://irbisa.com/ru/topic/gestures-input/#q-69009)
+[Полный ответ →](https://irbisa.com/ru/topic/gestures-input/how-do-you-build-drag-and-drop-with-draggable-and-dragtarget/)
 
 ### 13. Найдите баг: стикер в начале перетаскивания прыгает вниз и вбок, а потом едет за пальцем со смещением.
 

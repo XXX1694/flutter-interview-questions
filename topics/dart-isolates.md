@@ -8,19 +8,19 @@ Isolate.run, spawn, ports, message copying, worker pools, TransferableTypedData,
 
 Each isolate has its own heap and event loop, so no object is ever shared mutably; two isolates talk only by sending copied messages through ports. A `ReceivePort` is the inbox, its `sendPort` is the address you give the other side.
 
-[Full answer →](https://irbisa.com/topic/dart-isolates/#q-66317)
+[Full answer →](https://irbisa.com/topic/dart-isolates/how-do-receiveport-and-sendport-let-two-isolates-talk/)
 
 ### 2. Is Flutter single-threaded? Which threads does a Flutter app run, and which one executes your Dart code?
 
 Not quite: the engine uses several threads, but your Dart code runs on exactly one, the root isolate. Since Flutter 3.29 on Android and iOS that is the platform main thread; the raster thread draws on the GPU and spawned isolates run on other threads.
 
-[Full answer →](https://irbisa.com/topic/dart-isolates/#q-66316)
+[Full answer →](https://irbisa.com/topic/dart-isolates/is-flutter-single-threaded-which-threads-does-a-flutter-app-run-and-which-one/)
 
 ### 3. What is the difference between `compute()`, `Isolate.run()` and `Isolate.spawn()`, and when do you need `spawn`?
 
 `compute` and `Isolate.run` are one-shot helpers: start a worker, run one function, return one result, exit; on native platforms Flutter's `compute` simply calls `Isolate.run`. `Isolate.spawn` is the low-level primitive that gives you a long-lived isolate you talk to through ports.
 
-[Full answer →](https://irbisa.com/topic/dart-isolates/#q-66301)
+[Full answer →](https://irbisa.com/topic/dart-isolates/what-is-the-difference-between-compute-isolate-run-and-isolate-spawn/)
 
 ### 4. Find the bug: the loading spinner freezes for half a second when the report arrives, even though `load` is `async`.
 

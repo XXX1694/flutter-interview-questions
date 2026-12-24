@@ -8,31 +8,31 @@ FlutterEngine, multiple engines, embedding Flutter in an existing iOS or Android
 
 Add-to-app embeds Flutter screens into an existing Android or iOS app instead of rewriting it. A module is a Flutter project built as a library for that host: it has no real app shell of its own, and its `.android` and `.ios` folders are generated wrappers you never edit.
 
-[Full answer →](https://irbisa.com/topic/flutter-add-to-app/#q-71901)
+[Full answer →](https://irbisa.com/topic/flutter-add-to-app/what-is-add-to-app-and-how-is-a-flutter-module-created-with-flutter-create-t/)
 
 ### 2. What is the difference between a `FlutterEngine` and the `FlutterActivity` or `FlutterViewController` that shows it?
 
 The `FlutterEngine` runs your Dart code: the isolate, the channels, the plugins and the renderer. `FlutterActivity`, `FlutterFragment` and `FlutterViewController` are only native containers that give an engine a surface to draw on and pass it input and lifecycle events.
 
-[Full answer →](https://irbisa.com/topic/flutter-add-to-app/#q-71902)
+[Full answer →](https://irbisa.com/topic/flutter-add-to-app/what-is-the-difference-between-a-flutterengine-and-the-flutteractivity/)
 
 ### 3. How do you add a Flutter module to an existing iOS app: SwiftPM, CocoaPods or prebuilt frameworks?
 
 Today the documented route is Swift Package Manager: `flutter build swift-package --platform ios` generates a local package that you link in Xcode. CocoaPods (`podhelper.rb`) and `flutter build ios-framework` xcframeworks still work but are legacy.
 
-[Full answer →](https://irbisa.com/topic/flutter-add-to-app/#q-71903)
+[Full answer →](https://irbisa.com/topic/flutter-add-to-app/how-do-you-add-a-flutter-module-to-an-existing-ios-app/)
 
 ### 4. How do you add a Flutter module to an existing Android app (as a source dependency or as AARs), and what does each cost?
 
 Either include the module's Gradle project in the host build (`include_flutter.groovy`, then `implementation(project(":flutter"))`), or publish AARs with `flutter build aar` into a local Maven repository and depend on them like any other library.
 
-[Full answer →](https://irbisa.com/topic/flutter-add-to-app/#q-71904)
+[Full answer →](https://irbisa.com/topic/flutter-add-to-app/how-do-you-add-a-flutter-module-to-an-existing-android-app-as-a-source/)
 
 ### 5. When do you embed Flutter on Android as a `FlutterActivity`, a `FlutterFragment` or a bare `FlutterView`?
 
 `FlutterActivity` for a full-screen Flutter flow, because it needs the least code; `FlutterFragment` when Flutter is part of a native screen, such as one tab; a bare `FlutterView` only when neither fits, because then you wire the lifecycle yourself.
 
-[Full answer →](https://irbisa.com/topic/flutter-add-to-app/#q-71905)
+[Full answer →](https://irbisa.com/topic/flutter-add-to-app/when-do-you-embed-flutter-on-android-as-a-flutteractivity-a-flutterfragment/)
 
 ### 6. Who registers plugins when you create a `FlutterEngine` yourself, and which plugins break in add-to-app?
 
@@ -111,13 +111,13 @@ The host owns the stack between screens and Flutter owns the stack inside its ow
 
 Treat it as a versioned contract: define it once in a Pigeon file, generate Kotlin, Swift and Dart from it, keep it small and coarse-grained, and make the host the owner of shared state such as the session.
 
-[Full answer →](https://irbisa.com/topic/flutter-add-to-app/#q-71913)
+[Full answer →](https://irbisa.com/topic/flutter-add-to-app/how-do-you-design-the-api-between-a-native-host-and-a-flutter-module-so-two/)
 
 ### 14. The host already ships a C++ core and a Kotlin/Swift SDK. How should the Flutter module call each: Pigeon, `dart:ffi`, `ffigen` or `jnigen`?
 
 Call the C++ core through `dart:ffi`: it is the same code on both platforms and needs no serialisation. Call the platform SDKs through Pigeon by default, and consider `jnigen` or `ffigen` bindings only for wide, synchronous APIs whose threading you control.
 
-[Full answer →](https://irbisa.com/topic/flutter-add-to-app/#q-71914)
+[Full answer →](https://irbisa.com/topic/flutter-add-to-app/the-host-already-ships-a-c-core-and-a-kotlin-swift-sdk/)
 
 ### 15. What does adding a Flutter module cost the host app in download size and start-up time, and how do you keep that cost down?
 

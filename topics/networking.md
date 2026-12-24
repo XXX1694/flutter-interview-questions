@@ -14,7 +14,7 @@ http, Dio, REST APIs, JSON serialization, interceptors. Middle · 25 questions.
 
 Start the request once (in `initState` or in your state-management layer), keep the `Future` in a field, and let `FutureBuilder` render the three states from its snapshot.
 
-[Full answer →](https://irbisa.com/topic/networking/#q-61213)
+[Full answer →](https://irbisa.com/topic/networking/how-do-you-load-data-from-an-api-when-a-screen-opens-and-show-loading-error/)
 
 ### 3. This `fetchUser` works in the demo and crashes in production as soon as a user is deleted: what does it get wrong?
 
@@ -40,7 +40,7 @@ The term is interpolated into a URL string, so `#` starts a fragment and everyth
 
 Past a handful of endpoints, `dio`: interceptors, cancellation, multipart and a base URL come built in. For JSON, generate the code with `json_serializable`, or `freezed` when you also want immutability, `copyWith` and `==`.
 
-[Full answer →](https://irbisa.com/topic/networking/#q-24)
+[Full answer →](https://irbisa.com/topic/networking/which-http-client-and-json-serialization-approach-would-you-pick-for-a-flutter/)
 
 ### 6. Find the bug: `fetchOrders` fails on every call, although the server returns valid JSON with the expected fields.
 
@@ -75,7 +75,7 @@ Set all three: `connectTimeout` for opening the connection, `sendTimeout` for wr
 
 In Dio, extend `Interceptor` and override `onRequest`, `onResponse`, `onError`; each calls `handler.next`, `resolve` or `reject`. It runs on every request, response and error, so auth headers, logging, retries, error mapping and token refresh live in one place.
 
-[Full answer →](https://irbisa.com/topic/networking/#q-72)
+[Full answer →](https://irbisa.com/topic/networking/how-do-you-implement-request-response-interceptors-in-flutter/)
 
 ### 9. Logged-out users say the public catalog spins forever, while signed-in users are fine: what is wrong with this interceptor?
 
@@ -99,7 +99,7 @@ When there is no token, the callback never calls `handler.next`, so the request 
 
 Map once, in one place, so HTTP never leaks into business logic: a `DioException` becomes a typed failure your repositories and view models can handle without knowing what a status code is.
 
-[Full answer →](https://irbisa.com/topic/networking/#q-12004)
+[Full answer →](https://irbisa.com/topic/networking/how-do-you-map-dioexception-types-into-typed-domain-errors/)
 
 ### 11. The user leaves a screen while its request is still in flight. How do you cancel it?
 
@@ -141,13 +141,13 @@ A new client means a new connection pool, so every call repeats the DNS lookup a
 
 Retry only what is safe to repeat, back off exponentially with jitter, and let the server's `Retry-After` override your own schedule.
 
-[Full answer →](https://irbisa.com/topic/networking/#q-61206)
+[Full answer →](https://irbisa.com/topic/networking/one-call-in-twenty-fails-on-a-flaky-mobile-network/)
 
 ### 15. Five screens fire requests at once with an expired access token, and the user lands back on the login screen: what did the refresh interceptor get wrong?
 
 All five 401s started their own refresh: the first one rotated the refresh token, and the other four presented a token the server had just revoked.
 
-[Full answer →](https://irbisa.com/topic/networking/#q-61208)
+[Full answer →](https://irbisa.com/topic/networking/five-screens-fire-requests-at-once-with-an-expired-access-token-and-the-user/)
 
 ### 16. How do you upload files (multipart/form-data) in Flutter?
 
@@ -165,13 +165,13 @@ Stream the response into a temporary file, report progress from the received-byt
 
 Ask for cursor pagination: the server returns an opaque `nextCursor` and the client sends it back, so rows inserted or deleted between pages cannot repeat or skip items. Request the next page a few screens before the end, and never more than one at a time.
 
-[Full answer →](https://irbisa.com/topic/networking/#q-51)
+[Full answer →](https://irbisa.com/topic/networking/offset-or-cursor-pagination/)
 
 ### 19. How do you cache HTTP responses in a Flutter app?
 
 Three layers, each right for a different case: HTTP cache headers, an app-level cache of parsed models, and an image cache.
 
-[Full answer →](https://irbisa.com/topic/networking/#q-12002)
+[Full answer →](https://irbisa.com/topic/networking/how-do-you-cache-http-responses-in-a-flutter-app/)
 
 ### 20. How do you detect that the device went offline, and why is `connectivity_plus` alone not enough?
 
@@ -189,7 +189,7 @@ GraphQL is one endpoint where the client describes exactly the data it wants, so
 
 Open the channel with `web_socket_channel`, assume it will drop, and reconnect with exponential backoff plus jitter; add a ping so a dead socket is noticed, and reopen it when the app resumes.
 
-[Full answer →](https://irbisa.com/topic/networking/#q-12003)
+[Full answer →](https://irbisa.com/topic/networking/how-do-you-connect-to-a-websocket-and-handle-reconnection/)
 
 ### 23. The chat endpoint streams tokens as server-sent events over Dio and the stream dies after ten seconds: what is going on, and how do you parse it?
 

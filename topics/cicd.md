@@ -8,7 +8,7 @@ GitHub Actions, Fastlane, Firebase Distribution, flavors. Senior · 19 questions
 
 An APK is a package a device installs directly; an AAB (Android App Bundle) is a publishing format from which Google Play builds a slimmer APK per device, and Play requires it for new apps. Every store build is signed: a keystore on Android, a certificate plus provisioning profile on iOS.
 
-[Full answer →](https://irbisa.com/topic/cicd/#q-62212)
+[Full answer →](https://irbisa.com/topic/cicd/what-is-the-difference-between-an-apk-and-an-aab/)
 
 ### 2. How do you manage app versioning in Flutter: the version name, the build number, and who bumps them?
 
@@ -20,13 +20,13 @@ An APK is a package a device installs directly; an AAB (Android App Bundle) is a
 
 Trunk-based development with a release branch per store version: the hotfix branches from the tag of the build users have, gets the fix cherry-picked from `main`, and ships as a new patch version, while `main` keeps moving untouched.
 
-[Full answer →](https://irbisa.com/topic/cicd/#q-62216)
+[Full answer →](https://irbisa.com/topic/cicd/trunk-based-or-gitflow-for-a-mobile-app/)
 
 ### 4. What are flavors in Flutter, and how do you set up dev, staging and production builds?
 
 Flavors are build variants of one codebase: dev, staging and production compiled as separate apps that can sit side by side on one device, each with its own app id, name, icon, signing and backend.
 
-[Full answer →](https://irbisa.com/topic/cicd/#q-61)
+[Full answer →](https://irbisa.com/topic/cicd/what-are-flavors-in-flutter/)
 
 ### 5. How does `--dart-define-from-file` differ from `--flavor`, and how can a production-signed build end up calling the staging API?
 
@@ -44,7 +44,7 @@ fastlane is a Ruby tool that wraps the long sequence of signing, building and up
 
 Choose by who maintains the pipeline and where the iOS build runs: Codemagic and Bitrise give ready Mac machines and mobile steps, GitHub Actions gives full control next to the code, and Xcode Cloud covers only the Apple side.
 
-[Full answer →](https://irbisa.com/topic/cicd/#q-62214)
+[Full answer →](https://irbisa.com/topic/cicd/how-do-you-choose-between-github-actions-codemagic-bitrise-and-xcode-cloud/)
 
 ### 8. How do you sign Android and iOS builds in CI without leaking the keys?
 
@@ -62,19 +62,19 @@ On iOS the beta channel is TestFlight; on Android you choose between Firebase Ap
 
 Both stores expose upload APIs, and CI reaches them with a machine credential: a Google Cloud service account for Play and an App Store Connect API key for Apple, never a person's login.
 
-[Full answer →](https://irbisa.com/topic/cicd/#q-2203)
+[Full answer →](https://irbisa.com/topic/cicd/how-do-you-automate-play-store-and-app-store-uploads-from-ci/)
 
 ### 11. What are the usual reasons App Review or Google Play rejects a Flutter app's submission, and how do you catch them before you submit?
 
 Most rejections come from what the reviewer sees, not from Dart: a sign-in they cannot pass, permissions or data a plugin brought in undeclared, iOS metadata showing Android, or an app too thin to count. Checking the release build before each submission catches nearly all of them.
 
-[Full answer →](https://irbisa.com/topic/cicd/#q-62215)
+[Full answer →](https://irbisa.com/topic/cicd/what-are-the-usual-reasons-app-review-or-google-play-rejects-a-flutter-apps/)
 
 ### 12. The app works in debug but crashes or has no network in release. What are the usual causes, and how do you catch them before users do?
 
 A release build is a different binary: AOT-compiled, asserts stripped, shrunk by R8, signed with another key and built from the release manifest. Each of those can break something debug never exercised, and `flutter test` never builds that binary.
 
-[Full answer →](https://irbisa.com/topic/cicd/#q-62207)
+[Full answer →](https://irbisa.com/topic/cicd/the-app-works-in-debug-but-crashes-or-has-no-network-in-release/)
 
 ### 13. The iOS CI job fails with "Generated.xcconfig must exist" although the runner has your Xcode. What is a fresh checkout missing?
 
@@ -86,13 +86,13 @@ The files that `flutter pub get` generates: `ios/Flutter/Generated.xcconfig` and
 
 Split it in two: a fast CI lane on every pull request that proves the code is correct, and a CD lane on `main` or a version tag that builds signed artifacts and ships them to testers and then the stores.
 
-[Full answer →](https://irbisa.com/topic/cicd/#q-36)
+[Full answer →](https://irbisa.com/topic/cicd/how-would-you-design-a-ci-cd-pipeline-for-a-flutter-app/)
 
 ### 15. What makes a Flutter app ready for its first production release, beyond passing tests?
 
 A release-ready app can be built and signed reproducibly from CI, tells you when it breaks in the field, can be forced to update, has risky features that can be switched off remotely, and meets each store's current technical and privacy rules.
 
-[Full answer →](https://irbisa.com/topic/cicd/#q-62213)
+[Full answer →](https://irbisa.com/topic/cicd/what-makes-a-flutter-app-ready-for-its-first-production-release-beyond-passing/)
 
 ### 16. Every pull request waits 40 minutes on CI. Where does the time go in a Flutter pipeline, and what do you cut first?
 
@@ -110,7 +110,7 @@ A staged rollout limits how many users a bad build can reach, and a prepared res
 
 Shorebird ships new Dart code to an app already in the store: `shorebird release` builds the store version, `shorebird patch` fixes it, applied on the next launch. Native code, plugins and Flutter upgrades need a store release; there a minimum version checked on the server forces an update.
 
-[Full answer →](https://irbisa.com/topic/cicd/#q-62203)
+[Full answer →](https://irbisa.com/topic/cicd/what-is-code-push-with-shorebird-what-can-a-patch-change/)
 
 ### 19. A monorepo with an app and fifteen packages runs every test for a one-line change in one of them. How do you make CI test only what that change can break?
 
