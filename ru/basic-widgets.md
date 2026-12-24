@@ -8,7 +8,7 @@
 
 `SizedBox`, `Padding` и `ColoredBox` делают по одной вещи. `Container` служит виджетом-обёрткой: он объединяет размер, padding, margin, декорацию и трансформацию и сам строит из этих однозадачных виджетов нужную цепочку.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-13)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/what-is-the-difference-between-container-sizedbox-padding-and-coloredbox/)
 
 ### 2. Что произойдёт при построении этого `Container` и как это исправить?
 
@@ -31,31 +31,31 @@ Container(
 
 Главной осью называют направление, в котором выкладываются дети (горизонталь у `Row`, вертикаль у `Column`); поперечная ось перпендикулярна ей. `mainAxisAlignment` расставляет детей вдоль главной оси, а `crossAxisAlignment` расставляет их поперёк.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-14)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/in-row-and-column-what-do-mainaxisalignment-crossaxisalignment-and-mainaxissize/)
 
 ### 4. В чём разница между `Expanded` и `Flexible`?
 
 `Expanded` представляет собой `Flexible` с `fit: FlexFit.tight`: ребёнок обязан заполнить ровно выделенную ему долю свободного места. Обычный `Flexible` позволяет ребёнку остаться меньше своей доли.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-83)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/what-is-the-difference-between-expanded-and-flexible/)
 
 ### 5. Что делают `AspectRatio`, `FittedBox` и `ConstrainedBox` и когда каждый из них нужен?
 
 Все три ничего не рисуют, а меняют размер: `AspectRatio` подбирает размер с заданным соотношением ширины и высоты, `FittedBox` масштабирует ребёнка под доступное место, а `ConstrainedBox` добавляет min/max-ограничения поверх ограничений родителя.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-60416)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/what-do-aspectratio-fittedbox-and-constrainedbox-do/)
 
 ### 6. Как работает `Stack` вместе с `Positioned` и когда его выбирают вместо `Row` или `Column`?
 
 `Stack` рисует детей друг поверх друга, последний оказывается сверху. Он нужен всегда, когда виджеты должны перекрываться (подпись поверх фото, бейдж на иконке, лоадер поверх формы), а `Row` и `Column` так не умеют.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-60407)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/how-does-stack-work-with-positioned/)
 
 ### 7. Что делает `Wrap` и чем он отличается от `Row`, который переполняется?
 
 `Wrap` заполняет строку детьми и переносит остальных на новую, как слова в абзаце; у `Row` строка ровно одна, и лишние дети переполняют его с жёлтыми полосами. Теги, фильтры и хэштеги как раз и делают на `Wrap`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-60404)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/what-does-wrap-do/)
 
 ### 8. Этот ряд работает с короткими именами, но ломается на длинных. Какая ошибка появится и как её исправить?
 
@@ -78,19 +78,19 @@ Row(
 
 `SafeArea` добавляет ребёнку отступы, чтобы тот не залезал под вырез, статус-бар, скруглённые углы и индикатор «домой». Эти отступы он берёт из `MediaQuery.padding` и передаёт вниз `MediaQuery` уже без них, поэтому вложенный `SafeArea` ничего не добавляет.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-60405)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/what-does-safearea-do/)
 
 ### 10. В чём разница между `ListView(children: ...)`, `ListView.builder` и `Column` внутри `SingleChildScrollView`?
 
 `ListView.builder` создаёт строки по требованию, когда они въезжают в экран, поэтому десять тысяч элементов стоят примерно один экран. `ListView(children:)` создаёт все дочерние виджеты сразу, а `Column` в `SingleChildScrollView` ещё и строит и раскладывает их все.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-15)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/what-is-the-difference-between-listview-children-listview-builder-and-a-column/)
 
 ### 11. В чём разница между `Visibility`, `Opacity` и `Offstage`?
 
 Они прячут виджет на разных уровнях: `Visibility(visible: false)` убирает его из дерева, `Opacity(opacity: 0)` оставляет его разложенным и кликабельным, но невидимым, а `Offstage` держит его живым, но не занимает места, ничего не рисует и не принимает нажатия.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-60412)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/what-is-the-difference-between-visibility-opacity-and-offstage/)
 
 ### 12. Какие кнопки есть в Material 3 и когда какую выбирать?
 
@@ -108,7 +108,7 @@ Row(
 
 У `Image` есть именованный конструктор под каждый источник: `Image.asset`, `Image.network`, `Image.memory`, `Image.file`. `Image.network` является виджетом; внутри он использует `NetworkImage`, то есть `ImageProvider`, который скачивает и декодирует картинку и нужен там, где API ждёт провайдер, а не виджет.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-402)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/how-do-you-show-images-from-assets-the-network-memory-and-a-file/)
 
 ### 15. Как показать `SnackBar` и зачем нужен `ScaffoldMessenger`?
 
@@ -126,7 +126,7 @@ Row(
 
 Каждый родитель передаёт ребёнку минимальные и максимальные ограничения, ребёнок выбирает размер в их пределах, а родитель решает, где его поставить. При **жёстком** (tight) ограничении (`min == max`) допустим ровно один размер, и `width: 300` молча обрезается до него.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-60406)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/explain-constraints-go-down-sizes-go-up-parent-sets-position/)
 
 ### 18. `ListView` внутри `Column` падает с ошибкой вёрстки. В чём причина и как это исправить?
 
@@ -194,13 +194,13 @@ class _HomeShellState extends State<HomeShell> {
 
 Неявная (implicit) анимация сама анимирует свойство, когда меняется его значение. Явная (explicit) даёт вам `AnimationController`, который вы сами запускаете, останавливаете, повторяете и разворачиваете. Начинайте с неявных; контроллер берите, только когда у анимации своя жизнь.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-60402)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/what-is-the-difference-between-implicit-and-explicit-animations/)
 
 ### 23. Как работает `CustomPainter` и когда его использовать?
 
 `CustomPainter` даёт `Canvas`, на котором рисуют то, что не выразить виджетами: графики, кольца прогресса, подписи от руки, нестандартные фигуры. Вы наследуетесь от него, реализуете `paint(canvas, size)` и `shouldRepaint(oldDelegate)` и передаёте его в виджет `CustomPaint`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/#q-45)
+[Полный ответ →](https://irbisa.com/ru/topic/basic-widgets/how-does-custompainter-work/)
 
 ### 24. Найдите баг: кольцо загрузки застывает на первом значении, хотя родитель вызывает `setState` и передаёт новый `RingPainter(_progress)`.
 

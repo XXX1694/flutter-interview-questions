@@ -8,19 +8,19 @@ Isolate.run, spawn, порты, копирование сообщений, пу�
 
 У каждого изолята своя куча и свой event loop, поэтому ни один объект никогда не разделяется как изменяемый; два изолята общаются только скопированными сообщениями через порты. `ReceivePort` работает как входящий ящик, а его `sendPort` служит адресом, который вы отдаёте другой стороне.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-isolates/#q-66317)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-isolates/how-do-receiveport-and-sendport-let-two-isolates-talk/)
 
 ### 2. Flutter однопоточный? Какие потоки есть у Flutter-приложения и какой из них выполняет ваш Dart-код?
 
 Не совсем: движок использует несколько потоков, но ваш Dart-код выполняется ровно в одном, а именно в корневом изоляте. Начиная с Flutter 3.29 на Android и iOS это главный platform-поток; raster-поток рисует на GPU, а запущенные изоляты работают в других потоках.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-isolates/#q-66316)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-isolates/is-flutter-single-threaded-which-threads-does-a-flutter-app-run-and-which-one/)
 
 ### 3. В чём разница между `compute()`, `Isolate.run()` и `Isolate.spawn()` и когда нужен именно `spawn`?
 
 `compute` и `Isolate.run` работают как одноразовые помощники: запустить воркер, выполнить одну функцию, вернуть один результат, завершиться; на нативных платформах `compute` во Flutter просто вызывает `Isolate.run`. `Isolate.spawn` представляет собой низкоуровневый примитив, который даёт долгоживущий изолят и общение через порты.
 
-[Полный ответ →](https://irbisa.com/ru/topic/dart-isolates/#q-66301)
+[Полный ответ →](https://irbisa.com/ru/topic/dart-isolates/what-is-the-difference-between-compute-isolate-run-and-isolate-spawn/)
 
 ### 4. Найдите баг: индикатор загрузки замирает на полсекунды, когда приходит отчёт, хотя `load` объявлен `async`.
 

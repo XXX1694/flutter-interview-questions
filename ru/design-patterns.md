@@ -31,19 +31,19 @@ void onNextScreen() {
 
 Flutter сам построен на них: дерево виджетов устроено как Composite, `ChangeNotifier` и `Stream` реализуют Observer, `ScrollPhysics` служит Strategy, а `Actions`/`Intent` воплощают Command. Код приложения добавляет вокруг данных и SDK Repository, Adapter, Decorator и Factory.
 
-[Полный ответ →](https://irbisa.com/ru/topic/design-patterns/#q-29)
+[Полный ответ →](https://irbisa.com/ru/topic/design-patterns/which-gof-design-patterns-do-you-see-in-flutter-itself-and-in-a-typical-flutter/)
 
 ### 3. Как реализовать Singleton в Dart и какие у него недостатки?
 
 Приватный именованный конструктор плюс поле `static final` с экземпляром; Dart создаёт его лениво при первом обращении, а `factory`-конструктор может его возвращать, если вызывающим удобнее писать `Analytics()`. Недостатки идут от глобальной точки доступа, а не от того, что экземпляр один.
 
-[Полный ответ →](https://irbisa.com/ru/topic/design-patterns/#q-61604)
+[Полный ответ →](https://irbisa.com/ru/topic/design-patterns/how-do-you-implement-a-singleton-in-dart/)
 
 ### 4. Зачем нужен паттерн Repository и как он позволяет переключаться между локальной базой и удалённым API?
 
 Репозиторий прячет источник данных за интерфейсом: приложение просит `User` и не знает, пришёл он из сети, из базы или из кеша. Поэтому сменить или совместить источники означает поменять один класс, а не каждый экран.
 
-[Полный ответ →](https://irbisa.com/ru/topic/design-patterns/#q-28)
+[Полный ответ →](https://irbisa.com/ru/topic/design-patterns/why-use-the-repository-pattern/)
 
 ### 5. Найдите баг: включение фильтра «Только со скидкой» в корзине уменьшает и итоговую сумму заказа.
 
@@ -74,7 +74,7 @@ List<CartItem> visibleItems(CartRepository repo, {required bool onSaleOnly}) {
 
 Внедрение зависимостей значит, что класс получает зависимости снаружи, а не создаёт их сам, поэтому тест может подсунуть ему фейк. Реальный выбор сводится к тому, чем собирать граф: constructor injection, service locator (`get_it`) или провайдеры Riverpod.
 
-[Полный ответ →](https://irbisa.com/ru/topic/design-patterns/#q-54)
+[Полный ответ →](https://irbisa.com/ru/topic/design-patterns/how-do-you-do-dependency-injection-in-flutter-get-it-injectable-riverpod/)
 
 ### 7. Найдите баг: экран входа работает в первый раз, но при следующем заходе нажатие Sign in бросает `StateError`.
 
@@ -168,7 +168,7 @@ Command превращает операцию в объект с методом 
 
 `ChangeNotifier`, `ValueNotifier` и `Stream` служат готовыми реализациями Observer: субъект хранит список слушателей и вызывает их при изменении. BLoC представляет собой Observer с правилами сверху: на вход именованные события, на выход неизменяемые состояния, и один класс переводит одно в другое.
 
-[Полный ответ →](https://irbisa.com/ru/topic/design-patterns/#q-1605)
+[Полный ответ →](https://irbisa.com/ru/topic/design-patterns/how-does-the-observer-pattern-relate-to-changenotifier-stream-and-bloc/)
 
 ### 17. Память растёт каждый раз, когда пользователь открывает и закрывает экран, и все цепочки удержания упираются в глобальный `ChangeNotifier`. Что пошло не так?
 
@@ -180,7 +180,7 @@ Command превращает операцию в объект с методом 
 
 Оба описывают объект, который ведёт себя по-разному в каждом из нескольких режимов. State-паттерн кладёт поведение внутрь объектов-состояний, а sealed-классы Dart 3 делают состояния просто данными и заставляют компилятор требовать обработки каждого.
 
-[Полный ответ →](https://irbisa.com/ru/topic/design-patterns/#q-1604)
+[Полный ответ →](https://irbisa.com/ru/topic/design-patterns/how-does-the-state-pattern-compare-with-dart-3-sealed-classes/)
 
 ### 19. API ленты помечает каждый элемент полем `type`, и новые виды появляются каждый спринт. Как это парсить и что делать старой версии приложения с незнакомым типом?
 

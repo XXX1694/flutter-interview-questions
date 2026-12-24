@@ -8,13 +8,13 @@
 
 BLoC выносит бизнес-логику из виджетов: UI передаёт ввод внутрь, блок выпускает наружу неизменяемые состояния, а виджеты перестраиваются по последнему из них. `Cubit` принимает ввод вызовами методов, а `Bloc` принимает его объектами событий, которые обрабатывает `on<Event>`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/bloc/#q-23)
+[Полный ответ →](https://irbisa.com/ru/topic/bloc/what-is-the-bloc-pattern/)
 
 ### 2. Что делают `BlocBuilder`, `BlocListener`, `BlocConsumer` и `BlocSelector`, и зачем нужны `buildWhen` и `listenWhen`?
 
 Все четыре подписываются на один и тот же блок: `BlocBuilder` и `BlocSelector` перестраивают UI, `BlocListener` выполняет побочные эффекты без перестройки, а `BlocConsumer` делает и то и другое. `buildWhen` и `listenWhen` получают `(previous, current)` и решают, дойдёт ли это изменение до builder или до listener.
 
-[Полный ответ →](https://irbisa.com/ru/topic/bloc/#q-11002)
+[Полный ответ →](https://irbisa.com/ru/topic/bloc/what-do-blocbuilder-bloclistener-blocconsumer-and-blocselector-do/)
 
 ### 3. Найдите баг: ввод в поле поиска перестраивает список открытых задач, хотя `state.todos` остаётся тем же списком.
 
@@ -49,7 +49,7 @@ class OpenTodos extends StatelessWidget {
 
 `emit` отбрасывает новое состояние, если оно `==` текущему (после первого emit), и `BlocSelector`, `buildWhen` и `bloc_test` тоже сравнивают через `==`. Без равенства по значению `==` означает идентичность, и те же данные в новом объекте всегда считаются новым состоянием.
 
-[Полный ответ →](https://irbisa.com/ru/topic/bloc/#q-61112)
+[Полный ответ →](https://irbisa.com/ru/topic/bloc/why-does-bloc-need-value-equality-equatable-freezed-for-states/)
 
 ### 6. Этот Cubit добавляет товар, но после первого товара корзина на экране перестаёт обновляться. Почему?
 
@@ -86,7 +86,7 @@ class CartCubit extends Cubit<CartState> {
 
 Разовый эффект лежит в состоянии обычным полем, поэтому все следующие состояния тащат его за собой, и `BlocListener` показывает его снова.
 
-[Полный ответ →](https://irbisa.com/ru/topic/bloc/#q-61105)
+[Полный ответ →](https://irbisa.com/ru/topic/bloc/your-saved-snackbar-shows-up-a-second-time-when-the-user-merely-toggles/)
 
 ### 9. Вы вызываете `bloc.add(SaveTapped())` и на следующей же строке читаете `bloc.state`, чтобы решить, закрывать ли экран: почему там всегда старое состояние?
 
@@ -150,31 +150,31 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
 `BlocObserver` работает как один глобальный слушатель всех Bloc и Cubit в приложении. Его назначают один раз (`Bloc.observer = AppBlocObserver();` в `main()` до `runApp()`), и он видит всё, а сами блоки о нём не знают.
 
-[Полный ответ →](https://irbisa.com/ru/topic/bloc/#q-50)
+[Полный ответ →](https://irbisa.com/ru/topic/bloc/what-is-blocobserver-and-how-do-you-use-it-for-logging-and-crash-reporting/)
 
 ### 15. Как тестировать Bloc или Cubit через `bloc_test` с замоканным репозиторием?
 
 `bloc_test` даёт хелпер `blocTest`: он собирает блок, отправляет в него события и проверяет точную последовательность выпущенных состояний, без дерева виджетов.
 
-[Полный ответ →](https://irbisa.com/ru/topic/bloc/#q-11005)
+[Полный ответ →](https://irbisa.com/ru/topic/bloc/how-do-you-test-a-bloc-or-cubit-with-bloc-test-and-a-mocked-repository/)
 
 ### 16. Как сохранить состояние блока между перезапусками приложения через `hydrated_bloc`?
 
 `hydrated_bloc` сохраняет состояние блока в локальное хранилище как JSON и восстанавливает при следующем запуске; так переживают перезапуск тема, язык или черновик.
 
-[Полный ответ →](https://irbisa.com/ru/topic/bloc/#q-11004)
+[Полный ответ →](https://irbisa.com/ru/topic/bloc/how-do-you-persist-bloc-state-across-app-restarts-with-hydrated-bloc/)
 
 ### 17. Как BLoC соотносится с Riverpod и Provider с `ChangeNotifier`, и что бы вы выбрали для чата?
 
 BLoC самый явный и прослеживаемый, но требует больше всего классов, Riverpod гибок и с меньшим количеством церемоний, `ChangeNotifier` проще всего и слабее всего на масштабе. Для чата я бы выбрал BLoC (стримы, порядок сообщений, лог переходов); Riverpod будет таким же разумным выбором для команды, которая его знает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/bloc/#q-61113)
+[Полный ответ →](https://irbisa.com/ru/topic/bloc/how-does-bloc-compare-with-riverpod-and-provider-with-changenotifier/)
 
 ### 18. Что такое трансформеры событий в BLoC и что делают `concurrent`, `sequential`, `droppable` и `restartable`?
 
 Трансформер решает, как события выстраиваются в очередь к одному обработчику `on<Event>`. По умолчанию `concurrent()` запускает их параллельно; `sequential()` ставит в очередь, `droppable()` игнорирует новые, пока занят, `restartable()` отменяет текущий.
 
-[Полный ответ →](https://irbisa.com/ru/topic/bloc/#q-11001)
+[Полный ответ →](https://irbisa.com/ru/topic/bloc/what-are-event-transformers-in-bloc/)
 
 ### 19. Найдите баг: если быстро нажать «Добавить» на двух товарах подряд, в корзине иногда оказывается только один из них.
 

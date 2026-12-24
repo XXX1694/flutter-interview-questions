@@ -8,7 +8,7 @@ Records, destructuring, switch expressions, if-case guards, sealed types, exhaus
 
 A record is an anonymous, immutable, fixed-size group of values, like `(200, 'ok')` or `(name: 'Ada', age: 36)`. Its type is its shape (the number of fields, their names and types), so `(int, String)` needs no declaration anywhere.
 
-[Full answer →](https://irbisa.com/topic/dart3-patterns/#q-66201)
+[Full answer →](https://irbisa.com/topic/dart3-patterns/what-is-a-record-in-dart-3/)
 
 ### 2. How do you destructure a record into variables, and where else can a destructuring pattern appear?
 
@@ -46,19 +46,19 @@ It prints `true`, `true`, `false`, `Hello`, `null`. A record's `==` and `hashCod
 
 Use a record for a small, short-lived group of values, typically two or three results of a private function: it is fully typed like a class and needs no declaration. It is the wrong choice once the data has a name in your domain, rules or behaviour.
 
-[Full answer →](https://irbisa.com/topic/dart3-patterns/#q-66204)
+[Full answer →](https://irbisa.com/topic/dart3-patterns/when-would-you-return-a-record-instead-of-a-class-or-a-map/)
 
 ### 6. What is pattern matching in Dart 3, and which older idioms does it replace?
 
 A pattern describes the shape a value should have; matching checks the value against it and binds the parts you name to new variables in one step. It replaces chains of `is` checks and casts, null checks followed by `!`, `switch` limited to constants, and hand-written field extraction.
 
-[Full answer →](https://irbisa.com/topic/dart3-patterns/#q-66217)
+[Full answer →](https://irbisa.com/topic/dart3-patterns/what-is-pattern-matching-in-dart-3/)
 
 ### 7. What is a `sealed` class, how does it enable an exhaustive `switch`, and why is it better than an abstract class for modelling state?
 
 A `sealed` class is an implicitly abstract class whose direct subtypes must all be declared in the same library, so the compiler knows the complete list. A `switch` over it that misses a subtype does not compile, which turns "forgot to handle the error state" from a runtime bug into a compile error.
 
-[Full answer →](https://irbisa.com/topic/dart3-patterns/#q-66218)
+[Full answer →](https://irbisa.com/topic/dart3-patterns/what-is-a-sealed-class-how-does-it-enable-an-exhaustive-switch/)
 
 ### 8. What does `if (value case pattern when condition)` do, and what does it replace?
 
@@ -186,7 +186,7 @@ The pattern requires `price` to be a `double`, but `jsonDecode` turns `12` into 
 
 Dart 3.0 also brought class modifiers such as `sealed` and `final`; later releases added extension types (3.3), digit separators (3.6), wildcard `_` variables (3.7), null-aware collection elements (3.8), dot shorthands (3.10) and primary constructors (3.13). Each removes a small, common piece of boilerplate.
 
-[Full answer →](https://irbisa.com/topic/dart3-patterns/#q-66221)
+[Full answer →](https://irbisa.com/topic/dart3-patterns/besides-records-and-patterns-which-dart-3-x-language-features-have-you-used/)
 
 ### 18. What happens when you add a subtype to a public `sealed` class, and how do you ship that change safely?
 

@@ -8,7 +8,7 @@ Version constraints, pubspec.lock, version solving, overrides, publishing, melos
 
 A Dart package is any folder with a `pubspec.yaml`; a Flutter package is one that depends on the Flutter SDK; a plugin is a Flutter package that also carries platform code (Kotlin, Java, Swift, Objective-C, C/C++) that the app links in at build time.
 
-[Full answer →](https://irbisa.com/topic/dart-packages/#q-66717)
+[Full answer →](https://irbisa.com/topic/dart-packages/what-is-the-difference-between-a-dart-package-a-flutter-package-and-a-flutter/)
 
 ### 2. What is the difference between `dependencies`, `dev_dependencies` and `dependency_overrides` in `pubspec.yaml`?
 
@@ -59,7 +59,7 @@ Either as git dependencies pinned to tags, which needs no infrastructure, or thr
 
 Read from the bottom: the last sentence names your package and the two dependencies that cannot coexist; the first `Because` names the shared package they disagree about. Then move whichever side is free to move.
 
-[Full answer →](https://irbisa.com/topic/dart-packages/#q-66704)
+[Full answer →](https://irbisa.com/topic/dart-packages/flutter-pub-get-fails-with-version-solving-failed-and-a-long-because-chain/)
 
 ### 9. What does `dependency_overrides` actually switch off, and why is it a last resort?
 
@@ -105,7 +105,7 @@ Put the public API in `lib/` and the implementation in `lib/src/`, add `README.m
 
 A workspace (Dart 3.6+) makes the whole repo one resolution: one `pubspec.lock`, one `pub get` at the root, and the same version of each dependency in every package. Melos adds what pub does not do: scripts across packages, versioning and changelogs.
 
-[Full answer →](https://irbisa.com/topic/dart-packages/#q-66711)
+[Full answer →](https://irbisa.com/topic/dart-packages/what-do-pub-workspaces-change-in-a-monorepo/)
 
 ### 14. A transitive dependency you never chose ships a broken patch and your build starts failing. What do you do first?
 
@@ -117,25 +117,25 @@ Check whether it can reach you at all: with `pubspec.lock` committed and CI on `
 
 It is a federated plugin: the Dart API, the platform interface and each platform's implementation are separate packages, so a platform can be added or fixed without the plugin's owner. Your app depends only on the app-facing package.
 
-[Full answer →](https://irbisa.com/topic/dart-packages/#q-66713)
+[Full answer →](https://irbisa.com/topic/dart-packages/why-is-one-plugin-such-as-path-provider-split-into-several-packages-on-pub-dev/)
 
 ### 16. Two packages in your pub workspace (or one app) need different major versions of the same dependency. Why can't pub give each its own copy, and how do you get out?
 
 A Dart program holds one copy of each library, identified by its `package:` URI, so pub resolves exactly one version of every package for the whole app. The solve fails, and every real fix ends with one of the two constraints moving.
 
-[Full answer →](https://irbisa.com/topic/dart-packages/#q-66715)
+[Full answer →](https://irbisa.com/topic/dart-packages/two-packages-in-your-pub-workspace-or-one-app-need-different-major-versions/)
 
 ### 17. Your team upgrades dependencies twice a year and each round costs days of firefighting. How do you make upgrades routine?
 
 Replace the big bang with a steady stream of small, tested bumps: a bot opens grouped PRs every week, CI proves each one, and only major upgrades get a human's full attention.
 
-[Full answer →](https://irbisa.com/topic/dart-packages/#q-66714)
+[Full answer →](https://irbisa.com/topic/dart-packages/your-team-upgrades-dependencies-twice-a-year-and-each-round-costs-days/)
 
 ### 18. How do you move an app to a new Flutter release that contains breaking changes?
 
 Upgrade on a dedicated branch with the version pinned for the whole team, let `dart fix --apply` handle the mechanical renames, then work through the breaking-change notes, the analyzer, the tests and the native build before shipping through a beta track.
 
-[Full answer →](https://irbisa.com/topic/dart-packages/#q-66719)
+[Full answer →](https://irbisa.com/topic/dart-packages/how-do-you-move-an-app-to-a-new-flutter-release-that-contains-breaking-changes/)
 
 ### 19. A package at the centre of your app has not shipped in two years and now blocks a Dart SDK bump: fork, vendor, or replace?
 

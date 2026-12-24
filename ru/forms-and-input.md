@@ -8,7 +8,7 @@ TextField, TextEditingController, валидация Form, FocusNode, форма
 
 `TextEditingController` хранит текущее значение поля (текст, выделение и диапазон, который ещё набирает IME) и позволяет читать, задавать и слушать его. Если создать его в `build`, каждый ребилд заменяет его новым пустым, и набранный текст исчезает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/forms-and-input/#q-65501)
+[Полный ответ →](https://irbisa.com/ru/topic/forms-and-input/what-is-a-texteditingcontroller/)
 
 ### 2. Чем `TextField` отличается от `TextFormField`?
 
@@ -20,13 +20,13 @@ TextField, TextEditingController, валидация Form, FocusNode, форма
 
 Форма объединяет `TextFormField`-ы, `GlobalKey<FormState>` даёт доступ к её состоянию, а `validator` каждого поля возвращает текст ошибки или `null`. При отправке вы вызываете `_formKey.currentState!.validate()`: он запускает все валидаторы и возвращает `true`, только если все прошли.
 
-[Полный ответ →](https://irbisa.com/ru/topic/forms-and-input/#q-65518)
+[Полный ответ →](https://irbisa.com/ru/topic/forms-and-input/how-do-you-validate-a-form-in-flutter/)
 
 ### 4. Чем отличаются `onChanged`, `onSubmitted` и слушатель `TextEditingController`?
 
 `onChanged` срабатывает, когда пользователь редактирует текст, `onSubmitted` срабатывает, когда он нажимает клавишу действия на клавиатуре, а слушатель контроллера срабатывает на любое изменение значения, включая перемещение каретки и текст, заданный из кода.
 
-[Полный ответ →](https://irbisa.com/ru/topic/forms-and-input/#q-65502)
+[Полный ответ →](https://irbisa.com/ru/topic/forms-and-input/what-is-the-difference-between-onchanged-onsubmitted/)
 
 ### 5. Что делают `labelText`, `hintText`, `helperText` и `errorText` в `InputDecoration` и почему форма «прыгает», когда появляется ошибка?
 
@@ -44,7 +44,7 @@ TextField, TextEditingController, валидация Form, FocusNode, форма
 
 При `resizeToAvoidBottomInset: true` (значение по умолчанию) `Scaffold` уменьшает body на высоту клавиатуры. Но заставить фиксированный `Column` скроллиться он не может, поэтому то, что больше не помещается, переполняется или оказывается скрытым; скроллиться должен сам body.
 
-[Полный ответ →](https://irbisa.com/ru/topic/forms-and-input/#q-65510)
+[Полный ответ →](https://irbisa.com/ru/topic/forms-and-input/what-does-scaffold-resizetoavoidbottominset-do/)
 
 ### 8. `validate()` прошёл, вы вызвали `save()`, а модель всё равно пустая. Где `Form` на самом деле хранит значения?
 
@@ -80,7 +80,7 @@ class _ProfileFormState extends State<ProfileForm> {
 
 Это `AutovalidateMode.always`: он запускает все валидаторы на каждом build, включая первый, поэтому нетронутая форма уже полна ошибок. Используйте `onUserInteraction` или `onUnfocus`, а при отправке явно вызывайте `validate()`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/forms-and-input/#q-65506)
+[Полный ответ →](https://irbisa.com/ru/topic/forms-and-input/a-sign-up-form-opens-already-covered-in-red-errors/)
 
 ### 11. Ошибку сервера «email уже зарегистрирован» показывают так, и она остаётся после того, как пользователь исправил email. Почему и как исправить?
 
@@ -161,7 +161,7 @@ Column(
 
 Поворот здесь ни при чём: во Flutter это просто изменение размера, и каждый `State` его переживает. Если текст пропадает при повороте, значит `Element` поля был размонтирован и построен заново; восстановление состояния нужно только при смерти процесса.
 
-[Полный ответ →](https://irbisa.com/ru/topic/forms-and-input/#q-65514)
+[Полный ответ →](https://irbisa.com/ru/topic/forms-and-input/text-typed-into-a-form-disappears-after-rotating-the-phone/)
 
 ### 20. Форма из 30 полей на `ListView.builder` теряет введённые значения и сообщения об ошибках, как только поле уезжает за экран. В чём причина и что менять?
 

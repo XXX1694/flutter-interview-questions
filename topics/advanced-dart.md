@@ -8,13 +8,13 @@ Generics, extensions, mixins, isolates, dart:core advanced. Middle · 15 questio
 
 An isolate is an independent Dart worker with its own memory and its own event loop, so it runs truly in parallel with the UI isolate. Move work into one when it is CPU-heavy and would take longer than a frame (about 16 ms) on the main isolate.
 
-[Full answer →](https://irbisa.com/topic/advanced-dart/#q-21)
+[Full answer →](https://irbisa.com/topic/advanced-dart/what-is-an-isolate-in-dart/)
 
 ### 2. What does the `late` modifier actually do, and when is it the wrong tool?
 
 `late` lets a non-nullable variable be assigned after its declaration. The compiler stops checking that it is set, and reading it before the first assignment throws `LateInitializationError` at run time.
 
-[Full answer →](https://irbisa.com/topic/advanced-dart/#q-60903)
+[Full answer →](https://irbisa.com/topic/advanced-dart/what-does-the-late-modifier-actually-do/)
 
 ### 3. A crash report says `Bad state: No element` and points at a `firstWhere` call. What happened and what do you write instead?
 
@@ -26,7 +26,7 @@ Nothing matched. `firstWhere` must return an element of type `E`, so when no ele
 
 A generic class or function takes a type parameter that the caller fills in: `Page<T>` becomes `Page<User>`. A bound such as `T extends Comparable<T>` limits which types are allowed and lets the body call that type's members.
 
-[Full answer →](https://irbisa.com/topic/advanced-dart/#q-1101)
+[Full answer →](https://irbisa.com/topic/advanced-dart/how-do-generics-and-type-bounds-work-in-dart/)
 
 ### 5. Find the bug: `markSeen` throws at run time instead of remembering that the photo was seen.
 
@@ -88,7 +88,7 @@ It prints `animal`, `woof`, `meow`, then throws `NoSuchMethodError`. Extension m
 
 A generator produces a sequence one value at a time with `yield`. A `sync*` function returns an `Iterable` whose values are computed on demand; an `async*` function returns a `Stream` and may `await` between values.
 
-[Full answer →](https://irbisa.com/topic/advanced-dart/#q-1104)
+[Full answer →](https://irbisa.com/topic/advanced-dart/what-are-sync-and-async-generators/)
 
 ### 9. What does this program with a `sync*` generator print?
 
@@ -154,7 +154,7 @@ The front end compiles Dart to kernel (`.dill`); in release `gen_snapshot` turns
 
 Dart uses a generational collector. New objects go into a small young space that a scavenger cleans by copying out the survivors; objects that survive long enough are promoted to the old space, which a mostly concurrent mark-sweep collects and occasionally compacts.
 
-[Full answer →](https://irbisa.com/topic/advanced-dart/#q-60916)
+[Full answer →](https://irbisa.com/topic/advanced-dart/how-does-darts-garbage-collector-work-young-and-old-generation/)
 
 ### 14. Does Dart have reflection? Why is `dart:mirrors` unavailable in Flutter, and what do you use instead?
 

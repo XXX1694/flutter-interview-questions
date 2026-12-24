@@ -8,7 +8,7 @@ Arrays, trees, graphs, sorting, searching, Big O notation. Senior · 24 question
 
 Big O describes how time or memory grows as the input grows, ignoring constants: it answers "if n doubles, what happens to the cost?". Indexing a `List` is O(1), searching it is O(n), and a `Map` or `Set` lookup is O(1) on average.
 
-[Full answer →](https://irbisa.com/topic/dsa/#q-30)
+[Full answer →](https://irbisa.com/topic/dsa/what-is-big-o-notation/)
 
 ### 2. What are a stack and a queue, and which Dart classes do you use for each?
 

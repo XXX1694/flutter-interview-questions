@@ -8,13 +8,13 @@ Riverpod providers, AsyncNotifier, ref, code generation. Senior · 25 questions.
 
 Pick by how the state is produced and whether anyone changes it: `Provider` for a computed or injected value, `FutureProvider` or `StreamProvider` for a read-only async value, `Notifier` for synchronous state with methods, `AsyncNotifier` for async state the user also changes.
 
-[Full answer →](https://irbisa.com/topic/advanced-state/#q-34)
+[Full answer →](https://irbisa.com/topic/advanced-state/which-provider-types-does-riverpod-offer/)
 
 ### 2. What is the difference between `ref.watch`, `ref.read` and `ref.listen`?
 
 `watch` subscribes and rebuilds, `read` takes the current value once without subscribing, and `listen` subscribes but runs a callback instead of rebuilding. Mixing them up is the most common Riverpod bug.
 
-[Full answer →](https://irbisa.com/topic/advanced-state/#q-2001)
+[Full answer →](https://irbisa.com/topic/advanced-state/what-is-the-difference-between-ref-watch-ref-read-and-ref-listen/)
 
 ### 3. What is the difference between `ConsumerWidget`, `ConsumerStatefulWidget` and the `Consumer` builder?
 
@@ -32,19 +32,19 @@ All three give you a `WidgetRef`. `ConsumerWidget` is a stateless widget whose `
 
 `AsyncValue<T>` is the sealed type that async providers expose: `AsyncData`, `AsyncLoading` or `AsyncError`. Because it is sealed, the compiler makes the UI handle all three, and during a reload it can still carry the previous value.
 
-[Full answer →](https://irbisa.com/topic/advanced-state/#q-62013)
+[Full answer →](https://irbisa.com/topic/advanced-state/what-is-asyncvalue-and-how-do-you-render-its-loading-error-and-data-states/)
 
 ### 6. What is the `family` modifier, and what must be true of its argument?
 
 `family` turns one declaration into a set of providers keyed by an argument: `productProvider(42)` and `productProvider(7)` are separate instances with separate cached state. You use it to load by id, filter by category, or keep state per tenant.
 
-[Full answer →](https://irbisa.com/topic/advanced-state/#q-59)
+[Full answer →](https://irbisa.com/topic/advanced-state/what-is-the-family-modifier/)
 
 ### 7. How does `autoDispose` work, and when do you need `ref.keepAlive()`?
 
 By default a provider lives as long as its container. `.autoDispose` (the default with code generation) disposes it once nothing listens to it any more, which is what you want for anything scoped to a screen.
 
-[Full answer →](https://irbisa.com/topic/advanced-state/#q-2002)
+[Full answer →](https://irbisa.com/topic/advanced-state/how-does-autodispose-work/)
 
 ### 8. How does Riverpod code generation (`@riverpod`) work, and why use it?
 
@@ -154,7 +154,7 @@ The old rows are still inside the `AsyncValue`; the spinner appears because the 
 
 Create a `ProviderContainer` with overrides for the dependencies, keep a listener on the provider under test, and drive the real notifier through `container.read(p.notifier)`. Without a listener an `autoDispose` provider is disposed between your calls, and the next read builds a fresh one.
 
-[Full answer →](https://irbisa.com/topic/advanced-state/#q-62006)
+[Full answer →](https://irbisa.com/topic/advanced-state/how-do-you-unit-test-a-riverpod-notifier-with-providercontainer/)
 
 ### 18. QA says the cart total goes wrong after one specific navigation and nobody can reproduce it. How do you make Riverpod tell you which provider changed and when?
 

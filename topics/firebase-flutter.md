@@ -8,13 +8,13 @@ FlutterFire setup, Auth, Firestore, FCM, Remote Config, Crashlytics, App Check, 
 
 Run `flutterfire configure` to register the apps and generate `firebase_options.dart`, add `firebase_core` plus one plugin per product, and in `main()` await only `Firebase.initializeApp()` before `runApp`.
 
-[Full answer →](https://irbisa.com/topic/firebase-flutter/#q-65803)
+[Full answer →](https://irbisa.com/topic/firebase-flutter/how-do-you-add-firebase-to-a-flutter-app/)
 
 ### 2. How do you read and write Firestore data in Flutter, and what is the difference between `get()` and `snapshots()`?
 
 `get()` reads once and returns a `Future`; `snapshots()` returns a `Stream` that emits now and again on every change until you cancel it. Writes are `add`, `set`, `update` and `delete` on a collection or document reference.
 
-[Full answer →](https://irbisa.com/topic/firebase-flutter/#q-65817)
+[Full answer →](https://irbisa.com/topic/firebase-flutter/how-do-you-read-and-write-firestore-data-in-flutter/)
 
 ### 3. What is the difference between Cloud Firestore and Realtime Database, and when would you pick each?
 
@@ -26,13 +26,13 @@ Firestore stores documents in collections, supports indexed compound queries and
 
 The `google_sign_in` package gets a Google ID token, `GoogleAuthProvider.credential` wraps it, and `signInWithCredential` exchanges it for a Firebase user. The store-only failure is almost always a missing SHA fingerprint for the Play signing key.
 
-[Full answer →](https://irbisa.com/topic/firebase-flutter/#q-65819)
+[Full answer →](https://irbisa.com/topic/firebase-flutter/how-do-you-implement-google-sign-in-with-firebase-auth/)
 
 ### 5. At cold start the app shows the login screen for a frame and then jumps to the feed. What is `authStateChanges()` actually doing?
 
 `authStateChanges()` emits its first `User?` only after the SDK has restored the saved session from disk. Your first frame ran before that answer existed, so you treated `null` as "signed out" and showed the login screen.
 
-[Full answer →](https://irbisa.com/topic/firebase-flutter/#q-65802)
+[Full answer →](https://irbisa.com/topic/firebase-flutter/at-cold-start-the-app-shows-the-login-screen-for-a-frame-and-then-jumps/)
 
 ### 6. Your staging build writes to the production Firestore even though you swapped `firebase_options.dart`. What is still pointing at prod?
 
@@ -109,7 +109,7 @@ Rules run on Google's servers for every request and decide it from `request.auth
 
 A message with a `notification` payload is drawn by the operating system, and the OS deliberately does not draw it while your app is in the foreground; it arrives on `FirebaseMessaging.onMessage` as data for you to show yourself.
 
-[Full answer →](https://irbisa.com/topic/firebase-flutter/#q-65809)
+[Full answer →](https://irbisa.com/topic/firebase-flutter/push-notifications-show-up-when-the-app-is-closed-but-nothing-appears-while/)
 
 ### 15. Find the bug: after some navigation, one foreground push shows the same banner two or three times.
 
@@ -139,13 +139,13 @@ The `onMessage` subscription is never cancelled. Every visit to the inbox adds o
 
 Adding the plugin catches native crashes only. Dart errors reach Crashlytics only if you hand them over through `FlutterError.onError` and `PlatformDispatcher.instance.onError`.
 
-[Full answer →](https://irbisa.com/topic/firebase-flutter/#q-65810)
+[Full answer →](https://irbisa.com/topic/firebase-flutter/crashlytics-is-in-the-app-users-report-crashes-every-day-and-the-dashboard/)
 
 ### 17. What do you log with Firebase Analytics in a Flutter app, and what must never go into it?
 
 Log the events that answer product questions (funnel steps, feature use, purchases) with a few typed parameters, track screens explicitly, and never send personal data: no emails, names, phone numbers or free text.
 
-[Full answer →](https://irbisa.com/topic/firebase-flutter/#q-65822)
+[Full answer →](https://irbisa.com/topic/firebase-flutter/what-do-you-log-with-firebase-analytics-in-a-flutter-app/)
 
 ### 18. The splash screen hangs for eight seconds on a weak connection because startup awaits Remote Config. How should that be wired instead?
 

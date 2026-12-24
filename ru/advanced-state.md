@@ -8,13 +8,13 @@
 
 Тип выбирают по тому, как получается состояние и меняет ли его кто-то: `Provider` для вычисляемого или внедряемого значения, `FutureProvider` и `StreamProvider` для асинхронного только на чтение, `Notifier` для синхронного с методами, `AsyncNotifier` для асинхронного, которое меняет пользователь.
 
-[Полный ответ →](https://irbisa.com/ru/topic/advanced-state/#q-34)
+[Полный ответ →](https://irbisa.com/ru/topic/advanced-state/which-provider-types-does-riverpod-offer/)
 
 ### 2. Чем отличаются `ref.watch`, `ref.read` и `ref.listen`?
 
 `watch` подписывается и вызывает ребилд, `read` берёт текущее значение один раз без подписки, а `listen` подписывается, но вместо ребилда вызывает колбэк. Путаница между ними остаётся самой частой ошибкой в Riverpod.
 
-[Полный ответ →](https://irbisa.com/ru/topic/advanced-state/#q-2001)
+[Полный ответ →](https://irbisa.com/ru/topic/advanced-state/what-is-the-difference-between-ref-watch-ref-read-and-ref-listen/)
 
 ### 3. Чем отличаются `ConsumerWidget`, `ConsumerStatefulWidget` и билдер `Consumer`?
 
@@ -32,19 +32,19 @@
 
 `AsyncValue<T>` является sealed-типом, который отдают асинхронные провайдеры: `AsyncData`, `AsyncLoading` или `AsyncError`. Раз он sealed, компилятор заставляет UI обработать все три случая, а во время перезагрузки он может по-прежнему нести предыдущее значение.
 
-[Полный ответ →](https://irbisa.com/ru/topic/advanced-state/#q-62013)
+[Полный ответ →](https://irbisa.com/ru/topic/advanced-state/what-is-asyncvalue-and-how-do-you-render-its-loading-error-and-data-states/)
 
 ### 6. Что такое модификатор `family` и каким должен быть его аргумент?
 
 `family` превращает одно объявление в набор провайдеров с ключом-аргументом: `productProvider(42)` и `productProvider(7)` дают отдельные экземпляры с отдельным закешированным состоянием. Его используют для загрузки по id, фильтра по категории или состояния на каждого тенанта.
 
-[Полный ответ →](https://irbisa.com/ru/topic/advanced-state/#q-59)
+[Полный ответ →](https://irbisa.com/ru/topic/advanced-state/what-is-the-family-modifier/)
 
 ### 7. Как работает `autoDispose` и когда нужен `ref.keepAlive()`?
 
 По умолчанию провайдер живёт столько же, сколько его контейнер. `.autoDispose` (поведение по умолчанию при кодогенерации) уничтожает его, как только на него никто не подписан, а это то, что нужно для всего, что привязано к экрану.
 
-[Полный ответ →](https://irbisa.com/ru/topic/advanced-state/#q-2002)
+[Полный ответ →](https://irbisa.com/ru/topic/advanced-state/how-does-autodispose-work/)
 
 ### 8. Как работает кодогенерация Riverpod (`@riverpod`) и зачем она нужна?
 
@@ -154,7 +154,7 @@ final visibleTodosProvider = Provider<List<Todo>>((ref) {
 
 Создайте `ProviderContainer` с override для зависимостей, держите слушателя на тестируемом провайдере и вызывайте настоящий нотифаер через `container.read(p.notifier)`. Без слушателя `autoDispose`-провайдер уничтожается между вашими вызовами, и следующее чтение строит новый.
 
-[Полный ответ →](https://irbisa.com/ru/topic/advanced-state/#q-62006)
+[Полный ответ →](https://irbisa.com/ru/topic/advanced-state/how-do-you-unit-test-a-riverpod-notifier-with-providercontainer/)
 
 ### 18. QA сообщает, что сумма корзины ломается после одного конкретного перехода, и никто не может воспроизвести. Как заставить Riverpod рассказать, какой провайдер изменился и когда?
 

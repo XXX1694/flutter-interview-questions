@@ -1,6 +1,6 @@
 # Основы Flutter: вопросы на собеседовании
 
-Дерево виджетов, StatelessWidget, StatefulWidget, BuildContext. Junior · 25 вопросов.
+Дерево виджетов, StatelessWidget, StatefulWidget, BuildContext. Junior · 26 вопросов.
 
 **[Тренировать тему на irbisa.com →](https://irbisa.com/ru/topic/flutter-fundamentals/)** · [Все темы по Flutter](../README.ru.md#все-темы)
 
@@ -8,19 +8,19 @@
 
 Flutter представляет собой UI-фреймворк от Google для мобильных, веб- и десктопных приложений из одной кодовой базы на Dart. В отличие от React Native он не оборачивает нативные контролы, а рисует каждый пиксель сам своим движком рендеринга.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-9)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/what-is-flutter-how-does-it-differ-from-react-native-and-other-cross-platform/)
 
 ### 2. Почему Flutter использует Dart, а не JavaScript или Kotlin?
 
 Dart умеет работать и через JIT (в debug, что даёт hot reload меньше чем за секунду), и через AOT (в release, что даёт быстрый старт и предсказуемую скорость без интерпретатора). К тому же язык развивает Google, поэтому он меняется вместе с фреймворком.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60314)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/why-does-flutter-use-dart-rather-than-javascript-or-kotlin/)
 
 ### 3. Из каких слоёв состоит архитектура Flutter (framework, engine, embedder) и что делает каждый?
 
 Framework (Dart) содержит виджеты, раскладку, жесты и анимации; engine (C++) запускает рантайм Dart и рендерит кадры через Impeller; embedder представляет собой платформенную оболочку, которая даёт движку поверхность для отрисовки, потоки, ввод и события жизненного цикла.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60321)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/what-are-the-layers-of-flutters-architecture-framework-engine-embedder/)
 
 ### 4. В чём разница между императивным и декларативным UI и почему Flutter называют декларативным?
 
@@ -32,93 +32,99 @@ Framework (Dart) содержит виджеты, раскладку, жесты
 
 Любая часть интерфейса (кнопка, но и отступ, выравнивание, тема или обработчик жестов) представляет собой виджет: неизменяемое описание куска экрана, а приложение образует дерево таких виджетов. Flutter делает ставку на композицию: каждый виджет делает одну работу, а раскладка получается их вложением.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60307)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/what-does-everything-is-a-widget-mean/)
 
 ### 6. В чём разница между StatelessWidget и StatefulWidget и почему не сделать все виджеты stateful?
 
 `StatelessWidget` не хранит собственных данных и перерисовывается, только когда родитель передал новые значения. `StatefulWidget` хранит меняющиеся данные и перерисовывает себя сам по `setState`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-10)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/what-is-the-difference-between-statelesswidget-and-statefulwidget/)
 
 ### 7. Что такое `BuildContext`, что он представляет в дереве и зачем он нужен?
 
 `BuildContext` обозначает место виджета в дереве, а по сути является его `Element`. Каждый вызов `.of(context)` ищет через него **вверх** то, что предоставляет предок: тему, `Navigator`, `Scaffold`, провайдер.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-11)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/what-is-buildcontext-what-does-it-represent-in-the-tree/)
 
 ### 8. В каком порядке вызываются методы жизненного цикла State, от создания до уничтожения?
 
 `createState` → `initState` → `didChangeDependencies` → `build`, а в конце `deactivate` → `dispose`. Между ними `build` повторяется после каждого `setState`, а `didUpdateWidget` срабатывает на новые параметры от родителя.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-12)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/in-what-order-do-a-state-objects-lifecycle-methods-run-from-creation/)
 
-### 9. В чём разница между `main()` и `runApp()` и когда нужен `WidgetsFlutterBinding.ensureInitialized()`?
+### 9. Что такое ключи во Flutter и когда нужны `ValueKey`, `ObjectKey`, `UniqueKey` и `GlobalKey`?
+
+Ключ задаёт идентичность виджета. При перестройке Flutter сопоставляет новый виджет с существующим элементом по типу, позиции и ключу, поэтому с ключом элемент и его `State` следуют за виджетом, когда соседи меняются местами.
+
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/what-are-keys-in-flutter/)
+
+### 10. В чём разница между `main()` и `runApp()` и когда нужен `WidgetsFlutterBinding.ensureInitialized()`?
 
 `main()` служит точкой входа Dart, которую движок вызывает первой; `runApp()` берёт корневой виджет, прикрепляет его к экрану и начинает выдавать кадры. Код до `runApp` выполняется, пока UI Flutter ещё не существует.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60318)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/what-is-the-difference-between-main-and-runapp/)
 
-### 10. Что на самом деле дают MaterialApp и Scaffold и что ломается без них?
+### 11. Что на самом деле дают MaterialApp и Scaffold и что ломается без них?
 
 `MaterialApp` стоит один раз в корне и даёт то, что нужно всему приложению, а `Scaffold` собирает один экран. Без `MaterialApp` вы получите ошибки вроде «Navigator operation requested with a context that does not include a Navigator» или «No MaterialLocalizations found».
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60303)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/what-do-materialapp-and-scaffold-actually-provide/)
 
-### 11. В чём разница между hot reload, hot restart и полным перезапуском?
+### 12. В чём разница между hot reload, hot restart и полным перезапуском?
 
 Hot reload подставляет изменённый код и сохраняет состояние приложения; hot restart загружает код и заново запускает `main()`, а состояние теряется; полный перезапуск останавливает приложение, пересобирает и переустанавливает его.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-42)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/what-is-the-difference-between-hot-reload-hot-restart-and-full-restart/)
 
-### 12. Для чего нужен `pubspec.yaml` и что означает `^` в версии зависимости?
+### 13. Для чего нужен `pubspec.yaml` и что означает `^` в версии зависимости?
 
 `pubspec.yaml` служит манифестом проекта: имя, версия, ограничение на SDK, зависимости, dev-зависимости, а также ассеты и шрифты, которые попадут в сборку. `flutter pub get` разрешает его и записывает точные выбранные версии в `pubspec.lock`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60316)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/what-is-pubspec-yaml-for/)
 
-### 13. Приложение работает на мобильных, но в вебе падает на `Platform.isIOS` с «Unsupported operation: Platform._operatingSystem». Как во Flutter правильно ветвиться по платформе?
+### 14. Приложение работает на мобильных, но в вебе падает на `Platform.isIOS` с «Unsupported operation: Platform._operatingSystem». Как во Flutter правильно ветвиться по платформе?
 
 `Platform` приходит из `dart:io`, у которого нет веб-реализации, поэтому чтение `Platform.isIOS` в браузере бросает `UnsupportedError`. Используйте `kIsWeb` и `defaultTargetPlatform` из `package:flutter/foundation.dart`.
 
 [Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60308)
 
-### 14. Как отлаживать Flutter-приложение и чем отличаются `print`, `debugPrint` и `log`?
+### 15. Как отлаживать Flutter-приложение и чем отличаются `print`, `debugPrint` и `log`?
 
 Отлаживают брейкпоинтами в IDE, через Flutter DevTools и логи. `print` пишет прямо в stdout, `debugPrint` дробит длинный вывод, чтобы logcat на Android не терял строки, а `log` из `dart:developer` отправляет структурированные записи во вкладку Logging в DevTools.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60320)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/how-do-you-debug-a-flutter-app/)
 
-### 15. Как поменять иконку, отображаемое имя и сплеш-скрин Flutter-приложения на Android и iOS?
+### 16. Как поменять иконку, отображаемое имя и сплеш-скрин Flutter-приложения на Android и iOS?
 
 Всё это живёт в нативных проектах, а не в Dart. Имя задаётся в `android:label` в `AndroidManifest.xml` и в `CFBundleDisplayName` в `ios/Runner/Info.plist`; иконка и сплеш-скрин являются нативными ресурсами, их обычно генерируют пакетами `flutter_launcher_icons` и `flutter_native_splash`.
 
 [Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60326)
 
-### 16. Что такое режимы debug, profile и release во Flutter и как с ними связаны JIT- и AOT-компиляция?
+### 17. Что такое режимы debug, profile и release во Flutter и как с ними связаны JIT- и AOT-компиляция?
 
 Debug запускает ваш Dart-код на VM с JIT-компилятором: hot reload работает, но приложение медленное и assert включены. Profile и release компилируются AOT в нативный машинный код: release уходит пользователям, а profile добавляет ровно столько трассировки, чтобы измерить производительность.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60315)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/what-are-flutters-debug-profile-and-release-modes/)
 
-### 17. Экран отправляет запрос к API прямо из build() и заваливает сервер. Почему build вызывается так часто и куда переносить вызов?
+### 18. Экран отправляет запрос к API прямо из build() и заваливает сервер. Почему build вызывается так часто и куда переносить вызов?
 
 `build()` обязан быть чистой функцией от входных данных виджета: Flutter вызывает его заново на каждое изменение, иногда много раз в секунду. Всему с побочными эффектами там не место: разовой загрузке место в `initState`, действию пользователя в колбэке.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60304)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/a-screen-fires-its-api-request-from-inside-build-and-hammers-the-server/)
 
-### 18. Разбивать длинный build на приватные хелперы `_buildHeader()` или на отдельные классы-виджеты?
+### 19. Разбивать длинный build на приватные хелперы `_buildHeader()` или на отдельные классы-виджеты?
 
 Выделяйте отдельный класс-виджет. Метод-хелпер строит прямо в element родителя, поэтому его результат перестраивается вместе с родителем всегда, и пропустить это нельзя.
 
 [Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60305)
 
-### 19. Счётчик хранится полем прямо в StatefulWidget, setState его меняет, но значение постоянно сбрасывается. Почему?
+### 20. Счётчик хранится полем прямо в StatefulWidget, setState его меняет, но значение постоянно сбрасывается. Почему?
 
 Объект виджета, в котором лежит это поле, выбрасывается и создаётся заново при каждой перестройке родителя. Переживает её только `State`, а значит, меняющиеся данные должны храниться там.
 
 [Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60306)
 
-### 20. Экран должен встречать пользователя диалогом при открытии, но вместо этого падает. Что не так и как это исправить?
+### 21. Экран должен встречать пользователя диалогом при открытии, но вместо этого падает. Что не так и как это исправить?
 
 ```dart
 class _WelcomeState extends State<Welcome> {
@@ -140,7 +146,7 @@ class _WelcomeState extends State<Welcome> {
 
 [Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60322)
 
-### 21. Отметьте строку B в этом списке, затем нажмите «Remove first», и галочка переезжает на C. Почему и как это исправить?
+### 22. Отметьте строку B в этом списке, затем нажмите «Remove first», и галочка переезжает на C. Почему и как это исправить?
 
 ```dart
 class _TodoListState extends State<TodoList> {
@@ -164,7 +170,7 @@ class _TodoListState extends State<TodoList> {
 
 [Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-82)
 
-### 22. Найдите баг: в планшетной раскладке master–detail выбор другого пользователя в списке по-прежнему показывает данные первого.
+### 23. Найдите баг: в планшетной раскладке master–detail выбор другого пользователя в списке по-прежнему показывает данные первого.
 
 ```dart
 class _UserDetailsState extends State<UserDetails> {
@@ -188,7 +194,7 @@ class _UserDetailsState extends State<UserDetails> {
 
 [Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60323)
 
-### 23. Найдите баг: после нажатия «Сохранить» в отчётах о сбоях появляется необработанное исключение из обработчика сохранения.
+### 24. Найдите баг: после нажатия «Сохранить» в отчётах о сбоях появляется необработанное исключение из обработчика сохранения.
 
 ```dart
 class _EditNameState extends State<EditName> {
@@ -213,14 +219,14 @@ class _EditNameState extends State<EditName> {
 
 [Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60324)
 
-### 24. Как приложение узнаёт, что ушло в фон, и что там нужно делать?
+### 25. Как приложение узнаёт, что ушло в фон, и что там нужно делать?
 
 Подмешайте в свой `State` миксин `WidgetsBindingObserver`, и Flutter будет вызывать `didChangeAppLifecycleState` каждый раз, когда приложение уходит в фон и возвращается. Регистрируйтесь в `initState` через `WidgetsBinding.instance.addObserver(this)`, снимайте регистрацию в `dispose`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60302)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/how-does-your-app-find-out-that-it-went-to-the-background/)
 
-### 25. CTO спрашивает, на чём делать следующий продукт: на Flutter, на Kotlin Multiplatform с Compose Multiplatform или двумя нативными приложениями. Что вы взвешиваете?
+### 26. CTO спрашивает, на чём делать следующий продукт: на Flutter, на Kotlin Multiplatform с Compose Multiplatform или двумя нативными приложениями. Что вы взвешиваете?
 
 Взвешивают команду, существующий код, степень кастомности UI и долю продукта, которая живёт в платформенных функциях; чистая скорость решает редко. Flutter подходит одной команде с брендовым UI, KMP подходит общей логике под нативным UI, а чистый натив подходит продукту на возможностях платформы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/#q-60325)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-fundamentals/a-cto-asks-whether-the-next-product-should-be-flutter-kotlin-multiplatform/)

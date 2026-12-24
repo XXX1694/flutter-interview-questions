@@ -20,13 +20,13 @@ Give it an accessible name: `IconButton(tooltip: 'Search products')` sends the t
 
 You write the strings into ARB files, `flutter gen-l10n` turns them into a typed `AppLocalizations` class, `flutter_localizations` supplies the translations of Material and Cupertino's own texts, and `intl` formats plurals, dates and numbers.
 
-[Full answer →](https://irbisa.com/topic/accessibility-i18n/#q-66002)
+[Full answer →](https://irbisa.com/topic/accessibility-i18n/how-do-you-localize-a-flutter-app/)
 
 ### 4. How do you make a Flutter app accessible: what do you check on every screen?
 
 Material widgets give you most of it; your work is the custom parts: every control has a name and a role, targets are 48 dp, contrast passes, the layout survives 200% text, and the reading order makes sense with a screen reader on.
 
-[Full answer →](https://irbisa.com/topic/accessibility-i18n/#q-66018)
+[Full answer →](https://irbisa.com/topic/accessibility-i18n/how-do-you-make-a-flutter-app-accessible/)
 
 ### 5. What does TalkBack announce for this row, and what changes if you delete `MergeSemantics`?
 

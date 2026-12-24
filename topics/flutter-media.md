@@ -32,7 +32,7 @@ Use a package such as `just_audio` or `audioplayers`: create an `AudioPlayer`, g
 
 The cap only controls what the cache may keep for later; an image a widget is showing is held by that widget, so evicting it frees nothing. Each decoded photo costs width × height × 4 bytes, so the fix is to decode smaller with `cacheWidth` or `ResizeImage`.
 
-[Full answer →](https://irbisa.com/topic/flutter-media/#q-68902)
+[Full answer →](https://irbisa.com/topic/flutter-media/a-grid-of-full-resolution-photos-runs-out-of-memory-even-though-imagecache/)
 
 ### 6. This avatar is sharp on an old phone but blurry on a new one, and some photos look squashed. What is wrong with the code?
 

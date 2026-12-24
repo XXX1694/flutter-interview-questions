@@ -8,7 +8,7 @@ TextField, TextEditingController, Form validation, FocusNode, input formatters, 
 
 A `TextEditingController` holds a field's current value (the text, the selection and the IME composing range) and lets you read, set and listen to it. Created in `build`, it is replaced by a new empty one on every rebuild, so the typed text vanishes.
 
-[Full answer →](https://irbisa.com/topic/forms-and-input/#q-65501)
+[Full answer →](https://irbisa.com/topic/forms-and-input/what-is-a-texteditingcontroller/)
 
 ### 2. What is the difference between `TextField` and `TextFormField`?
 
@@ -20,13 +20,13 @@ A `TextEditingController` holds a field's current value (the text, the selection
 
 `Form` groups `TextFormField`s, a `GlobalKey<FormState>` gives you access to its state, and each field's `validator` returns an error message or `null`. On submit you call `_formKey.currentState!.validate()`: it runs every validator, shows the messages and returns `true` only if all passed.
 
-[Full answer →](https://irbisa.com/topic/forms-and-input/#q-65518)
+[Full answer →](https://irbisa.com/topic/forms-and-input/how-do-you-validate-a-form-in-flutter/)
 
 ### 4. What is the difference between `onChanged`, `onSubmitted` and a `TextEditingController` listener?
 
 `onChanged` fires when the user edits the text, `onSubmitted` when they press the keyboard's action key, and a controller listener fires on every change of the value, including a caret move and text you set in code.
 
-[Full answer →](https://irbisa.com/topic/forms-and-input/#q-65502)
+[Full answer →](https://irbisa.com/topic/forms-and-input/what-is-the-difference-between-onchanged-onsubmitted/)
 
 ### 5. What do `labelText`, `hintText`, `helperText` and `errorText` do in an `InputDecoration`, and why does the form jump when an error appears?
 
@@ -44,7 +44,7 @@ They configure the on-screen keyboard, not the value: `keyboardType` picks the l
 
 With `resizeToAvoidBottomInset: true` (the default) the `Scaffold` shrinks its body by the keyboard's height. It cannot make a fixed `Column` scroll, so whatever no longer fits overflows or ends up hidden; the body itself has to be scrollable.
 
-[Full answer →](https://irbisa.com/topic/forms-and-input/#q-65510)
+[Full answer →](https://irbisa.com/topic/forms-and-input/what-does-scaffold-resizetoavoidbottominset-do/)
 
 ### 8. After `validate()` passes you call `save()`, and the model is still empty. Where does a `Form` actually keep its values?
 
@@ -80,7 +80,7 @@ class _ProfileFormState extends State<ProfileForm> {
 
 That is `AutovalidateMode.always`: it runs every validator on every build, the first one included, so an untouched form is already full of errors. Use `onUserInteraction` or `onUnfocus` instead, plus an explicit `validate()` on submit.
 
-[Full answer →](https://irbisa.com/topic/forms-and-input/#q-65506)
+[Full answer →](https://irbisa.com/topic/forms-and-input/a-sign-up-form-opens-already-covered-in-red-errors/)
 
 ### 11. You show the server's "email already registered" error like this, and it stays after the user fixes the email. Why, and what is the fix?
 
@@ -161,7 +161,7 @@ The `TextEditingController` should own the text and the caret. If you assign `co
 
 Rotation is not the culprit: in Flutter it is just a resize, and every `State` survives it. Text that vanishes on rotation means the field's `Element` was unmounted and rebuilt; restoration is only for process death.
 
-[Full answer →](https://irbisa.com/topic/forms-and-input/#q-65514)
+[Full answer →](https://irbisa.com/topic/forms-and-input/text-typed-into-a-form-disappears-after-rotating-the-phone/)
 
 ### 20. A 30-field form built with `ListView.builder` loses typed values and error messages once a field scrolls off screen. What causes it and what do you change?
 

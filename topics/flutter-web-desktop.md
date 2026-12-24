@@ -14,13 +14,13 @@ Run `flutter create --platforms=web,macos,windows,linux .` in the project root. 
 
 Flutter web paints the whole UI into a canvas, so it fits app-like products behind a login (dashboards, internal tools, editors, a web companion to a mobile app) and fits badly where a page must load instantly, be indexed or behave like a document.
 
-[Full answer →](https://irbisa.com/topic/flutter-web-desktop/#q-68818)
+[Full answer →](https://irbisa.com/topic/flutter-web-desktop/what-are-the-limitations-of-flutter-web/)
 
 ### 3. Which renderers does Flutter web use today (CanvasKit or skwasm), and what happened to the HTML renderer?
 
 Two, both Skia compiled to WebAssembly: CanvasKit for the default JavaScript build and skwasm for the `--wasm` build. The DOM-based HTML renderer was deprecated in Flutter 3.27 and removed in 3.29, so there is no lightweight fallback any more.
 
-[Full answer →](https://irbisa.com/topic/flutter-web-desktop/#q-68801)
+[Full answer →](https://irbisa.com/topic/flutter-web-desktop/which-renderers-does-flutter-web-use-today-canvaskit-or-skwasm/)
 
 ### 4. Your lead read that Flutter compiles to WebAssembly and asks why the production build still ships JavaScript. What do you tell them?
 
@@ -70,7 +70,7 @@ dart2js moves a library into its own part file only when every path to it is def
 
 Nothing from inside the Flutter app. The content is drawn into a canvas and every route is served the same static `index.html`, so crawlers find little text and link scrapers read one title for every URL.
 
-[Full answer →](https://irbisa.com/topic/flutter-web-desktop/#q-68806)
+[Full answer →](https://irbisa.com/topic/flutter-web-desktop/marketing-says-none-of-your-pages-show-up-in-google-and-every-shared-link/)
 
 ### 9. How do you make a Flutter web app an installable PWA, and make sure users actually get the new build after a deploy?
 
@@ -147,7 +147,7 @@ In the browser your Dart runs as JavaScript or wasm on the page's main thread, a
 
 Flutter web mounts into whatever element you pass the loader as `hostElement`, and the two sides exchange data only through explicit JS interop: no shared state, router or event bus.
 
-[Full answer →](https://irbisa.com/topic/flutter-web-desktop/#q-68810)
+[Full answer →](https://irbisa.com/topic/flutter-web-desktop/the-marketing-site-is-react-and-they-want-your-flutter-chart-on-the-page/)
 
 ### 16. Find the bug: after opening and closing the payment screen a few times, each `postMessage` is handled several times and `setState() called after dispose()` appears.
 

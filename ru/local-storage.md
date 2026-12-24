@@ -8,13 +8,13 @@ SharedPreferences, sqflite, Hive, flutter_secure_storage. Middle · 25 вопр�
 
 Выбирайте по форме данных: key-value для настроек, настоящая база для записей, платформенное хранилище для секретов.
 
-[Полный ответ →](https://irbisa.com/ru/topic/local-storage/#q-25)
+[Полный ответ →](https://irbisa.com/ru/topic/local-storage/when-would-you-use-sharedpreferences-sqflite-hive-or-flutter-secure-storage/)
 
 ### 2. Как открыть базу sqflite и выполнить базовый CRUD?
 
 Откройте файл один раз через `openDatabase` (путь берётся из `getDatabasesPath()`), создайте таблицы в `onCreate`, а дальше пользуйтесь `insert`, `query`, `update` и `delete`; значения передаются в map или как плейсхолдеры `?` в `where`, но никогда не через интерполяцию строк.
 
-[Полный ответ →](https://irbisa.com/ru/topic/local-storage/#q-61312)
+[Полный ответ →](https://irbisa.com/ru/topic/local-storage/how-do-you-open-a-sqflite-database-and-do-basic-crud-on-it/)
 
 ### 3. Какие типичные ловушки SharedPreferences и как их избегать?
 
@@ -84,19 +84,19 @@ Hive хранит объекты в «боксах», то есть в файл�
 
 Это тонкая обёртка над платформенным защищённым хранилищем, поэтому реальные гарантии даёт платформа: Keychain на iOS и ключ в Keystore на Android.
 
-[Полный ответ →](https://irbisa.com/ru/topic/local-storage/#q-1204)
+[Полный ответ →](https://irbisa.com/ru/topic/local-storage/how-does-flutter-secure-storage-actually-protect-data-on-ios-and-on-android/)
 
 ### 12. Когда выбрать Drift вместо raw sqflite?
 
 Берите Drift, когда нужны проверяемые при компиляции запросы, стримы, которые переизлучают данные при изменении таблиц, и тестируемые миграции; для горстки запросов хватит чистого sqflite.
 
-[Полный ответ →](https://irbisa.com/ru/topic/local-storage/#q-1206)
+[Полный ответ →](https://irbisa.com/ru/topic/local-storage/when-would-you-choose-drift-over-raw-sqflite/)
 
 ### 13. Что такое Isar и ObjectBox и когда они побеждают sqflite?
 
 Isar и ObjectBox представляют собой NoSQL объектные базы на нативном коде с Dart-биндингами: вы кладёте в них Dart-объекты напрямую, без раскладывания по таблицам и строкам.
 
-[Полный ответ →](https://irbisa.com/ru/topic/local-storage/#q-1207)
+[Полный ответ →](https://irbisa.com/ru/topic/local-storage/what-are-isar-and-objectbox/)
 
 ### 14. Эта транзакция sqflite никогда не завершается, а в логе предупреждение, что база заблокирована: что не так?
 
@@ -146,7 +146,7 @@ class NotesDao {
 
 `await` лишь уступает управление между кусками работы, но не уносит их из изолята: зависание даёт синхронный Dart-код (`jsonDecode` на 20 МБ и цикл сборки моделей).
 
-[Полный ответ →](https://irbisa.com/ru/topic/local-storage/#q-61307)
+[Полный ответ →](https://irbisa.com/ru/topic/local-storage/importing-a-20-mb-json-export-freezes-the-ui-for-four-seconds-even-though-every/)
 
 ### 17. Пользователи жалуются, что приложение съедает гигабайты места на диске. Как понять, куда оно ушло, и удержать его в рамках?
 

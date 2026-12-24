@@ -20,13 +20,13 @@ Semantics, скринридеры, масштаб текста, flutter_localiza
 
 Строки пишутся в ARB-файлы, `flutter gen-l10n` превращает их в типизированный класс `AppLocalizations`, `flutter_localizations` даёт переводы собственных текстов Material и Cupertino, а `intl` форматирует множественное число, даты и числа.
 
-[Полный ответ →](https://irbisa.com/ru/topic/accessibility-i18n/#q-66002)
+[Полный ответ →](https://irbisa.com/ru/topic/accessibility-i18n/how-do-you-localize-a-flutter-app/)
 
 ### 4. Как сделать Flutter-приложение доступным: что вы проверяете на каждом экране?
 
 Большую часть дают виджеты Material; ваша работа касается кастомных частей: у каждого элемента управления есть имя и роль, зоны нажатия 48 dp, контраст проходит, вёрстка выдерживает текст 200%, а порядок чтения со скринридером имеет смысл.
 
-[Полный ответ →](https://irbisa.com/ru/topic/accessibility-i18n/#q-66018)
+[Полный ответ →](https://irbisa.com/ru/topic/accessibility-i18n/how-do-you-make-a-flutter-app-accessible/)
 
 ### 5. Что TalkBack озвучит для этой строки и что изменится, если удалить `MergeSemantics`?
 

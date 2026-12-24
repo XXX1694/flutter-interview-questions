@@ -8,19 +8,19 @@ setState, InheritedWidget, ValueNotifier. Junior · 23 questions.
 
 Because state that several widgets read, or that outlives a screen, does not fit in one `State`: you end up passing values and callbacks through every constructor, logic stays untestable inside widgets, and rebuilds are too broad.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-60617)
+[Full answer →](https://irbisa.com/topic/basic-state/why-do-you-need-a-state-management-approach-at-all-when-setstate-exists/)
 
 ### 2. Which state-management approaches do you know in Flutter, and how do you choose one for a project?
 
 Built in: `setState`, `InheritedWidget`, `ValueNotifier`/`ChangeNotifier`; packages: Provider, Riverpod, BLoC/Cubit, rarely MobX, Redux, GetX. Rule of thumb: `setState` for local UI, Provider or Riverpod for shared state, BLoC for large teams that want strict events.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-60614)
+[Full answer →](https://irbisa.com/topic/basic-state/which-state-management-approaches-do-you-know-in-flutter/)
 
 ### 3. How does `setState()` work, what happens when you call it, and why must you not call it inside `build()`?
 
 `setState` runs your closure right away, then marks this `State`'s element dirty and schedules a frame. On that frame Flutter calls `build()` again and compares the new widgets with the existing elements.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-17)
+[Full answer →](https://irbisa.com/topic/basic-state/how-does-setstate-work-what-happens-when-you-call-it/)
 
 ### 4. Tapping this button calls `setState`, yet the counter always shows 0. Why, and what else makes `setState` seem to do nothing?
 
@@ -45,7 +45,7 @@ class _CounterState extends State<Counter> {
 
 Lifting state up means moving a value to the lowest common parent of the widgets that read or change it, then passing the value down as a parameter and changes back up through callbacks.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-1003)
+[Full answer →](https://irbisa.com/topic/basic-state/what-does-it-mean-to-lift-state-up-in-flutter/)
 
 ### 6. Why must the callback you pass to `setState` be synchronous, and what happens if you make it `async`?
 
@@ -94,7 +94,7 @@ One `bool _saving` on the `State`: set it before the `await`, clear it in a `fin
 
 It throws: in debug "setState() called after dispose()", in release a null-check error. While you `await`, the user can leave and the `State` gets disposed; `mounted` says whether it is still in the tree, so check it before touching state or `context`.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-1004)
+[Full answer →](https://irbisa.com/topic/basic-state/what-happens-if-you-call-setstate-after-dispose/)
 
 ### 11. What is the difference between `initState` and `didChangeDependencies`?
 
@@ -131,7 +131,7 @@ class _QuantityStepperState extends State<QuantityStepper> {
 
 Flutter is already walking the tree when `build` runs, and marking an ancestor or a widget that was already built as dirty in that window would leave the frame half built, so it refuses.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-60601)
+[Full answer →](https://irbisa.com/topic/basic-state/what-causes-the-setstate-or-markneedsbuild-called-during-build-error/)
 
 ### 14. A checkbox inside a dialog never updates when you call `setState`. Why, and what is the fix?
 
@@ -143,7 +143,7 @@ The dialog is a separate route: your page's `setState` rebuilds the page, while 
 
 `ValueNotifier<T>` is a `ChangeNotifier` that holds one `value` and notifies its listeners when that value is replaced. Paired with `ValueListenableBuilder`, only the small subtree inside the builder rebuilds, no package needed.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-1002)
+[Full answer →](https://irbisa.com/topic/basic-state/what-is-valuenotifier-how-does-it-differ-from-changenotifier/)
 
 ### 16. An expensive chart inside a `ValueListenableBuilder` rebuilds on every tick. What is the builder's `child` parameter for?
 
@@ -161,19 +161,19 @@ In the `TextEditingController`. It is already a `ValueNotifier<TextEditingValue>
 
 `InheritedWidget` hands data to everything below it without passing it through every constructor, and rebuilds only the widgets that read it. `Theme.of`, `MediaQuery` and Provider are built on it; `updateShouldNotify` decides whether readers rebuild.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-18)
+[Full answer →](https://irbisa.com/topic/basic-state/what-problem-does-inheritedwidget-solve/)
 
 ### 19. How is `InheritedWidget` different from Provider?
 
 Provider is built on `InheritedWidget`. It adds what the raw widget lacks: creating and disposing the object, rebuilding dependents when a `ChangeNotifier` notifies, reading without subscribing, and selecting a single field.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-1006)
+[Full answer →](https://irbisa.com/topic/basic-state/how-is-inheritedwidget-different-from-provider/)
 
 ### 20. What are the main criticisms of GetX, and why do many teams avoid it?
 
 GetX bundles state, navigation, DI, translations and HTTP into one package built on global singletons and context-free APIs. It is fast to start with, but it hides lifecycles, ties the whole app to one package and makes testing and upgrades harder.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-60616)
+[Full answer →](https://irbisa.com/topic/basic-state/what-are-the-main-criticisms-of-getx/)
 
 ### 21. Find the bug in how this `CartBadge` subscribes to the cart, and fix it.
 

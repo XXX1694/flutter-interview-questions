@@ -31,19 +31,19 @@ void onNextScreen() {
 
 Flutter is built from them: the widget tree is Composite, `ChangeNotifier` and `Stream` are Observer, `ScrollPhysics` is Strategy, and `Actions`/`Intent` is Command. App code adds Repository, Adapter, Decorator and Factory around data and SDKs.
 
-[Full answer →](https://irbisa.com/topic/design-patterns/#q-29)
+[Full answer →](https://irbisa.com/topic/design-patterns/which-gof-design-patterns-do-you-see-in-flutter-itself-and-in-a-typical-flutter/)
 
 ### 3. How do you implement a Singleton in Dart, and what are its drawbacks?
 
 A private named constructor plus a `static final` field holding the instance; Dart creates it lazily on first access, and a `factory` constructor can return it if callers should write `Analytics()`. The drawbacks come from the global access point, not from having one instance.
 
-[Full answer →](https://irbisa.com/topic/design-patterns/#q-61604)
+[Full answer →](https://irbisa.com/topic/design-patterns/how-do-you-implement-a-singleton-in-dart/)
 
 ### 4. Why use the Repository pattern, and how does it let you switch between a local database and a remote API?
 
 A repository hides where data comes from behind an interface: the app asks for a `User` and never learns whether it came from the network, a database or a cache. Switching or combining sources then changes one class, not every screen.
 
-[Full answer →](https://irbisa.com/topic/design-patterns/#q-28)
+[Full answer →](https://irbisa.com/topic/design-patterns/why-use-the-repository-pattern/)
 
 ### 5. Find the bug: switching on the cart's "On sale only" filter also lowers the checkout total.
 
@@ -74,7 +74,7 @@ The `items` getter returns the repository's own list, not a copy, so `removeWher
 
 Dependency injection means a class receives its dependencies from outside instead of creating them, so a test can hand it a fake. The real choice is how you build the graph: constructor injection, a service locator (`get_it`) or Riverpod providers.
 
-[Full answer →](https://irbisa.com/topic/design-patterns/#q-54)
+[Full answer →](https://irbisa.com/topic/design-patterns/how-do-you-do-dependency-injection-in-flutter-get-it-injectable-riverpod/)
 
 ### 7. Find the bug: the login screen works the first time, but on the next visit tapping Sign in throws a `StateError`.
 
@@ -168,7 +168,7 @@ A base class fixes the order of an algorithm and leaves named steps for subclass
 
 `ChangeNotifier`, `ValueNotifier` and `Stream` are ready-made Observers: a subject keeps a list of listeners and calls them on change. BLoC is Observer with rules on top: named events in, immutable states out, and one class mapping one into the other.
 
-[Full answer →](https://irbisa.com/topic/design-patterns/#q-1605)
+[Full answer →](https://irbisa.com/topic/design-patterns/how-does-the-observer-pattern-relate-to-changenotifier-stream-and-bloc/)
 
 ### 17. Memory grows each time users open and close a screen, and every retaining path ends at an app-wide `ChangeNotifier`. What went wrong?
 
@@ -180,7 +180,7 @@ Each screen subscribed with `addListener` and never called `removeListener` in `
 
 Both model an object that behaves differently in each of several modes. The State pattern puts the behaviour inside the state objects; Dart 3 sealed classes make states plain data and let the compiler force you to handle every one.
 
-[Full answer →](https://irbisa.com/topic/design-patterns/#q-1604)
+[Full answer →](https://irbisa.com/topic/design-patterns/how-does-the-state-pattern-compare-with-dart-3-sealed-classes/)
 
 ### 19. Your feed API tags each item with a `type` and new kinds ship every sprint. How do you parse it, and what does an old app do with an unknown type?
 

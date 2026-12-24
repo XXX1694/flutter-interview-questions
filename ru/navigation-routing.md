@@ -8,19 +8,19 @@ Navigator, именованные маршруты, go_router, передача 
 
 `Navigator` представляет собой виджет, который управляет стеком объектов `Route`: `push` кладёт новый экран наверх, `pop` снимает верхний и снова показывает экран под ним.
 
-[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/#q-60512)
+[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/what-is-the-navigator-what-is-a-route/)
 
 ### 2. Чем отличаются `push`, `pushReplacement`, `pushAndRemoveUntil` и `popUntil` и что использовать после логина?
 
 `push` кладёт маршрут наверх, `pushReplacement` заменяет верхний, `pushAndRemoveUntil` кладёт новый и снимает маршруты под ним, пока предикат не скажет «хватит», а `popUntil` возвращается к маршруту, который уже есть в стеке. После логина нужен `pushAndRemoveUntil(home, (r) => false)`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/#q-60502)
+[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/what-is-the-difference-between-push-pushreplacement-pushandremoveuntil/)
 
 ### 3. Как передать данные на новый экран и получить результат обратно?
 
 Вперёд данные передаются через конструктор нового экрана, а результат возвращается через `pop` со значением: `push` возвращает `Future`, который завершается тем, что второй экран передал в `pop`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/#q-69)
+[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/how-do-you-pass-data-to-a-new-screen-and-get-a-result-back/)
 
 ### 4. `ColorPickerPage` закрывается через `Navigator.pop(context, 'red')`, но пользователь уходит системной кнопкой «назад». Что выведет этот код?
 
@@ -42,7 +42,7 @@ Future<void> pickColor(BuildContext context) async {
 
 `MaterialApp.routes` сопоставляет точные имена с экранами; любое имя, которого там нет, уходит в `onGenerateRoute`, где вы сами разбираете имя и возвращаете `Route`. Всё, что осталось, ловит `onUnknownRoute`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/#q-60509)
+[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/how-do-named-routes-work/)
 
 ### 6. Нажатие на эту кнопку падает с «Navigator operation requested with a context that does not include a Navigator»: почему?
 
@@ -86,19 +86,19 @@ class App extends StatelessWidget {
 
 Navigator 1.0 императивный: вы вызываете `push` и `pop`. Navigator 2.0 декларативный: вы отдаёте `Navigator` список `pages`, построенный из состояния приложения, а `Router` синхронизирует его с URL. Он появился, потому что deep links, web-URL и пересборка стека императивно давались тяжело.
 
-[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/#q-16)
+[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/what-is-navigator-2-0-the-router-api-how-does-it-differ-from-navigator-1-0/)
 
 ### 10. В `go_router` чем отличаются `context.go()` и `context.push()`?
 
 `go` заменяет весь стек тем, который ваша таблица маршрутов задаёт для этой локации; `push` кладёт одну страницу поверх того, что уже есть.
 
-[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/#q-60501)
+[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/in-go-router-what-is-the-difference-between-context-go-and-context-push/)
 
 ### 11. Как сделать нижнюю навигацию, где каждая вкладка сохраняет своё состояние и свой стек «назад»?
 
 Дайте каждой вкладке свой Navigator и держите все вкладки живыми: в `go_router` это `StatefulShellRoute.indexedStack`, который держит по ветке на вкладку и переключается между ними, ничего не уничтожая.
 
-[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/#q-46)
+[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/how-do-you-build-bottom-navigation-where-each-tab-keeps-its-state-and-its-own/)
 
 ### 12. Найдите баг: после переезда `OrderPage` во вкладку нижней навигации нажатие No закрывает экран заказа, а диалог остаётся открытым.
 
@@ -129,7 +129,7 @@ Future<bool?> confirmCancel(BuildContext context) => showDialog<bool>(
 
 Через `redirect`: `go_router` вызывает его перед показом любой локации, и вы возвращаете другой путь, чтобы отправить пользователя туда, или `null`, чтобы пропустить. Передайте состояние авторизации как `refreshListenable`, чтобы redirect запускался заново при каждом входе и выходе.
 
-[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/#q-503)
+[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/how-do-you-guard-routes-for-authentication-with-go-router/)
 
 ### 14. Найдите баг: после переключения на тёмную тему на экране настроек приложение возвращается на главный экран.
 
@@ -176,7 +176,7 @@ nav.pop();
 
 Используйте проверяемые https-ссылки: разместите `assetlinks.json` и `apple-app-site-association` в `/.well-known/` на своём домене, объявите домен в приложении и дайте `MaterialApp.router` получить путь; с версии 3.27 Flutter по умолчанию передаёт deep links в роутер.
 
-[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/#q-505)
+[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/how-do-you-set-up-deep-links-android-app-links-and-ios-universal-links/)
 
 ### 17. Пользователь тапнул push-уведомление, и нужно открыть конкретный экран. Как навигировать, если под рукой нет `BuildContext`?
 
@@ -194,13 +194,13 @@ nav.pop();
 
 Используйте `PageRouteBuilder` (или `CustomTransitionPage` в `go_router`) и оберните страницу в свой переход внутри `transitionsBuilder`; `animation` ведёт этот маршрут при появлении и уходе, а `secondaryAnimation` ведёт его, пока поверх него кладут другой маршрут.
 
-[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/#q-506)
+[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/how-do-you-build-a-custom-page-transition/)
 
 ### 20. Как работают Hero-анимации и какие у них типичные подводные камни?
 
 Оберните виджет в `Hero` с **одинаковым `tag`** на обоих экранах; во время перехода Flutter поднимает его в оверлей и анимирует из старой позиции и размера в новые.
 
-[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/#q-502)
+[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/how-do-hero-animations-work/)
 
 ### 21. Как экран узнаёт, что поверх него положили другой маршрут, например, чтобы поставить видео на паузу?
 
@@ -224,4 +224,4 @@ nav.pop();
 
 Включите state restoration во Flutter: задайте приложению `restorationScopeId` и открывайте экраны через `restorable*`-методы Navigator, тогда фреймворк сохранит стек маршрутов в ОС и пересоберёт его после убийства процесса.
 
-[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/#q-60511)
+[Полный ответ →](https://irbisa.com/ru/topic/navigation-routing/android-kills-your-app-in-the-background/)

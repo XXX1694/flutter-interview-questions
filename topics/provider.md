@@ -8,7 +8,7 @@ Provider package, ChangeNotifier, Consumer, context.watch/read/select. Middle ·
 
 `ChangeNotifier` is a class that holds state and calls `notifyListeners()` after each change; `ChangeNotifierProvider` creates it, puts it into the widget tree and disposes it when it leaves.
 
-[Full answer →](https://irbisa.com/topic/provider/#q-61012)
+[Full answer →](https://irbisa.com/topic/provider/what-are-changenotifier-and-changenotifierprovider/)
 
 ### 2. Tapping +1 never changes the number on screen, and in debug the tap throws. What is wrong with this widget?
 
@@ -38,7 +38,7 @@ The two calls are swapped: `read` in `build` takes the value once without subscr
 
 `MultiProvider` is a flat way to write nested providers (the same tree, just readable). `lazy` controls when `create` runs: on the first read (the default) or as soon as the provider is mounted.
 
-[Full answer →](https://irbisa.com/topic/provider/#q-10002)
+[Full answer →](https://irbisa.com/topic/provider/what-is-multiprovider-and-what-does-the-lazy-flag-on-a-provider-control/)
 
 ### 4. The switch below never moves when tapped, although `darkMode` does change. Why?
 
@@ -68,13 +68,13 @@ Widget build(BuildContext context) {
 
 `watch` returns the value and rebuilds the whole widget on every notification, `read` returns it once with no subscription, `select` rebuilds only when one derived value changes, and `Consumer` rebuilds only its builder. Rule: `read` in callbacks, the other three in `build`.
 
-[Full answer →](https://irbisa.com/topic/provider/#q-22)
+[Full answer →](https://irbisa.com/topic/provider/what-is-the-difference-between-context-watch-context-read-context-select/)
 
 ### 6. What is the difference between `Provider`, `ChangeNotifierProvider`, `FutureProvider` and `StreamProvider`?
 
 They differ in what makes dependents rebuild: `Provider` exposes a value and never listens, `ChangeNotifierProvider` rebuilds on `notifyListeners()`, and `FutureProvider` and `StreamProvider` expose the latest result of a `Future` or a `Stream`.
 
-[Full answer →](https://irbisa.com/topic/provider/#q-10003)
+[Full answer →](https://irbisa.com/topic/provider/what-is-the-difference-between-provider-changenotifierprovider-futureprovider/)
 
 ### 7. What is the difference between `ChangeNotifierProvider(create: ...)` and `ChangeNotifierProvider.value`, and who disposes the object?
 
@@ -86,7 +86,7 @@ They differ in what makes dependents rebuild: `Provider` exposes a value and nev
 
 Both subscribe to one value derived from the provider and rebuild only when that value changes, while `Consumer` and `watch` rebuild on every `notifyListeners()`, whatever changed.
 
-[Full answer →](https://irbisa.com/topic/provider/#q-10006)
+[Full answer →](https://irbisa.com/topic/provider/what-do-selector-and-context-select-do/)
 
 ### 9. Find the bug: after `add()`, the cart list never shows the new item, although the notifier does change.
 
@@ -189,13 +189,13 @@ class _OrdersPageState extends State<OrdersPage> {
 
 At two levels: the notifier on its own as plain Dart with mocked dependencies, and the screen in a widget test with the notifier injected through `ChangeNotifierProvider.value`.
 
-[Full answer →](https://irbisa.com/topic/provider/#q-10004)
+[Full answer →](https://irbisa.com/topic/provider/how-do-you-test-a-screen-that-depends-on-provider/)
 
 ### 17. How does Riverpod differ from Provider, which Provider problems does it fix, and when would you still pick Provider?
 
 Riverpod is the redesign by the same author: providers are global typed objects, not looked up through the widget tree by type, so there is no `ProviderNotFoundException` and no `BuildContext` requirement. For new code pick Riverpod; on a working Provider app, stay.
 
-[Full answer →](https://irbisa.com/topic/provider/#q-10001)
+[Full answer →](https://irbisa.com/topic/provider/how-does-riverpod-differ-from-provider-which-provider-problems-does-it-fix/)
 
 ### 18. Walk me through what actually happens when a widget calls `context.watch<T>()`.
 

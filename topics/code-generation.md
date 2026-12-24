@@ -8,19 +8,19 @@ build_runner, part files, json_serializable, freezed, build.yaml, source_gen, bu
 
 `build_runner` is the dev-time tool that runs code generators (builders) over your package and writes plain Dart files such as `user.g.dart`. Flutter relies on it because it has no `dart:mirrors`: reflection would defeat tree shaking and AOT compilation.
 
-[Full answer →](https://irbisa.com/topic/code-generation/#q-66417)
+[Full answer →](https://irbisa.com/topic/code-generation/what-is-build-runner-and-why-does-dart-generate-code-at-build-time-instead/)
 
 ### 2. Why does a `json_serializable` model need `part 'user.g.dart';` and the forwarders to `_$UserFromJson`?
 
 The generated functions are private (they start with `_`), so they must live in the same library as your class. A `part` file shares that library's scope and imports; a file pulled in with `import` would be a separate library and could not see them.
 
-[Full answer →](https://irbisa.com/topic/code-generation/#q-66401)
+[Full answer →](https://irbisa.com/topic/code-generation/why-does-a-json-serializable-model-need-part-user-g-dart-and-the-forwarders/)
 
 ### 3. What is the difference between `build_runner build`, `watch` and `clean`, and what does `--delete-conflicting-outputs` do today?
 
 `build` generates once and exits, `watch` keeps running and regenerates only what changed on each save, and `clean` deletes the build cache in `.dart_tool/build`. `--delete-conflicting-outputs` (`-d`) has been a no-op since build_runner 2.7: stale outputs are always overwritten now.
 
-[Full answer →](https://irbisa.com/topic/code-generation/#q-66402)
+[Full answer →](https://irbisa.com/topic/code-generation/what-is-the-difference-between-build-runner-build-watch-and-clean/)
 
 ### 4. How do you control key names and enum values with `json_serializable`: `snake_case`, one renamed field, a skipped field, an unknown enum value?
 
@@ -32,7 +32,7 @@ With annotations: `fieldRename` on `@JsonSerializable` renames every key, `@Json
 
 For an app, usually not: gitignore them and generate them after every clone and in CI. For a published package, yes: `dart pub publish` skips gitignored files, and the people using your package never run your builders.
 
-[Full answer →](https://irbisa.com/topic/code-generation/#q-66403)
+[Full answer →](https://irbisa.com/topic/code-generation/should-generated-g-dart-and-freezed-dart-files-be-committed-to-git/)
 
 ### 6. What does `print(order.toJson())` show here, and why can that break code that does not go through `jsonEncode`?
 
@@ -113,7 +113,7 @@ The generated `toJson` writes every field, `null` included, so the body is `{"na
 
 `freezed` generates field-by-field `==`/`hashCode`, `toString`, a `copyWith` that can also set a field to `null`, and the classes behind factory constructors. A plain `sealed` class or `@JsonSerializable` is enough when you need neither value equality nor `copyWith`.
 
-[Full answer →](https://irbisa.com/topic/code-generation/#q-66407)
+[Full answer →](https://irbisa.com/topic/code-generation/what-does-freezed-generate-for-you/)
 
 ### 11. This model compiled with freezed 2, but after upgrading to freezed 3 it fails with "Missing concrete implementations". What changed?
 

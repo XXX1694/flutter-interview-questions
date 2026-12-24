@@ -32,13 +32,13 @@ Refactoring changes the structure of code without changing what it does. You kee
 
 Split it by reason to change: the validation rules, the API call, the price format and the layout change at different times for different people. Give each its own home (a state holder, a repository, a formatter, small widgets) so the `State` only connects them to the screen.
 
-[Full answer →](https://irbisa.com/topic/flutter-solid-principles/#q-75405)
+[Full answer →](https://irbisa.com/topic/flutter-solid-principles/your-checkout-state-is-1-000-lines/)
 
 ### 6. What does the Open/Closed Principle look like in Flutter, for a reusable widget and for a service?
 
 Open for extension, closed for modification: a new case arrives as new code plugged into an existing extension point, not as another edit to code that already works. In widgets that means slots and builders instead of flags; in services, an interface you add implementations to.
 
-[Full answer →](https://irbisa.com/topic/flutter-solid-principles/#q-75406)
+[Full answer →](https://irbisa.com/topic/flutter-solid-principles/what-does-the-open-closed-principle-look-like-in-flutter-for-a-reusable-widget/)
 
 ### 7. Which SOLID principle does `LimitedCart` break, and why does `buyAgain` return 5 for a five-item order when a `LimitedCart(3)` holds only 3?
 
@@ -85,13 +85,13 @@ An object cannot change its class, so an upgrade means replacing the `User`, and
 
 Clients should not depend on methods they do not call. In Dart, `implements SomeClass` takes that class's whole public surface, so a fake for one screen ends up with twenty methods; give each client a small role interface, and let one class implement several.
 
-[Full answer →](https://irbisa.com/topic/flutter-solid-principles/#q-75410)
+[Full answer →](https://irbisa.com/topic/flutter-solid-principles/how-does-the-interface-segregation-principle-apply-in-dart-where-every-class/)
 
 ### 11. What is the difference between Dependency Inversion, dependency injection and a service locator?
 
 Dependency Inversion is a design rule: high-level code owns an abstraction and low-level code implements it, so the dependency points at the policy. Dependency injection and a service locator are two ways to hand over the implementation: pushed in from outside, or pulled by the class itself.
 
-[Full answer →](https://irbisa.com/topic/flutter-solid-principles/#q-75411)
+[Full answer →](https://irbisa.com/topic/flutter-solid-principles/what-is-the-difference-between-dependency-inversion-dependency-injection/)
 
 ### 12. Every Dart class is already an implicit interface. When is a separate `abstract interface class` with one `Impl` worth writing, and when is it ceremony?
 

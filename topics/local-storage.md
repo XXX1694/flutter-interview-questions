@@ -8,13 +8,13 @@ SharedPreferences, sqflite, Hive, flutter_secure_storage. Middle · 25 questions
 
 Pick by the shape of the data: key-value for settings, a real database for records, the platform keystore for secrets.
 
-[Full answer →](https://irbisa.com/topic/local-storage/#q-25)
+[Full answer →](https://irbisa.com/topic/local-storage/when-would-you-use-sharedpreferences-sqflite-hive-or-flutter-secure-storage/)
 
 ### 2. How do you open a sqflite database and do basic CRUD on it?
 
 Open the file once with `openDatabase` (the path from `getDatabasesPath()`), create the tables in `onCreate`, then use `insert`, `query`, `update` and `delete`; values go in a map or as `?` placeholders in `where`, never through string interpolation.
 
-[Full answer →](https://irbisa.com/topic/local-storage/#q-61312)
+[Full answer →](https://irbisa.com/topic/local-storage/how-do-you-open-a-sqflite-database-and-do-basic-crud-on-it/)
 
 ### 3. What are the typical pitfalls of SharedPreferences and how do you avoid them?
 
@@ -84,19 +84,19 @@ Hive keeps objects in boxes: files whose keys are strings or ints. To save your 
 
 It is a thin wrapper over the platform's own secure store, so the real guarantee is the platform's: the Keychain on iOS, a Keystore key on Android.
 
-[Full answer →](https://irbisa.com/topic/local-storage/#q-1204)
+[Full answer →](https://irbisa.com/topic/local-storage/how-does-flutter-secure-storage-actually-protect-data-on-ios-and-on-android/)
 
 ### 12. When would you choose Drift over raw sqflite?
 
 Choose Drift when you want compile-checked queries, streams that re-emit when tables change and testable migrations; stay on raw sqflite for a handful of queries.
 
-[Full answer →](https://irbisa.com/topic/local-storage/#q-1206)
+[Full answer →](https://irbisa.com/topic/local-storage/when-would-you-choose-drift-over-raw-sqflite/)
 
 ### 13. What are Isar and ObjectBox, and when do they beat sqflite?
 
 Isar and ObjectBox are NoSQL object databases written in native code with Dart bindings: you store Dart objects directly instead of mapping them onto tables and rows.
 
-[Full answer →](https://irbisa.com/topic/local-storage/#q-1207)
+[Full answer →](https://irbisa.com/topic/local-storage/what-are-isar-and-objectbox/)
 
 ### 14. This sqflite transaction never completes and the log warns that the database has been locked: what is wrong?
 
@@ -146,7 +146,7 @@ class NotesDao {
 
 `await` only yields between pieces of work, it does not move them off the isolate: the freeze is synchronous Dart code, the `jsonDecode` of 20 MB and the loop that builds models.
 
-[Full answer →](https://irbisa.com/topic/local-storage/#q-61307)
+[Full answer →](https://irbisa.com/topic/local-storage/importing-a-20-mb-json-export-freezes-the-ui-for-four-seconds-even-though-every/)
 
 ### 17. Users complain the app is eating gigabytes of storage. How do you find out where it went and keep it bounded?
 

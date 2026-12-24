@@ -8,7 +8,7 @@ pubspec.lock and pubspec.yaml merges, FVM SDK pinning, ARB and generated Dart fi
 
 A commit is a saved snapshot of the project that points to its parent, a branch is a movable name for one commit, and `HEAD` marks what you have checked out. After `git checkout v2.3.0` it holds a bare commit hash, a **detached HEAD**, so your fix belongs to no branch.
 
-[Full answer →](https://irbisa.com/topic/flutter-git-workflow/#q-75801)
+[Full answer →](https://irbisa.com/topic/flutter-git-workflow/qa-reports-a-crash-in-the-play-build-2-3-0-41-so-you-run-git-checkout-v2-3-0/)
 
 ### 2. A teammate merged a PR that upgraded `go_router` in `pubspec.lock`. What do `git fetch` and `git pull` each do to your checkout, and what do you run after pulling?
 
@@ -20,13 +20,13 @@ A commit is a saved snapshot of the project that points to its parent, a branch 
 
 Both bring in `main`'s work: a merge adds one merge commit and leaves your commits untouched, while a **rebase** replays your commits on top of `main` as new commits with new hashes. Rebase only a branch nobody else has pulled.
 
-[Full answer →](https://irbisa.com/topic/flutter-git-workflow/#q-75803)
+[Full answer →](https://irbisa.com/topic/flutter-git-workflow/your-feature-onboarding-branch-is-behind-main-which-has-moved-to-a-newer/)
 
 ### 4. Two branches added strings to `lib/l10n/app_en.arb` and the merge conflicts there. How do you resolve it, and what happens to the generated localization classes?
 
 Keep both sides' keys in the **ARB file**, fix the JSON commas and delete the markers, then rebuild the Dart classes with `flutter gen-l10n` instead of merging generated code by hand.
 
-[Full answer →](https://irbisa.com/topic/flutter-git-workflow/#q-75804)
+[Full answer →](https://irbisa.com/topic/flutter-git-workflow/two-branches-added-strings-to-lib-l10n-app-en-arb-and-the-merge-conflicts-there/)
 
 ### 5. Mid-way through a widget change, release 2.3 needs a crash fix that is already on `main`. How do `git stash` and `git cherry-pick` get you there, and what can go wrong?
 

@@ -8,19 +8,19 @@
 
 Responsive UI перестраивает тот же контент под доступное место, adaptive UI меняет поведение приложения под устройство, способ ввода и платформу. Сетка, которая меняет число колонок, относится к responsive, а замена нижней панели на navigation rail к adaptive.
 
-[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/#q-65617)
+[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/what-is-the-difference-between-responsive-and-adaptive-ui-in-flutter/)
 
 ### 2. Чем отличается `MediaQuery` от `LayoutBuilder`, и что из них должно определять раскладку виджета?
 
 `MediaQuery` описывает всё окно (размер, отступы, масштаб текста, настройки пользователя), а `LayoutBuilder` отдаёт ограничения, которые родитель реально передал этому виджету. Переиспользуемый виджет выбирает раскладку по `LayoutBuilder`; факты об окне вроде клавиатуры берутся из `MediaQuery`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/#q-65603)
+[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/what-is-the-difference-between-mediaquery-and-layoutbuilder/)
 
 ### 3. Какие брейкпоинты вы используете, чтобы переключать экран между раскладками телефона, планшета и десктопа, и где должна стоять эта проверка?
 
 Берите window size classes из Material 3: compact до 600 dp, medium 600–839, expanded 840–1199, large 1200–1599, extra-large от 1600. Переводите ширину в enum в одной функции и ветвитесь по нему один раз, наверху экрана.
 
-[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/#q-65618)
+[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/what-breakpoints-do-you-use-to-switch-a-screen-between-phone-tablet-and-desktop/)
 
 ### 4. Как обрабатывать ориентацию во Flutter: `MediaQuery.orientationOf`, `OrientationBuilder` и блокировка через `SystemChrome`?
 
@@ -32,7 +32,7 @@ Responsive UI перестраивает тот же контент под до�
 
 Размеры во Flutter уже в логических пикселях, и 16 dp на любом телефоне примерно одного физического размера; масштабирование по ширине лишь показывает на большом экране тот же макет, только крупнее. Команды берут фиксированные dp, гибкие виджеты и брейкпоинты, чтобы большой экран вмещал больше.
 
-[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/#q-65621)
+[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/a-teammate-scales-every-size-by-screen-width-with-flutter-screenutil/)
 
 ### 6. Открытие клавиатуры перестраивает виджеты, рядом с которыми нет ни одного текстового поля. При чём тут `MediaQuery.of(context)`?
 
@@ -143,13 +143,13 @@ Widget statStrip(List<Stat> stats) => ListView(
 
 Храните выбранную вкладку в роутере, а не в навигационной панели, и меняйте только панель вокруг одного shell: `NavigationBar` в compact, `NavigationRail` от 600 dp. У `StatefulShellRoute` из go_router shell несёт `GlobalKey`, поэтому при переносе между раскладками стек каждой вкладки сохраняется.
 
-[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/#q-65605)
+[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/resizing-a-desktop-window-from-phone-width-to-full-screen-resets-the-tab-you/)
 
 ### 14. Сборка под iOS должна ощущаться нативной. Сколько дают конструкторы `.adaptive` во Flutter, и что придётся ветвить руками?
 
 Конструкторы `.adaptive` покрывают короткий список контролов, которые на iOS и macOS рисуют своего Cupertino-двойника. Переходы между экранами, физика скролла и выделение текста уже следуют платформе; app bar, шиты, пикеры и контекстные меню вы ветвите сами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/#q-65609)
+[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/the-ios-build-has-to-feel-native/)
 
 ### 15. Тот же экран на Flutter теперь едет на десктоп и в web. Что нужно поменять ради мыши и клавиатуры, кроме более широкой раскладки?
 
@@ -200,4 +200,4 @@ class OrdersScreen extends StatelessWidget {
 
 Ни то, ни другое: делите по слоям. Контентные виджеты никогда не спрашивают ширину окна, а одна тонкая раскладка на каждый window size class расставляет их, поэтому поведение пишется один раз, а отличается только расположение.
 
-[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/#q-65616)
+[Полный ответ →](https://irbisa.com/ru/topic/adaptive-layout/phone-tablet-and-desktop-from-one-flutter-codebase/)

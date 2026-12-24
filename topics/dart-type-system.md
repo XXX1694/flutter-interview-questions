@@ -44,7 +44,7 @@ Every generic object carries its type arguments at run time, so `is List<String>
 
 Inference fills in the types you did not write, in two directions: downwards from the context type (`List<String> a = [];`) and upwards from the expressions themselves (`[1, 2]` is a `List<int>`). When neither direction gives it anything, it picks `dynamic` with no warning by default.
 
-[Full answer →](https://irbisa.com/topic/dart-type-system/#q-66507)
+[Full answer →](https://irbisa.com/topic/dart-type-system/how-does-darts-type-inference-work/)
 
 ### 8. This code assigns a `List<Dog>` to a `List<Animal>` and then adds a `Cat`. Does it compile, and what happens when it runs?
 

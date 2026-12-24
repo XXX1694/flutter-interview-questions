@@ -8,19 +8,19 @@ Navigator, named routes, go_router, passing data between screens. Junior · 24 q
 
 `Navigator` is a widget that manages a stack of `Route` objects: `push` puts a new screen on top, `pop` removes the top one and shows the screen underneath again.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-60512)
+[Full answer →](https://irbisa.com/topic/navigation-routing/what-is-the-navigator-what-is-a-route/)
 
 ### 2. What is the difference between `push`, `pushReplacement`, `pushAndRemoveUntil` and `popUntil`, and which one do you use after login?
 
 `push` adds a route on top, `pushReplacement` swaps the top route, `pushAndRemoveUntil` pushes and drops routes below until a predicate says stop, and `popUntil` pops back to a route already on the stack. After login you use `pushAndRemoveUntil(home, (r) => false)`.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-60502)
+[Full answer →](https://irbisa.com/topic/navigation-routing/what-is-the-difference-between-push-pushreplacement-pushandremoveuntil/)
 
 ### 3. How do you pass data to a new screen and get a result back?
 
 Pass data forward through the new screen's constructor, and send a result back by popping with a value: `push` returns a `Future` that completes with whatever the second screen passes to `pop`.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-69)
+[Full answer →](https://irbisa.com/topic/navigation-routing/how-do-you-pass-data-to-a-new-screen-and-get-a-result-back/)
 
 ### 4. `ColorPickerPage` pops with `Navigator.pop(context, 'red')`, but the user leaves with the system back button. What does this code print?
 
@@ -42,7 +42,7 @@ It prints `picked: null`. The `Future` from `push` always completes when the rou
 
 `MaterialApp.routes` maps exact names to screens; any name it does not match goes to `onGenerateRoute`, where you parse the name yourself and return a `Route`. `onUnknownRoute` catches whatever is left.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-60509)
+[Full answer →](https://irbisa.com/topic/navigation-routing/how-do-named-routes-work/)
 
 ### 6. Tapping this button throws "Navigator operation requested with a context that does not include a Navigator": why?
 
@@ -86,19 +86,19 @@ Wrap the screen in `PopScope` with `canPop: false` while there are unsaved chang
 
 Navigator 1.0 is imperative: you call `push` and `pop`. Navigator 2.0 is declarative: you give the `Navigator` a list of `pages` built from app state, and the `Router` keeps it in sync with the URL. It exists because deep links, web URLs and rebuilding a stack were painful imperatively.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-16)
+[Full answer →](https://irbisa.com/topic/navigation-routing/what-is-navigator-2-0-the-router-api-how-does-it-differ-from-navigator-1-0/)
 
 ### 10. In `go_router`, what is the difference between `context.go()` and `context.push()`?
 
 `go` replaces the whole stack with the one your route table implies for that location; `push` puts one page on top of what is already there.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-60501)
+[Full answer →](https://irbisa.com/topic/navigation-routing/in-go-router-what-is-the-difference-between-context-go-and-context-push/)
 
 ### 11. How do you build bottom navigation where each tab keeps its state and its own back stack?
 
 Give each tab its own Navigator and keep all tabs alive: with `go_router` that is `StatefulShellRoute.indexedStack`, which keeps one branch per tab and switches between them without disposing anything.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-46)
+[Full answer →](https://irbisa.com/topic/navigation-routing/how-do-you-build-bottom-navigation-where-each-tab-keeps-its-state-and-its-own/)
 
 ### 12. Find the bug: after `OrderPage` moved into a bottom-nav tab, tapping No closes the order screen and leaves this dialog open.
 
@@ -129,7 +129,7 @@ The buttons pop with the page's `context`, not the dialog's. `showDialog` pushes
 
 Use `redirect`: `go_router` calls it before showing any location, and you return a different path to send the user elsewhere or `null` to let them through. Pass your auth state as `refreshListenable` so the redirect runs again on every login and logout.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-503)
+[Full answer →](https://irbisa.com/topic/navigation-routing/how-do-you-guard-routes-for-authentication-with-go-router/)
 
 ### 14. Find the bug: after switching to dark mode on the settings screen, the app jumps back to the home screen.
 
@@ -176,7 +176,7 @@ The stack is `[Home, A, B]` and `B` is on top: `pushReplacement` swapped `C` for
 
 Use verified https links: host `assetlinks.json` and `apple-app-site-association` under `/.well-known/` on your domain, declare the domain in the app, and let `MaterialApp.router` receive the path; Flutter passes deep links to the router by default since 3.27.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-505)
+[Full answer →](https://irbisa.com/topic/navigation-routing/how-do-you-set-up-deep-links-android-app-links-and-ios-universal-links/)
 
 ### 17. A push notification is tapped and you must open a specific screen. How do you navigate with no `BuildContext` at hand?
 
@@ -194,13 +194,13 @@ Flutter web uses the hash strategy by default: everything after `#` is never sen
 
 Use `PageRouteBuilder` (or `CustomTransitionPage` in `go_router`) and wrap the page in your own transition inside `transitionsBuilder`; `animation` drives this route in and out, `secondaryAnimation` drives it while another route is pushed on top of it.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-506)
+[Full answer →](https://irbisa.com/topic/navigation-routing/how-do-you-build-a-custom-page-transition/)
 
 ### 20. How do Hero animations work, and what are the common pitfalls?
 
 Wrap a widget in `Hero` with the **same `tag`** on both screens; during the page transition Flutter lifts it into the overlay and animates it from its old position and size to the new one.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-502)
+[Full answer →](https://irbisa.com/topic/navigation-routing/how-do-hero-animations-work/)
 
 ### 21. How does a screen find out that another route was pushed on top of it, for example, to pause a video?
 
@@ -224,4 +224,4 @@ Make the URL describe the hierarchy and let the router build every page above th
 
 Turn on Flutter's state restoration: give the app a `restorationScopeId` and push with the `restorable*` Navigator methods, so the framework saves the route stack with the OS and rebuilds it after the process is killed.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-60511)
+[Full answer →](https://irbisa.com/topic/navigation-routing/android-kills-your-app-in-the-background/)

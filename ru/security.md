@@ -8,13 +8,13 @@
 
 Считайте клиент враждебным: настоящие секреты держите на сервере, долгоживущие токены в Keychain или Keystore, общайтесь только по HTTPS, а каждое решение об авторизации пусть принимает сервер. OWASP Mobile Top 10 (редакция 2024 года) группирует это по категориям M1–M10.
 
-[Полный ответ →](https://irbisa.com/ru/topic/security/#q-35)
+[Полный ответ →](https://irbisa.com/ru/topic/security/what-are-the-key-security-practices-for-a-flutter-app/)
 
 ### 2. Как безопасно хранить токены и другие чувствительные данные на устройстве?
 
 Токены и ключи кладите в `flutter_secure_storage` (он отдаёт их в Keychain на iOS или в шифр на ключе из Keystore на Android), access-токен держите в памяти, а пароль не храните вовсе. `SharedPreferences`, Hive без шифрования и обычные файлы читаются из бэкапа или на рутованном телефоне.
 
-[Полный ответ →](https://irbisa.com/ru/topic/security/#q-62113)
+[Полный ответ →](https://irbisa.com/ru/topic/security/how-do-you-securely-store-tokens-and-other-sensitive-data-on-the-device/)
 
 ### 3. Посмотрите на этот код входа: какие проблемы с безопасностью вы видите и как исправить каждую?
 
@@ -42,7 +42,7 @@ Future<void> signOut() async {
 
 Сначала определите, какой это ключ: публикуемый идентификатор может ехать в сборку, настоящий секрет не может никогда. Всё, что приложение читает в рантайме, прочитает и атакующий с бинарником.
 
-[Полный ответ →](https://irbisa.com/ru/topic/security/#q-62104)
+[Полный ответ →](https://irbisa.com/ru/topic/security/a-third-party-service-gives-you-an-api-key-to-put-in-the-app/)
 
 ### 5. Что такое App Transport Security и Network Security Config и когда их приходится трогать во Flutter-приложении?
 
@@ -54,7 +54,7 @@ Future<void> signOut() async {
 
 Обфускация заменяет имена классов, методов и полей в релизном бинарнике на короткие бессмысленные токены, поэтому декомпилированное приложение трудно читать. Включается флагами `--obfuscate --split-debug-info=<dir>`; второй флаг пишет таблицу символов в отдельный файл.
 
-[Полный ответ →](https://irbisa.com/ru/topic/security/#q-2102)
+[Полный ответ →](https://irbisa.com/ru/topic/security/how-does-code-obfuscation-work-in-flutter/)
 
 ### 7. Как избежать утечки чувствительных данных через логи, скриншоты и буфер обмена?
 
@@ -132,7 +132,7 @@ class AuthInterceptor extends Interceptor {
 
 Certificate pinning означает, что приложение доверяет только сертификату или публичному ключу вашего сервера, а не любому сертификату, которому доверяет устройство. Даже если атакующий поставит на телефон свой CA, соединение с вашим API просто оборвётся, а не будет прочитано.
 
-[Полный ответ →](https://irbisa.com/ru/topic/security/#q-60)
+[Полный ответ →](https://irbisa.com/ru/topic/security/what-is-ssl-certificate-pinning-and-how-do-you-implement-it-in-flutter/)
 
 ### 17. Этот клиент должен пиннить сертификат API. Остановит ли он прокси, CA которого доверен на устройстве, и что бы вы изменили?
 

@@ -8,13 +8,13 @@ Future, async/await, then/catchError, FutureBuilder. Junior · 23 вопроса
 
 `Future<T>` представляет значение или ошибку, которые придут позже. `async` помечает функцию, возвращающую Future, а `await` приостанавливает эту функцию до завершения Future и затем отдаёт значение или бросает его ошибку.
 
-[Полный ответ →](https://irbisa.com/ru/topic/async-futures/#q-19)
+[Полный ответ →](https://irbisa.com/ru/topic/async-futures/what-is-a-future-how-do-async-and-await-work/)
 
 ### 2. Выполняет ли `async`/`await` ваш код в другом потоке?
 
 Нет. `await` лишь позволяет event loop заняться другой работой, пока ожидается что-то вне вашего изолята: сетевой запрос, чтение файла, таймер. Ваш собственный Dart-код по-прежнему выполняется в том же единственном потоке, между `await`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/async-futures/#q-60705)
+[Полный ответ →](https://irbisa.com/ru/topic/async-futures/does-async-await-run-your-code-on-another-thread/)
 
 ### 3. Что выведет этот код и какая часть `load()` выполнится до того, как `main()` пойдёт дальше?
 
@@ -40,7 +40,7 @@ void main() {
 
 Оба способа строят один и тот же Future, так что это вопрос читаемости, и `async`/`await` обычно выигрывает. `.then` срабатывает при успехе, `.catchError` срабатывает при ошибке, а `.whenComplete` вызывается в обоих случаях, как `finally`, не видя и не меняя значения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/async-futures/#q-704)
+[Полный ответ →](https://irbisa.com/ru/topic/async-futures/what-is-the-difference-between-then-chaining-and-async-await/)
 
 ### 5. Что такое `Timer` / `Timer.periodic`, как его отменить и что будет, если забыть отменить его в `dispose()`?
 
@@ -86,13 +86,13 @@ Future<void> syncPhotos(List<Photo> photos) async {
 
 Сначала запустите все Future, а затем ждите их вместе: `Future.wait([...])` или, в Dart 3, через запись (record), например `await (fetchUser(), fetchPrefs()).wait`. Если ждать их по одному, общее время станет суммой вызовов, а не временем самого долгого.
 
-[Полный ответ →](https://irbisa.com/ru/topic/async-futures/#q-71)
+[Полный ответ →](https://irbisa.com/ru/topic/async-futures/how-do-you-run-several-futures-concurrently/)
 
 ### 11. Как работает event loop в Dart и чем очередь микрозадач отличается от очереди событий?
 
 Каждый изолят работает в одном потоке с event loop и двумя очередями. Цикл берёт одно событие, выполняет его до конца, затем полностью опустошает очередь микрозадач и только потом берёт следующее событие, поэтому микрозадачи всегда идут первыми.
 
-[Полный ответ →](https://irbisa.com/ru/topic/async-futures/#q-701)
+[Полный ответ →](https://irbisa.com/ru/topic/async-futures/how-does-darts-event-loop-work/)
 
 ### 12. В каком порядке выведет строки этот код и почему?
 
@@ -116,7 +116,7 @@ void main() {
 
 `Completer<T>` создаёт Future, который вы завершаете вручную: отдаёте наружу `completer.future`, а когда придёт результат, вызываете `complete(value)` или `completeError(error, stackTrace)`. Его используют, чтобы превратить API на колбэках во Future.
 
-[Полный ответ →](https://irbisa.com/ru/topic/async-futures/#q-47)
+[Полный ответ →](https://irbisa.com/ru/topic/async-futures/what-is-a-completer/)
 
 ### 14. Что такое `FutureOr<T>` и когда функция возвращает его вместо `Future<T>`?
 
@@ -164,19 +164,19 @@ Future<Profile> loadProfile(String id) async {
 
 `future.timeout(duration)` возвращает новый Future, который падает с `TimeoutException`, если исходный выполняется слишком долго, или возвращает фолбэк из `onTimeout`. Повторы пишут сами или берут из пакета вроде `retry`: цикл с растущей паузой и ограничением.
 
-[Полный ответ →](https://irbisa.com/ru/topic/async-futures/#q-702)
+[Полный ответ →](https://irbisa.com/ru/topic/async-futures/how-do-you-add-a-timeout-and-retries-to-a-future/)
 
 ### 18. Как перехватить все необработанные ошибки во Flutter-приложении и почему не работает `try`/`catch` вокруг `runApp()`?
 
 Установите в `main()` два хука: `FlutterError.onError` для ошибок, которые фреймворк ловит в build, layout, paint и жестах, и `PlatformDispatcher.instance.onError` для необработанных асинхронных ошибок. `try`/`catch` вокруг `runApp()` видит только синхронные исключения самого вызова.
 
-[Полный ответ →](https://irbisa.com/ru/topic/async-futures/#q-60703)
+[Полный ответ →](https://irbisa.com/ru/topic/async-futures/how-do-you-catch-all-uncaught-errors-in-a-flutter-app/)
 
 ### 19. Что такое `Zone` в Dart и для чего используются зоны?
 
 `Zone` означает контекст выполнения, который Dart переносит через асинхронные вызовы: каждый таймер, микротаска и колбэк `Future` выполняется в той зоне, что была текущей, когда его запланировали. Через зону можно перехватить необработанные ошибки, таймеры и `print` или хранить значения, общие для всей асинхронной цепочки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/async-futures/#q-60718)
+[Полный ответ →](https://irbisa.com/ru/topic/async-futures/what-is-a-zone-in-dart/)
 
 ### 20. Future в Dart нельзя отменить. Как остановить работу, когда пользователь уже ушёл с экрана?
 

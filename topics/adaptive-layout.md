@@ -8,19 +8,19 @@ Breakpoints, LayoutBuilder, NavigationRail, foldables, orientation, SafeArea, te
 
 Responsive UI rearranges the same content to fit the space it has; adaptive UI changes how the app behaves for the device, input and platform. A grid that changes its column count is responsive; swapping a bottom bar for a navigation rail is adaptive.
 
-[Full answer →](https://irbisa.com/topic/adaptive-layout/#q-65617)
+[Full answer →](https://irbisa.com/topic/adaptive-layout/what-is-the-difference-between-responsive-and-adaptive-ui-in-flutter/)
 
 ### 2. What is the difference between `MediaQuery` and `LayoutBuilder`, and which one should decide a widget's layout?
 
 `MediaQuery` describes the whole window (size, insets, text scale, user settings), while `LayoutBuilder` gives you the constraints the parent actually passed to this widget. A reusable widget picks its layout from `LayoutBuilder`; window facts like the keyboard come from `MediaQuery`.
 
-[Full answer →](https://irbisa.com/topic/adaptive-layout/#q-65603)
+[Full answer →](https://irbisa.com/topic/adaptive-layout/what-is-the-difference-between-mediaquery-and-layoutbuilder/)
 
 ### 3. What breakpoints do you use to switch a screen between phone, tablet and desktop layouts, and where does that check go?
 
 Use Material 3's window size classes: compact under 600 dp, medium 600–839, expanded 840–1199, large 1200–1599, extra-large from 1600. Map the width to an enum in one function and branch on it once, at the top of the screen.
 
-[Full answer →](https://irbisa.com/topic/adaptive-layout/#q-65618)
+[Full answer →](https://irbisa.com/topic/adaptive-layout/what-breakpoints-do-you-use-to-switch-a-screen-between-phone-tablet-and-desktop/)
 
 ### 4. How do you handle orientation in Flutter: `MediaQuery.orientationOf`, `OrientationBuilder`, and locking with `SystemChrome`?
 
@@ -32,7 +32,7 @@ Rotation is just a new window size: nothing is recreated, and widgets that depen
 
 Flutter sizes are already logical pixels, so 16 dp is about the same physical size on every phone; scaling by width just makes a bigger screen show the same layout, larger. Teams keep fixed dp, flexible widgets and breakpoints, so a bigger screen shows more.
 
-[Full answer →](https://irbisa.com/topic/adaptive-layout/#q-65621)
+[Full answer →](https://irbisa.com/topic/adaptive-layout/a-teammate-scales-every-size-by-screen-width-with-flutter-screenutil/)
 
 ### 6. Opening the keyboard rebuilds widgets that have no text field anywhere near them. What does `MediaQuery.of(context)` have to do with it?
 
@@ -143,13 +143,13 @@ A horizontal `ListView` gives its children unbounded width, so `c.maxWidth` is `
 
 Keep the selected tab in the router, not in the chrome, and swap only the chrome around one shell: `NavigationBar` when compact, `NavigationRail` from 600 dp. With go_router's `StatefulShellRoute` the shell carries a `GlobalKey`, so moving it between layouts keeps every tab's stack.
 
-[Full answer →](https://irbisa.com/topic/adaptive-layout/#q-65605)
+[Full answer →](https://irbisa.com/topic/adaptive-layout/resizing-a-desktop-window-from-phone-width-to-full-screen-resets-the-tab-you/)
 
 ### 14. The iOS build has to feel native. How much do Flutter's `.adaptive` constructors give you, and what is left to branch by hand?
 
 The `.adaptive` constructors cover a short list of controls that draw their Cupertino twin on iOS and macOS. Page transitions, scroll physics and text selection already follow the platform; app bars, sheets, pickers and context menus you branch yourself.
 
-[Full answer →](https://irbisa.com/topic/adaptive-layout/#q-65609)
+[Full answer →](https://irbisa.com/topic/adaptive-layout/the-ios-build-has-to-feel-native/)
 
 ### 15. The same Flutter screen now ships to desktop and web. What has to change for a mouse and keyboard beyond a wider layout?
 
@@ -200,4 +200,4 @@ Split the job. "Does it lay out at all?" is a plain widget-test assertion you ca
 
 Neither: split by layer. Content widgets never ask how wide the window is, and one thin layout per window size class arranges them, so behaviour is written once and only the arrangement differs.
 
-[Full answer →](https://irbisa.com/topic/adaptive-layout/#q-65616)
+[Full answer →](https://irbisa.com/topic/adaptive-layout/phone-tablet-and-desktop-from-one-flutter-codebase/)

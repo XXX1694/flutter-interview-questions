@@ -14,13 +14,13 @@ Bindings are singletons that connect the engine to the framework, one per area, 
 
 Widgets are cheap immutable descriptions rebuilt all the time, Elements are the long-lived instances that hold state and position, and RenderObjects do the expensive layout and painting. Splitting them lets Flutter rebuild descriptions freely while reusing the costly objects.
 
-[Full answer →](https://irbisa.com/topic/flutter-internals/#q-37)
+[Full answer →](https://irbisa.com/topic/flutter-internals/explain-flutters-three-trees/)
 
 ### 3. How does Flutter draw its UI without native OEM widgets, and what do the framework, engine and embedder each do?
 
 Flutter never asks the platform for a button or a text view: it paints every pixel itself with its own renderer into a surface the platform provides. The OS only hosts that surface and delivers input and lifecycle events; the AOT-compiled Dart code runs in the engine inside your app process.
 
-[Full answer →](https://irbisa.com/topic/flutter-internals/#q-2306)
+[Full answer →](https://irbisa.com/topic/flutter-internals/how-does-flutter-draw-its-ui-without-native-oem-widgets/)
 
 ### 4. Toggling the switch below resets `Counter` to zero every time. Why does it lose its `State`, and how do you keep it?
 
@@ -56,7 +56,7 @@ An Element is mounted when its widget first appears, updated in place while the 
 
 `setState` only marks an element dirty and requests a frame. On the next vsync Flutter runs a fixed pipeline (animate, build, layout, paint, composite on the UI thread, then rasterize on the raster thread), and each stage must fit into one refresh interval: about 16 ms at 60 Hz, 8 ms at 120 Hz.
 
-[Full answer →](https://irbisa.com/topic/flutter-internals/#q-62)
+[Full answer →](https://irbisa.com/topic/flutter-internals/how-does-flutters-rendering-pipeline-work/)
 
 ### 7. What is the difference between transient, persistent and post-frame callbacks, and when do you use `addPostFrameCallback`?
 
@@ -139,7 +139,7 @@ No. The `Overlay` builds everything hidden behind an opaque route inside `Ticker
 
 Because rebuilding widgets only creates small immutable objects and compares them; the expensive Elements and RenderObjects are reused and touched only when something actually changed. A rebuild costs Dart allocations and calls, not layout and paint.
 
-[Full answer →](https://irbisa.com/topic/flutter-internals/#q-62313)
+[Full answer →](https://irbisa.com/topic/flutter-internals/why-can-flutter-afford-to-rebuild-thousands-of-widgets-per-frame/)
 
 ### 15. A parent and one of its descendants both call `setState` before the same frame. How many times does the descendant build?
 
@@ -198,10 +198,10 @@ Paint does not produce a bitmap: it records drawing commands into a tree of laye
 
 Because the builder does not run in the build phase. It runs inside `performLayout`, in a build scope the framework opens while layout is already in progress, and by then the ancestors' build is over.
 
-[Full answer →](https://irbisa.com/topic/flutter-internals/#q-62310)
+[Full answer →](https://irbisa.com/topic/flutter-internals/why-cant-layoutbuilders-builder-call-setstate-on-an-ancestor/)
 
 ### 22. How do you write a custom `RenderBox`, and when is it the right tool instead of composing widgets or a `CustomPainter`?
 
 You write a `RenderObjectWidget` that creates and updates a `RenderBox`, and the box implements layout, paint and hit testing itself. Reach for it only when you need a layout rule no combination of existing widgets expresses, or need to avoid extra rebuilds and layers on a hot path.
 
-[Full answer →](https://irbisa.com/topic/flutter-internals/#q-62311)
+[Full answer →](https://irbisa.com/topic/flutter-internals/how-do-you-write-a-custom-renderbox/)

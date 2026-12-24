@@ -129,7 +129,7 @@ class ChatViewModel extends ViewModel {
 
 Пусть решает инструмент: все запускают `dart format`, CI падает на любом диффе, и никто не спорит о вёрстке кода на ревью. В Dart 3.7 появился новый «высокий» (tall) стиль, который выбирается по языковой версии пакета, поэтому поднятие ограничения SDK переформатирует весь репозиторий.
 
-[Полный ответ →](https://irbisa.com/ru/topic/lints-and-analysis/#q-66606)
+[Полный ответ →](https://irbisa.com/ru/topic/lints-and-analysis/how-do-you-keep-formatting-consistent-across-a-team/)
 
 ### 13. Что должно быть в pre-commit хуке, а что в CI, и почему хук не может быть главной проверкой качества?
 

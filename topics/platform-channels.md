@@ -8,7 +8,7 @@ MethodChannel, EventChannel, plugin development, FFI. Senior · 24 questions.
 
 A platform channel is a named, asynchronous message pipe between Dart and the host platform: Dart encodes a message with a codec, the engine hands it to the native handler registered under the same name, and the reply comes back as a `Future`.
 
-[Full answer →](https://irbisa.com/topic/platform-channels/#q-32)
+[Full answer →](https://irbisa.com/topic/platform-channels/how-do-platform-channels-work-methodchannel-eventchannel-basicmessagechannel/)
 
 ### 2. What is `EventChannel` and when do you use it instead of `MethodChannel`?
 
@@ -38,7 +38,7 @@ The standard codec carries `null`, `bool`, `int`, `double`, `String`, typed data
 
 Pigeon is a code generator: you describe the interface once in Dart, and it writes matching, typed Dart, Kotlin and Swift (or C++, Objective-C) that talk over an ordinary channel.
 
-[Full answer →](https://irbisa.com/topic/platform-channels/#q-1802)
+[Full answer →](https://irbisa.com/topic/platform-channels/what-is-pigeon-and-why-use-it-over-hand-written-methodchannel-code/)
 
 ### 7. How do you request runtime permissions such as camera or location in a Flutter app?
 
@@ -157,19 +157,19 @@ Lag that keeps growing means something accumulates: events queue faster than the
 
 Run `flutter create --template=plugin --platforms=android,ios` for a Dart API, native code and an `example/` app; split into a federated plugin only when platforms are owned or released separately.
 
-[Full answer →](https://irbisa.com/topic/platform-channels/#q-57)
+[Full answer →](https://irbisa.com/topic/platform-channels/how-do-you-build-a-flutter-plugin-from-scratch/)
 
 ### 15. Which threads do platform channel calls run on, and how do you keep a slow native handler from freezing the UI?
 
 For Dart a channel call is always asynchronous, but the native handler runs on the platform main thread by default. Since Flutter 3.29 that is also the thread running your Dart UI code on Android and iOS, so a slow handler stalls frames directly.
 
-[Full answer →](https://irbisa.com/topic/platform-channels/#q-1803)
+[Full answer →](https://irbisa.com/topic/platform-channels/which-threads-do-platform-channel-calls-run-on/)
 
 ### 16. A feature runs a C++ filter on every camera frame and also shows the system photo permission dialog. What goes over `dart:ffi` and what over a channel?
 
 The filter goes over FFI and the permission over a channel. FFI is a direct synchronous call into C with no serialisation, which suits hot pure computation; a channel reaches Kotlin and Swift, which you need for system UI and Activity-bound APIs.
 
-[Full answer →](https://irbisa.com/topic/platform-channels/#q-1805)
+[Full answer →](https://irbisa.com/topic/platform-channels/a-feature-runs-a-c-filter-on-every-camera-frame-and-also-shows-the-system-photo/)
 
 ### 17. Native decodes a 12-megapixel photo and returns raw pixels over a `MethodChannel`; the app stutters and sometimes runs out of memory. What do you change?
 
@@ -199,13 +199,13 @@ The Activity arrives through the `ActivityAware` callbacks, and the rule that st
 
 Flutter has no background scheduler of its own: the OS wakes the app through its own API (`WorkManager` on Android, `BGTaskScheduler` on iOS), and a plugin starts a headless Flutter engine that runs a top-level Dart entry point.
 
-[Full answer →](https://irbisa.com/topic/platform-channels/#q-61816)
+[Full answer →](https://irbisa.com/topic/platform-channels/how-do-you-run-dart-code-in-the-background-on-android-and-ios-a-periodic-sync/)
 
 ### 22. How do you add Flutter to an existing native app, and why do you pre-warm and cache a `FlutterEngine`?
 
 You build the Flutter part as a module that the native app consumes as a library, and show it through `FlutterActivity`, `FlutterFragment` or `FlutterViewController`. Each is backed by a `FlutterEngine`, and starting that engine is the expensive part.
 
-[Full answer →](https://irbisa.com/topic/platform-channels/#q-61817)
+[Full answer →](https://irbisa.com/topic/platform-channels/how-do-you-add-flutter-to-an-existing-native-app/)
 
 ### 23. A cold start from a notification tap loses the payload: native calls `invokeMethod` and Dart never hears it. Why, and what do you ship instead?
 

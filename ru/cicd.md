@@ -8,7 +8,7 @@ GitHub Actions, Fastlane, Firebase Distribution, flavors. Senior · 19 вопр�
 
 APK представляет собой пакет, который устройство ставит напрямую; AAB (Android App Bundle) служит форматом публикации, из которого Google Play собирает более компактный APK под каждое устройство, и для новых приложений Play требует его. Сборка для стора подписывается: на Android keystore, на iOS сертификат и provisioning profile.
 
-[Полный ответ →](https://irbisa.com/ru/topic/cicd/#q-62212)
+[Полный ответ →](https://irbisa.com/ru/topic/cicd/what-is-the-difference-between-an-apk-and-an-aab/)
 
 ### 2. Как управлять версиями Flutter-приложения: имя версии, номер сборки и кто их повышает?
 
@@ -20,13 +20,13 @@ APK представляет собой пакет, который устрой�
 
 Trunk-based development с релизной веткой на каждую версию в сторе: хотфикс ответвляется от тега сборки, которая стоит у пользователей, получает исправление через cherry-pick из `main` и выходит новой патч-версией, а `main` тем временем идёт дальше, и хотфикс его не затрагивает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/cicd/#q-62216)
+[Полный ответ →](https://irbisa.com/ru/topic/cicd/trunk-based-or-gitflow-for-a-mobile-app/)
 
 ### 4. Что такое flavors во Flutter и как настроить сборки dev, staging и production?
 
 Flavors задают варианты сборки из одной кодовой базы: dev, staging и production собираются как отдельные приложения, которые могут стоять рядом на одном устройстве, и у каждого свой app id, название, иконка, подпись и бэкенд.
 
-[Полный ответ →](https://irbisa.com/ru/topic/cicd/#q-61)
+[Полный ответ →](https://irbisa.com/ru/topic/cicd/what-are-flavors-in-flutter/)
 
 ### 5. Чем `--dart-define-from-file` отличается от `--flavor` и как сборка, подписанная для production, может ходить в staging API?
 
@@ -44,7 +44,7 @@ fastlane представляет собой инструмент на Ruby, к�
 
 Выбирают по тому, кто поддерживает пайплайн и где собирается iOS: Codemagic и Bitrise дают готовые Mac-машины и мобильные шаги, GitHub Actions даёт полный контроль рядом с кодом, а Xcode Cloud закрывает только сторону Apple.
 
-[Полный ответ →](https://irbisa.com/ru/topic/cicd/#q-62214)
+[Полный ответ →](https://irbisa.com/ru/topic/cicd/how-do-you-choose-between-github-actions-codemagic-bitrise-and-xcode-cloud/)
 
 ### 8. Как подписывать Android- и iOS-сборки в CI без утечки ключей?
 
@@ -62,19 +62,19 @@ fastlane представляет собой инструмент на Ruby, к�
 
 Оба стора дают API для загрузки, и CI ходит в них с машинными учётными данными: сервисный аккаунт Google Cloud для Play и ключ App Store Connect API для Apple, но никогда не с логином конкретного человека.
 
-[Полный ответ →](https://irbisa.com/ru/topic/cicd/#q-2203)
+[Полный ответ →](https://irbisa.com/ru/topic/cicd/how-do-you-automate-play-store-and-app-store-uploads-from-ci/)
 
 ### 11. По каким причинам App Review или Google Play обычно отклоняют Flutter-приложение и как поймать их до отправки?
 
 Большинство отказов вызывает то, что видит ревьюер, а не Dart: вход, который он не может пройти, разрешения или данные, которые плагин принёс без декларации, iOS-метаданные с Android или слишком «тонкое» приложение. Проверка релизной сборки перед каждой отправкой ловит почти всё.
 
-[Полный ответ →](https://irbisa.com/ru/topic/cicd/#q-62215)
+[Полный ответ →](https://irbisa.com/ru/topic/cicd/what-are-the-usual-reasons-app-review-or-google-play-rejects-a-flutter-apps/)
 
 ### 12. В debug приложение работает, а в release падает или остаётся без сети. Какие причины типичны и как поймать их раньше пользователей?
 
 Релизная сборка даёт другой бинарник: AOT-компиляция, вырезанные assert, сжатие R8, другой ключ подписи и релизный манифест. Каждое из этого может сломать то, что debug никогда не задействовал, а `flutter test` такой бинарник вообще не собирает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/cicd/#q-62207)
+[Полный ответ →](https://irbisa.com/ru/topic/cicd/the-app-works-in-debug-but-crashes-or-has-no-network-in-release/)
 
 ### 13. iOS-джоба в CI падает с «Generated.xcconfig must exist», хотя Xcode на раннере тот же, что у вас. Чего не хватает свежему клону?
 
@@ -86,13 +86,13 @@ fastlane представляет собой инструмент на Ruby, к�
 
 Разделите его на две части: быстрый CI на каждый pull request, который доказывает корректность кода, и CD на `main` или на тег версии, который собирает подписанные артефакты и доставляет их тестировщикам, а затем в сторы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/cicd/#q-36)
+[Полный ответ →](https://irbisa.com/ru/topic/cicd/how-would-you-design-a-ci-cd-pipeline-for-a-flutter-app/)
 
 ### 15. Что делает Flutter-приложение готовым к первому релизу в production, помимо зелёных тестов?
 
 Готовое к релизу приложение воспроизводимо собирается и подписывается в CI, сообщает вам, когда ломается у пользователей, может быть принудительно обновлено, имеет рискованные функции, которые можно отключить удалённо, и соответствует текущим техническим требованиям и требованиям приватности каждого стора.
 
-[Полный ответ →](https://irbisa.com/ru/topic/cicd/#q-62213)
+[Полный ответ →](https://irbisa.com/ru/topic/cicd/what-makes-a-flutter-app-ready-for-its-first-production-release-beyond-passing/)
 
 ### 16. Каждый pull request ждёт CI 40 минут. Куда уходит время во Flutter-пайплайне и что резать в первую очередь?
 
@@ -110,7 +110,7 @@ fastlane представляет собой инструмент на Ruby, к�
 
 Shorebird доставляет новый Dart-код в опубликованное приложение: `shorebird release` собирает версию для стора, `shorebird patch` выпускает исправление на следующий запуск. Нативный код, плагины и обновление Flutter требуют релиза в сторе; обновиться заставляет минимальная версия, проверяемая на сервере.
 
-[Полный ответ →](https://irbisa.com/ru/topic/cicd/#q-62203)
+[Полный ответ →](https://irbisa.com/ru/topic/cicd/what-is-code-push-with-shorebird-what-can-a-patch-change/)
 
 ### 19. В монорепозитории с приложением и пятнадцатью пакетами правка одной строки запускает все тесты. Как тестировать в CI только то, что она может сломать?
 

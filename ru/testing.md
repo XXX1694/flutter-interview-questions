@@ -8,7 +8,7 @@
 
 Unit-тесты проверяют одну функцию или класс, widget-тесты рендерят один виджет или экран без устройства, а интеграционные тесты гоняют всё приложение на эмуляторе или телефоне. Unit-тестов пишут много, widget-тестов меньше, а интеграционных пишут единицы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/testing/#q-26)
+[Полный ответ →](https://irbisa.com/ru/topic/testing/what-are-the-three-types-of-tests-in-flutter/)
 
 ### 2. Как устроен unit-тест в Dart: `test`, `group`, `setUp`/`tearDown` и `expect`?
 
@@ -20,7 +20,7 @@ Unit-тесты проверяют одну функцию или класс, wi
 
 `testWidgets` даёт вам `WidgetTester`: строите виджет через `pumpWidget`, находите элементы через `find`, действуете через `tap` или `enterText`, вызываете `pump` для перестроения и проверяете через `expect(finder, findsOneWidget)`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/testing/#q-61413)
+[Полный ответ →](https://irbisa.com/ru/topic/testing/how-do-you-write-a-widget-test/)
 
 ### 4. Чем отличаются mock, stub и fake, и когда стоит написать fake руками вместо mocktail?
 
@@ -82,7 +82,7 @@ test('Buy now sends one order for one item', () async {
 
 Widget-тесты идут на фейковых часах: `pump` рисует один кадр и может сдвинуть время, `pumpAndSettle` качает кадры, пока ни один не запланирован, `pumpFrames` проходит фиксированный отрезок, а `runAsync` уходит на настоящие часы ради реального I/O.
 
-[Полный ответ →](https://irbisa.com/ru/topic/testing/#q-14002)
+[Полный ответ →](https://irbisa.com/ru/topic/testing/what-is-the-difference-between-pump-pumpandsettle-pumpframes-and-runasync/)
 
 ### 9. Этот widget-тест падает с `pumpAndSettle timed out`: что происходит и как исправить?
 
@@ -136,31 +136,31 @@ testWidgets('shows a spinner while the profile loads', (tester) async {
 
 Для widget- и bloc-тестов подменяйте репозиторий fake-ом, а сам HTTP-клиент подменяйте, только когда тестируемый код и есть HTTP-слой. Тест, который ходит на настоящий сервер, медленный, нестабильный и может менять реальные данные.
 
-[Полный ответ →](https://irbisa.com/ru/topic/testing/#q-14004)
+[Полный ответ →](https://irbisa.com/ru/topic/testing/how-do-you-test-code-that-makes-http-calls-without-hitting-the-real-network/)
 
 ### 16. Как написать widget-тест для экрана, состояние которого живёт в Riverpod или BLoC?
 
 Подменяйте то, от чего зависит слой состояния, а не виджеты: переопределите провайдеры в `ProviderScope` или отдайте экрану замоканный блок через `BlocProvider.value`, а затем проверяйте отрисованное.
 
-[Полный ответ →](https://irbisa.com/ru/topic/testing/#q-14006)
+[Полный ответ →](https://irbisa.com/ru/topic/testing/how-do-you-widget-test-a-screen-whose-state-lives-in-riverpod-or-bloc/)
 
 ### 17. Как писать golden-тесты во Flutter и как сделать их стабильными и убрать из быстрого прогона?
 
 Golden-тест рендерит виджет, сравнивает пиксели с закоммиченным PNG через `matchesGoldenFile` и падает при любом расхождении; `flutter test --update-goldens` перегенерирует картинку после намеренного изменения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/testing/#q-52)
+[Полный ответ →](https://irbisa.com/ru/topic/testing/how-do-you-write-golden-tests-in-flutter/)
 
 ### 18. Как писать интеграционные тесты на `integration_test` и когда нужен patrol?
 
 `integration_test` запускает обычный код `testWidgets` против настоящего приложения на эмуляторе или устройстве, с настоящими плагинами и движком; patrol строится поверх него и умеет управлять ещё и нативным UI вроде диалогов разрешений и уведомлений.
 
-[Полный ответ →](https://irbisa.com/ru/topic/testing/#q-14003)
+[Полный ответ →](https://irbisa.com/ru/topic/testing/how-do-you-write-integration-tests-with-integration-test/)
 
 ### 19. Как измерить покрытие кода во Flutter-проекте и как его стоит использовать в CI?
 
 `flutter test --coverage` пишет `coverage/lcov.info`; уберите из него сгенерированные файлы, а в CI ставьте порог на покрытие изменённых строк, а не на фиксированный общий процент.
 
-[Полный ответ →](https://irbisa.com/ru/topic/testing/#q-14005)
+[Полный ответ →](https://irbisa.com/ru/topic/testing/how-do-you-measure-code-coverage-in-a-flutter-project/)
 
 ### 20. Вы отрефакторили внутренности репозитория, не меняя поведения, и покраснели тридцать тестов: что эти тесты делали не так?
 
@@ -172,7 +172,7 @@ Golden-тест рендерит виджет, сравнивает пиксел
 
 Red, green, refactor: пишете падающий тест на следующее поведение, делаете так, чтобы он прошёл, самым простым кодом, затем чистите. Главная выгода проявляется в дизайне: код, написанный от теста, получает внедрённые зависимости и маленькие модули, которым не нужно дерево виджетов.
 
-[Полный ответ →](https://irbisa.com/ru/topic/testing/#q-61416)
+[Полный ответ →](https://irbisa.com/ru/topic/testing/do-you-practise-tdd/)
 
 ### 22. Ваш виджет бросает исключение в `build` на плохих данных, и тест умирает с этим исключением: как вместо этого проверить его?
 

@@ -8,13 +8,13 @@ Future, async/await, then/catchError, FutureBuilder. Junior · 23 questions.
 
 A `Future<T>` is a value, or an error, that will arrive later. `async` marks a function that returns a Future, and `await` pauses that function until the Future completes, then gives you the value or throws its error.
 
-[Full answer →](https://irbisa.com/topic/async-futures/#q-19)
+[Full answer →](https://irbisa.com/topic/async-futures/what-is-a-future-how-do-async-and-await-work/)
 
 ### 2. Does `async`/`await` run your code on another thread?
 
 No. `await` only lets the event loop do other work while something outside your isolate is pending: a network call, a file read, a timer. Your own Dart code still runs on the same single thread, between the awaits.
 
-[Full answer →](https://irbisa.com/topic/async-futures/#q-60705)
+[Full answer →](https://irbisa.com/topic/async-futures/does-async-await-run-your-code-on-another-thread/)
 
 ### 3. What does this code print, and which part of `load()` runs before `main()` moves on?
 
@@ -40,7 +40,7 @@ It prints `1 2 3 4`. An `async` function runs synchronously, on the caller's sta
 
 Both build the same Future, so it is a readability choice, and `async`/`await` usually wins. `.then` runs on success, `.catchError` on failure, and `.whenComplete` runs in both cases, like `finally`, without seeing or changing the value.
 
-[Full answer →](https://irbisa.com/topic/async-futures/#q-704)
+[Full answer →](https://irbisa.com/topic/async-futures/what-is-the-difference-between-then-chaining-and-async-await/)
 
 ### 5. What is `Timer` / `Timer.periodic`, how do you cancel it, and what happens if you forget to cancel it in `dispose()`?
 
@@ -86,13 +86,13 @@ Future<void> syncPhotos(List<Photo> photos) async {
 
 Start all the Futures first and wait for them together: `Future.wait([...])`, or in Dart 3 a record, `await (fetchUser(), fetchPrefs()).wait`. Awaiting them one by one makes the total time the sum of the calls instead of the longest one.
 
-[Full answer →](https://irbisa.com/topic/async-futures/#q-71)
+[Full answer →](https://irbisa.com/topic/async-futures/how-do-you-run-several-futures-concurrently/)
 
 ### 11. How does Dart's event loop work, and what is the difference between the microtask queue and the event queue?
 
 Each isolate runs one thread with an event loop and two queues. The loop takes one event, runs it to completion, then drains the entire microtask queue before taking the next event, so microtasks always run first.
 
-[Full answer →](https://irbisa.com/topic/async-futures/#q-701)
+[Full answer →](https://irbisa.com/topic/async-futures/how-does-darts-event-loop-work/)
 
 ### 12. In what order does this code print, and why?
 
@@ -116,7 +116,7 @@ void main() {
 
 A `Completer<T>` creates a Future that you complete by hand: you hand out `completer.future`, then call `complete(value)` or `completeError(error, stackTrace)` when the result arrives. Use it to turn a callback-based API into a Future.
 
-[Full answer →](https://irbisa.com/topic/async-futures/#q-47)
+[Full answer →](https://irbisa.com/topic/async-futures/what-is-a-completer/)
 
 ### 14. What is `FutureOr<T>` and when would a function return it instead of `Future<T>`?
 
@@ -164,19 +164,19 @@ Future<Profile> loadProfile(String id) async {
 
 `future.timeout(duration)` returns a new Future that fails with a `TimeoutException` if the original takes too long, or returns a fallback from `onTimeout`. Retries you write yourself or take from a package such as `retry`: a loop with a growing delay and a cap.
 
-[Full answer →](https://irbisa.com/topic/async-futures/#q-702)
+[Full answer →](https://irbisa.com/topic/async-futures/how-do-you-add-a-timeout-and-retries-to-a-future/)
 
 ### 18. How do you catch all uncaught errors in a Flutter app, and why does wrapping `runApp()` in try/catch not work?
 
 Set two hooks in `main()`: `FlutterError.onError` for errors the framework catches in build, layout, paint and gestures, and `PlatformDispatcher.instance.onError` for uncaught async errors. A `try`/`catch` around `runApp()` only sees synchronous throws during that one call.
 
-[Full answer →](https://irbisa.com/topic/async-futures/#q-60703)
+[Full answer →](https://irbisa.com/topic/async-futures/how-do-you-catch-all-uncaught-errors-in-a-flutter-app/)
 
 ### 19. What is a `Zone` in Dart, and what are zones used for?
 
 A `Zone` is an execution context that Dart carries across async calls: every timer, microtask and `Future` callback runs in the zone that was current when it was scheduled. With a zone you can intercept uncaught errors, timers and `print`, or keep values shared by a whole async chain.
 
-[Full answer →](https://irbisa.com/topic/async-futures/#q-60718)
+[Full answer →](https://irbisa.com/topic/async-futures/what-is-a-zone-in-dart/)
 
 ### 20. Dart Futures cannot be cancelled. How do you stop work the user has already navigated away from?
 

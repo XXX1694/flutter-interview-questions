@@ -8,7 +8,7 @@ pubspec.lock и pubspec.yaml при merge, версия Flutter через FVM, 
 
 Коммит хранит снимок проекта со ссылкой на родителя, ветка служит подвижным именем для одного коммита, а `HEAD` показывает, что у вас сейчас извлечено. После `git checkout v2.3.0` в нём лежит голый хеш коммита, то есть **detached HEAD**, поэтому фикс не принадлежит ни одной ветке.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-git-workflow/#q-75801)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-git-workflow/qa-reports-a-crash-in-the-play-build-2-3-0-41-so-you-run-git-checkout-v2-3-0/)
 
 ### 2. Коллега смержил PR, который обновил `go_router` в `pubspec.lock`. Что делают с вашей рабочей копией `git fetch` и `git pull` и что нужно запустить после pull?
 
@@ -20,13 +20,13 @@ pubspec.lock и pubspec.yaml при merge, версия Flutter через FVM, 
 
 Оба способа приносят работу из `main`: merge добавляет один merge-коммит и не трогает ваши коммиты, а **rebase** переигрывает ваши коммиты поверх `main` как новые, с новыми хешами. Ребейзить можно только ветку, которую никто больше не стянул.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-git-workflow/#q-75803)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-git-workflow/your-feature-onboarding-branch-is-behind-main-which-has-moved-to-a-newer/)
 
 ### 4. Две ветки добавили строки в `lib/l10n/app_en.arb`, и merge дал в нём конфликт. Как его разрешить и что делать со сгенерированными классами локализации?
 
 Оставьте в **ARB-файле** ключи обеих сторон, поправьте запятые в JSON и удалите маркеры, а Dart-классы пересоберите командой `flutter gen-l10n`, не сливая сгенерированный код вручную.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-git-workflow/#q-75804)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-git-workflow/two-branches-added-strings-to-lib-l10n-app-en-arb-and-the-merge-conflicts-there/)
 
 ### 5. Посреди правки виджета релизу 2.3 понадобился фикс крэша, который уже лежит в `main`. Как `git stash` и `git cherry-pick` помогут это сделать и что может пойти не так?
 

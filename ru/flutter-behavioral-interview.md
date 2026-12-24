@@ -8,55 +8,55 @@
 
 Подготовьте **рассказ на две минуты** из трёх частей: Flutter-приложение, над которым вы работаете сейчас, и ваша роль в нём, путь, который привёл вас в кроссплатформу, и почему эта команда стала логичным следующим шагом.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76301)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/introduce-yourself-as-a-flutter-developer/)
 
 ### 2. Почему вы хотите уйти с текущей Flutter-позиции и что привлекло вас в нашей команде?
 
 Назовите один честный **фактор притяжения**: то, что есть в этой команде и чего не хватает на текущей работе, и подкрепите его конкретной деталью об их приложении или Flutter-стеке.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76302)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/why-do-you-want-to-leave-your-current-flutter-role/)
 
 ### 3. Каким Flutter-проектом вы гордитесь больше всего и какую часть сделали лично вы?
 
 Выберите один выпущенный проект, одной фразой назовите **проблему пользователей**, которую он решил, а основную часть ответа отдайте своим решениям и цифре, которая доказывает результат.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76303)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/which-flutter-project-are-you-proudest-of/)
 
 ### 4. В чём вы сильнее всего как Flutter-разработчик и над чем ещё работаете?
 
 Назовите две **сильные стороны с доказательствами** из вашей Flutter-работы и один честный пробел, который не мешает этой роли, и скажите, что уже делаете, чтобы его закрыть.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76304)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/what-are-you-strongest-at-as-a-flutter-developer/)
 
 ### 5. На какую зарплату вы рассчитываете на Flutter-позиции этого уровня?
 
 Назовите **вилку из исследования рынка** для Flutter-разработчиков вашего уровня, уточните, до или после налогов и за месяц или за год, и добавьте, что важно всё предложение целиком.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76305)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/what-salary-range-are-you-targeting-for-a-flutter-position-at-this-level/)
 
 ### 6. Пока у нас есть пара минут: что вы хотели бы узнать о том, как работает наша Flutter-команда?
 
 Задайте два-три **вопроса о реальной работе**, подобрав их под собеседника: если спросить нечего, это звучит как слабый интерес.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76306)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/before-we-wrap-up-what-would-you-like-to-know-about-how-our-flutter-team-works/)
 
 ### 7. Почему ваша команда выбрала Flutter и когда вы упёрлись в стену, где понадобился нативный код?
 
 Одной фразой назовите **настоящую причину** выбора Flutter, затем расскажите один случай, где фреймворка не хватило, какую нативную работу вы сделали и чему это научило вас в обещаниях по фичам.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76307)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/why-did-your-team-pick-flutter/)
 
 ### 8. Какой самый сложный баг во Flutter вы отловили и как сужали поиск?
 
 Рассказывайте как **историю поиска**: почему баг было сложно заметить, какие гипотезы и каким инструментом вы проверяли, корневая причина одной строкой и защита, которую вы оставили после себя.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76308)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/what-is-the-hardest-flutter-bug-you-have-tracked-down/)
 
 ### 9. Расскажите о своём изменении во Flutter, которое сломало что-то у пользователей после релиза. Как вы это исправили и что поменялось в процессе?
 
 Признайте **настоящую ошибку** с ограниченными последствиями, покажите, как быстро вы её локализовали, и закончите изменением в процессе, которое не даст такой ошибке снова попасть в релиз.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76309)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/tell-me-about-a-flutter-change-of-yours-that-broke-things-for-users-after/)
 
 ### 10. Flutter-релиз падает только на Android, а на iOS всё в порядке. Расскажите, что вы делали.
 
@@ -68,13 +68,13 @@
 
 Опишите **техническое разногласие**, которое вы перевели из мнений в согласованные критерии, что в итоге решили, даже если вы проиграли, и как работали вместе после этого.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76311)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/tell-me-about-a-disagreement-with-a-teammate-over-how-to-structure-flutter-code/)
 
 ### 12. Как вы оцениваете Flutter-фичу, затрагивающую обе платформы, и что делаете, когда она начинает съезжать?
 
 Разбейте фичу на куски не больше двух дней, добавьте отдельные строки на **платформенную работу** и ревью в сторах, дайте диапазон и сообщите о сдвиге в тот же день, когда его увидели, вместе с вариантами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76312)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/how-do-you-estimate-a-flutter-feature-that-touches-both-platforms/)
 
 ### 13. Дизайнер просит эффект, который просаживает производительность на бюджетных Android-телефонах. Как вы поступали в такой ситуации?
 
@@ -92,13 +92,13 @@
 
 Относитесь к ревью как к **привычке в обе стороны**: получая замечание, просите конкретный пример и потом сообщайте, что изменили; давая его, объясняйте причину и отмечайте, какие комментарии блокируют мерж.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76315)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/how-do-you-handle-review-comments-on-your-flutter-pull-requests/)
 
 ### 16. Как вы помогли вырасти джуниор Flutter-разработчику или подняли планку всей команды?
 
 Расскажите один конкретный случай: с чем у человека были трудности, что вы делали каждую неделю, **результат, на который можно указать**, и как вы превратили урок в то, чем теперь пользуется вся команда.
 
-[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/#q-76316)
+[Полный ответ →](https://irbisa.com/ru/topic/flutter-behavioral-interview/how-have-you-helped-a-junior-flutter-developer-grow-or-raised-the-bar/)
 
 ### 17. Как вы добились от бизнеса времени на расчистку запутанной части Flutter-приложения?
 

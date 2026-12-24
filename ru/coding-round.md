@@ -8,13 +8,13 @@ Debounce, Result-типы, LRU-кэш, backoff, ограничение пара�
 
 Оберните `FilledButton` в небольшой `StatelessWidget`, который принимает `label`, nullable `VoidCallback? onPressed` и флаг `loading`; во время загрузки передавайте в `onPressed` `null`, чтобы кнопка сама стала неактивной, и показывайте спиннер поверх невидимого текста.
 
-[Полный ответ →](https://irbisa.com/ru/topic/coding-round/#q-66817)
+[Полный ответ →](https://irbisa.com/ru/topic/coding-round/live-task-write-a-reusable-primary-button-with-a-label-an-onpressed-callback/)
 
 ### 2. Лайвкодинг: напишите виджет, который показывает текущее время и обновляется каждую секунду. Как сделать его точным и без утечек?
 
 Запустите `Timer.periodic` на одну секунду в `initState`, на каждом тике читайте `DateTime.now()` внутри `setState` и отменяйте таймер в `dispose`: без этого таймер продолжит срабатывать на уничтоженном `State`, и вы получите `setState() called after dispose()`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/coding-round/#q-66818)
+[Полный ответ →](https://irbisa.com/ru/topic/coding-round/live-task-write-a-widget-that-shows-the-current-time-and-updates-every-second/)
 
 ### 3. Этот виджет должен показывать введённый текст в `Text` под полем, но `Text` остаётся пустым: что не так и как это исправить?
 
@@ -57,7 +57,7 @@ String? validateEmail(String? value) {
 
 Пропустите тело через `jsonDecode`, приведите результат к `List<dynamic>` и превратите каждый элемент через `factory Product.fromJson(Map<String, dynamic> json)`; `toJson` возвращает `Map<String, dynamic>`, который принимает `jsonEncode`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/coding-round/#q-66821)
+[Полный ответ →](https://irbisa.com/ru/topic/coding-round/live-task-parse-a-json-string-holding-an-array-of-products-into-list-product/)
 
 ### 6. Лайвкодинг: соберите экран TODO-списка с добавлением, отметкой и удалением. Как вы его построите за отведённое время?
 

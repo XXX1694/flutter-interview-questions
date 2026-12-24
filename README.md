@@ -2,7 +2,9 @@
 
 [Русская версия](README.ru.md)
 
-986 Flutter and Dart interview questions across 47 topics, from junior to senior, each with a short answer. Every question links to its full answer and code on **[irbisa.com](https://irbisa.com/flutter/)**, where you can also practice them with spaced repetition, timed mock interviews and a 5-minute diagnostic that finds your weak topics.
+987 Flutter and Dart interview questions across 47 topics, from junior to senior, each with a short answer. Every question links to its full answer and code on **[irbisa.com](https://irbisa.com/flutter/)**, where you can also practice them with spaced repetition, timed mock interviews and a 5-minute diagnostic that finds your weak topics.
+
+**By level:** [Junior Flutter](https://irbisa.com/flutter/junior/) · [Middle Flutter](https://irbisa.com/flutter/middle/) · [Senior Flutter](https://irbisa.com/flutter/senior/)
 
 ## Contents
 
@@ -18,181 +20,181 @@ The Flutter questions that come up most often in real interviews.
 
 Both mean the variable is assigned once. `final` gets its value at runtime, when that line executes; `const` must be a compile-time constant, and the object it creates is deeply immutable and canonicalized: one shared instance.
 
-[Full answer →](https://irbisa.com/topic/dart-basics/#q-3) · [Dart Basics](topics/dart-basics.md)
+[Full answer →](https://irbisa.com/topic/dart-basics/what-is-the-difference-between-final-and-const-in-dart/) · [Dart Basics](topics/dart-basics.md)
 
 ### 2. What is sound null safety in Dart, and how do nullable and non-nullable types differ?
 
 A type without `?` can never hold `null`, and the compiler enforces it; `String?` explicitly allows `null`. "Sound" means the guarantee also holds at runtime, so a non-nullable variable is never `null` and the compiler can rely on that.
 
-[Full answer →](https://irbisa.com/topic/dart-basics/#q-1) · [Dart Basics](topics/dart-basics.md)
+[Full answer →](https://irbisa.com/topic/dart-basics/what-is-sound-null-safety-in-dart/) · [Dart Basics](topics/dart-basics.md)
 
 ### 3. What is a mixin, when do you use one instead of inheritance, and what does the `on` clause do?
 
 A mixin is a reusable set of members you add to a class with `with`, even across unrelated hierarchies. Use it for a capability several classes need that is not an is-a relationship; `on Base` restricts the mixin to subclasses of `Base`, so it may call `Base` members and `super`.
 
-[Full answer →](https://irbisa.com/topic/oop-dart/#q-78) · [OOP in Dart](topics/oop-dart.md)
+[Full answer →](https://irbisa.com/topic/oop-dart/what-is-a-mixin-when-do-you-use-one-instead-of-inheritance/) · [OOP in Dart](topics/oop-dart.md)
 
 ### 4. What are extension methods, what do they give you over helper functions, and when do they not apply?
 
 An extension adds methods, getters, setters or operators to a type you do not own (`String`, `DateTime`, `BuildContext`) without subclassing it. Compared to `StringUtils.capitalize(s)`, `s.capitalize()` shows up in autocomplete and chains naturally.
 
-[Full answer →](https://irbisa.com/topic/oop-dart/#q-8) · [OOP in Dart](topics/oop-dart.md)
+[Full answer →](https://irbisa.com/topic/oop-dart/what-are-extension-methods-what-do-they-give-you-over-helper-functions/) · [OOP in Dart](topics/oop-dart.md)
 
 ### 5. What is Flutter, how does it differ from React Native and other cross-platform frameworks, and what are its limitations?
 
 Flutter is Google's UI toolkit for building mobile, web and desktop apps from one Dart codebase. Unlike React Native it does not wrap native controls; it draws every pixel itself with its own rendering engine.
 
-[Full answer →](https://irbisa.com/topic/flutter-fundamentals/#q-9) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
+[Full answer →](https://irbisa.com/topic/flutter-fundamentals/what-is-flutter-how-does-it-differ-from-react-native-and-other-cross-platform/) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
 
 ### 6. What is the difference between StatelessWidget and StatefulWidget, and why not make every widget stateful?
 
 `StatelessWidget` has no data of its own and redraws only when the parent gives it new values. `StatefulWidget` holds data that changes and redraws itself when you call `setState`.
 
-[Full answer →](https://irbisa.com/topic/flutter-fundamentals/#q-10) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
+[Full answer →](https://irbisa.com/topic/flutter-fundamentals/what-is-the-difference-between-statelesswidget-and-statefulwidget/) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
 
 ### 7. What is `BuildContext`, what does it represent in the tree, and why do you need it?
 
 `BuildContext` is a widget's position in the tree; in fact it is that widget's `Element`. Every `.of(context)` call uses it to search **upwards** for something an ancestor provides: a theme, a `Navigator`, a `Scaffold`, a provider.
 
-[Full answer →](https://irbisa.com/topic/flutter-fundamentals/#q-11) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
+[Full answer →](https://irbisa.com/topic/flutter-fundamentals/what-is-buildcontext-what-does-it-represent-in-the-tree/) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
 
 ### 8. In what order do a State object's lifecycle methods run, from creation to disposal?
 
 `createState` → `initState` → `didChangeDependencies` → `build`, then `deactivate` → `dispose`. In between, `build` reruns after every `setState`, and `didUpdateWidget` fires when the parent passes new props.
 
-[Full answer →](https://irbisa.com/topic/flutter-fundamentals/#q-12) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
+[Full answer →](https://irbisa.com/topic/flutter-fundamentals/in-what-order-do-a-state-objects-lifecycle-methods-run-from-creation/) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
 
-### 9. What is the difference between hot reload, hot restart, and full restart?
+### 9. What are keys in Flutter, and when do you need a `ValueKey`, `ObjectKey`, `UniqueKey` or `GlobalKey`?
+
+A key is a widget's identity. On a rebuild Flutter matches a new widget to an existing element by type, position and key, so with a key the element and its `State` follow the widget when its siblings move.
+
+[Full answer →](https://irbisa.com/topic/flutter-fundamentals/what-are-keys-in-flutter/) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
+
+### 10. What is the difference between hot reload, hot restart, and full restart?
 
 Hot reload injects the changed code and keeps your app's state; hot restart reloads the code and re-runs `main()` with all state lost; a full restart stops the app and rebuilds and reinstalls it.
 
-[Full answer →](https://irbisa.com/topic/flutter-fundamentals/#q-42) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
+[Full answer →](https://irbisa.com/topic/flutter-fundamentals/what-is-the-difference-between-hot-reload-hot-restart-and-full-restart/) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
 
-### 10. What is `pubspec.yaml` for, and what does `^` mean in a dependency version?
+### 11. What is `pubspec.yaml` for, and what does `^` mean in a dependency version?
 
 `pubspec.yaml` is the project manifest: name, version, SDK constraint, dependencies, dev dependencies, and the assets and fonts to bundle. `flutter pub get` resolves it and records the exact chosen versions in `pubspec.lock`.
 
-[Full answer →](https://irbisa.com/topic/flutter-fundamentals/#q-60316) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
+[Full answer →](https://irbisa.com/topic/flutter-fundamentals/what-is-pubspec-yaml-for/) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
 
-### 11. What are Flutter's debug, profile and release modes, and how do JIT and AOT compilation fit into them?
+### 12. What are Flutter's debug, profile and release modes, and how do JIT and AOT compilation fit into them?
 
 Debug runs your Dart code on a VM with a JIT compiler, so hot reload works but the app is slow and asserts are on. Profile and release are AOT-compiled to native machine code: release is what ships, profile adds just enough tracing to measure performance.
 
-[Full answer →](https://irbisa.com/topic/flutter-fundamentals/#q-60315) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
+[Full answer →](https://irbisa.com/topic/flutter-fundamentals/what-are-flutters-debug-profile-and-release-modes/) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
 
-### 12. How does your app find out that it went to the background, and what should you do there?
+### 13. How does your app find out that it went to the background, and what should you do there?
 
 Mix `WidgetsBindingObserver` into your `State` and Flutter calls `didChangeAppLifecycleState` whenever the app moves between foreground and background. Register in `initState` with `WidgetsBinding.instance.addObserver(this)`, remove it in `dispose`.
 
-[Full answer →](https://irbisa.com/topic/flutter-fundamentals/#q-60302) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
+[Full answer →](https://irbisa.com/topic/flutter-fundamentals/how-does-your-app-find-out-that-it-went-to-the-background/) · [Flutter Fundamentals](topics/flutter-fundamentals.md)
 
-### 13. What is the difference between `Container`, `SizedBox`, `Padding` and `ColoredBox`?
+### 14. What is the difference between `Container`, `SizedBox`, `Padding` and `ColoredBox`?
 
 `SizedBox`, `Padding` and `ColoredBox` each do one job. `Container` is a convenience widget that combines size, padding, margin, decoration and transform, and builds those single-purpose widgets for you.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-13) · [Basic Widgets](topics/basic-widgets.md)
+[Full answer →](https://irbisa.com/topic/basic-widgets/what-is-the-difference-between-container-sizedbox-padding-and-coloredbox/) · [Basic Widgets](topics/basic-widgets.md)
 
-### 14. In `Row` and `Column`, what do `mainAxisAlignment`, `crossAxisAlignment` and `mainAxisSize` control?
+### 15. In `Row` and `Column`, what do `mainAxisAlignment`, `crossAxisAlignment` and `mainAxisSize` control?
 
 The main axis is the direction the children are laid out in (horizontal for `Row`, vertical for `Column`); the cross axis is perpendicular to it. `mainAxisAlignment` places children along the main axis, `crossAxisAlignment` across it.
 
-[Full answer →](https://irbisa.com/topic/basic-widgets/#q-14) · [Basic Widgets](topics/basic-widgets.md)
+[Full answer →](https://irbisa.com/topic/basic-widgets/in-row-and-column-what-do-mainaxisalignment-crossaxisalignment-and-mainaxissize/) · [Basic Widgets](topics/basic-widgets.md)
 
-### 15. What is the `Navigator`, what is a route, and how do `push` and `pop` work?
+### 16. What is the `Navigator`, what is a route, and how do `push` and `pop` work?
 
 `Navigator` is a widget that manages a stack of `Route` objects: `push` puts a new screen on top, `pop` removes the top one and shows the screen underneath again.
 
-[Full answer →](https://irbisa.com/topic/navigation-routing/#q-60512) · [Navigation & Routing](topics/navigation-routing.md)
+[Full answer →](https://irbisa.com/topic/navigation-routing/what-is-the-navigator-what-is-a-route/) · [Navigation & Routing](topics/navigation-routing.md)
 
-### 16. Which state-management approaches do you know in Flutter, and how do you choose one for a project?
+### 17. Which state-management approaches do you know in Flutter, and how do you choose one for a project?
 
 Built in: `setState`, `InheritedWidget`, `ValueNotifier`/`ChangeNotifier`; packages: Provider, Riverpod, BLoC/Cubit, rarely MobX, Redux, GetX. Rule of thumb: `setState` for local UI, Provider or Riverpod for shared state, BLoC for large teams that want strict events.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-60614) · [Basic State Management](topics/basic-state.md)
+[Full answer →](https://irbisa.com/topic/basic-state/which-state-management-approaches-do-you-know-in-flutter/) · [Basic State Management](topics/basic-state.md)
 
-### 17. How does `setState()` work, what happens when you call it, and why must you not call it inside `build()`?
+### 18. How does `setState()` work, what happens when you call it, and why must you not call it inside `build()`?
 
 `setState` runs your closure right away, then marks this `State`'s element dirty and schedules a frame. On that frame Flutter calls `build()` again and compares the new widgets with the existing elements.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-17) · [Basic State Management](topics/basic-state.md)
+[Full answer →](https://irbisa.com/topic/basic-state/how-does-setstate-work-what-happens-when-you-call-it/) · [Basic State Management](topics/basic-state.md)
 
-### 18. What problem does `InheritedWidget` solve, and how does `updateShouldNotify` work?
+### 19. What problem does `InheritedWidget` solve, and how does `updateShouldNotify` work?
 
 `InheritedWidget` hands data to everything below it without passing it through every constructor, and rebuilds only the widgets that read it. `Theme.of`, `MediaQuery` and Provider are built on it; `updateShouldNotify` decides whether readers rebuild.
 
-[Full answer →](https://irbisa.com/topic/basic-state/#q-18) · [Basic State Management](topics/basic-state.md)
+[Full answer →](https://irbisa.com/topic/basic-state/what-problem-does-inheritedwidget-solve/) · [Basic State Management](topics/basic-state.md)
 
-### 19. What is a `Future`, how do `async` and `await` work, and how do you handle errors from a Future?
+### 20. What is a `Future`, how do `async` and `await` work, and how do you handle errors from a Future?
 
 A `Future<T>` is a value, or an error, that will arrive later. `async` marks a function that returns a Future, and `await` pauses that function until the Future completes, then gives you the value or throws its error.
 
-[Full answer →](https://irbisa.com/topic/async-futures/#q-19) · [Async & Futures](topics/async-futures.md)
+[Full answer →](https://irbisa.com/topic/async-futures/what-is-a-future-how-do-async-and-await-work/) · [Async & Futures](topics/async-futures.md)
 
-### 20. How does Dart's event loop work, and what is the difference between the microtask queue and the event queue?
+### 21. How does Dart's event loop work, and what is the difference between the microtask queue and the event queue?
 
 Each isolate runs one thread with an event loop and two queues. The loop takes one event, runs it to completion, then drains the entire microtask queue before taking the next event, so microtasks always run first.
 
-[Full answer →](https://irbisa.com/topic/async-futures/#q-701) · [Async & Futures](topics/async-futures.md)
+[Full answer →](https://irbisa.com/topic/async-futures/how-does-darts-event-loop-work/) · [Async & Futures](topics/async-futures.md)
 
-### 21. Introduce yourself as a Flutter developer: what do you ship today, and what brought you to cross-platform work?
+### 22. Introduce yourself as a Flutter developer: what do you ship today, and what brought you to cross-platform work?
 
 Give a **two-minute pitch** in three beats: the Flutter app you work on now and your part in it, the road that led you to cross-platform work, and why this team is the logical next step.
 
-[Full answer →](https://irbisa.com/topic/flutter-behavioral-interview/#q-76301) · [Behavioral Interview](topics/flutter-behavioral-interview.md)
+[Full answer →](https://irbisa.com/topic/flutter-behavioral-interview/introduce-yourself-as-a-flutter-developer/) · [Behavioral Interview](topics/flutter-behavioral-interview.md)
 
-### 22. Why do you want to leave your current Flutter role, and what made you apply to our team?
+### 23. Why do you want to leave your current Flutter role, and what made you apply to our team?
 
 Name one honest **pull factor**, something this team offers that your current job lacks, and back it with a specific detail about their app or their Flutter stack.
 
-[Full answer →](https://irbisa.com/topic/flutter-behavioral-interview/#q-76302) · [Behavioral Interview](topics/flutter-behavioral-interview.md)
+[Full answer →](https://irbisa.com/topic/flutter-behavioral-interview/why-do-you-want-to-leave-your-current-flutter-role/) · [Behavioral Interview](topics/flutter-behavioral-interview.md)
 
-### 23. Which Flutter project are you proudest of, and which part of it did you personally build?
+### 24. Which Flutter project are you proudest of, and which part of it did you personally build?
 
 Pick one shipped project, give the **user problem** it solved in a sentence, then spend most of the answer on decisions you made yourself and the number that proves it worked.
 
-[Full answer →](https://irbisa.com/topic/flutter-behavioral-interview/#q-76303) · [Behavioral Interview](topics/flutter-behavioral-interview.md)
+[Full answer →](https://irbisa.com/topic/flutter-behavioral-interview/which-flutter-project-are-you-proudest-of/) · [Behavioral Interview](topics/flutter-behavioral-interview.md)
 
-### 24. What salary range are you targeting for a Flutter position at this level?
+### 25. What salary range are you targeting for a Flutter position at this level?
 
 State a **researched range** for Flutter developers at your level in this market, say whether it is gross or net and per month or per year, and add that the whole offer matters.
 
-[Full answer →](https://irbisa.com/topic/flutter-behavioral-interview/#q-76305) · [Behavioral Interview](topics/flutter-behavioral-interview.md)
+[Full answer →](https://irbisa.com/topic/flutter-behavioral-interview/what-salary-range-are-you-targeting-for-a-flutter-position-at-this-level/) · [Behavioral Interview](topics/flutter-behavioral-interview.md)
 
-### 25. What is the difference between a `Future` and a `Stream`, and when do you use each?
+### 26. What is the difference between a `Future` and a `Stream`, and when do you use each?
 
 A `Future` delivers one result or one error, once; a `Stream` delivers any number of values and errors over time and may then finish. Use a `Future` for one-shot work and a `Stream` when values keep arriving.
 
-[Full answer →](https://irbisa.com/topic/streams/#q-807) · [Streams & Rx](topics/streams.md)
+[Full answer →](https://irbisa.com/topic/streams/what-is-the-difference-between-a-future-and-a-stream/) · [Streams & Rx](topics/streams.md)
 
-### 26. What is a `Stream` in Dart, and how do single-subscription and broadcast streams differ?
+### 27. What is a `Stream` in Dart, and how do single-subscription and broadcast streams differ?
 
 A `Stream<T>` is an asynchronous sequence of events: data, errors and a final done. A single-subscription stream allows one listener for its whole life and buffers events until it arrives; a broadcast stream allows many listeners but drops events nobody is listening to.
 
-[Full answer →](https://irbisa.com/topic/streams/#q-20) · [Streams & Rx](topics/streams.md)
+[Full answer →](https://irbisa.com/topic/streams/what-is-a-stream-in-dart/) · [Streams & Rx](topics/streams.md)
 
-### 27. What is an isolate in Dart, and when should you move work into one?
+### 28. What is an isolate in Dart, and when should you move work into one?
 
 An isolate is an independent Dart worker with its own memory and its own event loop, so it runs truly in parallel with the UI isolate. Move work into one when it is CPU-heavy and would take longer than a frame (about 16 ms) on the main isolate.
 
-[Full answer →](https://irbisa.com/topic/advanced-dart/#q-21) · [Advanced Dart](topics/advanced-dart.md)
+[Full answer →](https://irbisa.com/topic/advanced-dart/what-is-an-isolate-in-dart/) · [Advanced Dart](topics/advanced-dart.md)
 
-### 28. What is the difference between `context.watch`, `context.read`, `context.select` and `Consumer`?
+### 29. What is the difference between `context.watch`, `context.read`, `context.select` and `Consumer`?
 
 `watch` returns the value and rebuilds the whole widget on every notification, `read` returns it once with no subscription, `select` rebuilds only when one derived value changes, and `Consumer` rebuilds only its builder. Rule: `read` in callbacks, the other three in `build`.
 
-[Full answer →](https://irbisa.com/topic/provider/#q-22) · [State with Provider](topics/provider.md)
+[Full answer →](https://irbisa.com/topic/provider/what-is-the-difference-between-context-watch-context-read-context-select/) · [State with Provider](topics/provider.md)
 
-### 29. How does Riverpod differ from Provider, which Provider problems does it fix, and when would you still pick Provider?
+### 30. How does Riverpod differ from Provider, which Provider problems does it fix, and when would you still pick Provider?
 
 Riverpod is the redesign by the same author: providers are global typed objects, not looked up through the widget tree by type, so there is no `ProviderNotFoundException` and no `BuildContext` requirement. For new code pick Riverpod; on a working Provider app, stay.
 
-[Full answer →](https://irbisa.com/topic/provider/#q-10001) · [State with Provider](topics/provider.md)
-
-### 30. What is the BLoC pattern, and what is the difference between `Bloc` and `Cubit`?
-
-BLoC moves business logic out of widgets: the UI sends input in, the bloc emits immutable states out, and widgets rebuild from the latest state. A `Cubit` takes input as method calls; a `Bloc` takes it as event objects handled by `on<Event>`.
-
-[Full answer →](https://irbisa.com/topic/bloc/#q-23) · [State with BLoC](topics/bloc.md)
+[Full answer →](https://irbisa.com/topic/provider/how-does-riverpod-differ-from-provider-which-provider-problems-does-it-fix/) · [State with Provider](topics/provider.md)
 
 ## All topics
 
@@ -200,7 +202,7 @@ BLoC moves business logic out of widgets: the UI sends input in, the bloc emits 
 |---|---|---:|
 | [Dart Basics](topics/dart-basics.md) | Junior | 22 |
 | [OOP in Dart](topics/oop-dart.md) | Junior | 22 |
-| [Flutter Fundamentals](topics/flutter-fundamentals.md) | Junior | 25 |
+| [Flutter Fundamentals](topics/flutter-fundamentals.md) | Junior | 26 |
 | [Basic Widgets](topics/basic-widgets.md) | Junior | 24 |
 | [Navigation & Routing](topics/navigation-routing.md) | Junior | 24 |
 | [Basic State Management](topics/basic-state.md) | Junior | 23 |
